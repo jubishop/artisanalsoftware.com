@@ -163,3 +163,15 @@ describe('RSS Parser Service', function() {
     });
   });
 });
+
+describe('RSS fixtures', function() {
+  // Feed tests parse their fixture on every request; a multi-megabyte feed
+  // made each one take seconds on a loaded host.
+  it('should stay small enough to parse in milliseconds', function() {
+    const directory = path.join(__dirname, 'fixtures');
+    for (const name of fs.readdirSync(directory)) {
+      const { size } = fs.statSync(path.join(directory, name));
+      expect(size, name).to.be.below(100 * 1024);
+    }
+  });
+});
