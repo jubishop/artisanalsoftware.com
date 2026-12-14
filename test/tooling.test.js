@@ -116,7 +116,7 @@ describe('Repository application commands', function () {
 })
 
 describe('Mocha configuration', function () {
-  it('gives suites 20000ms by default to render feeds on a loaded machine', function () {
-    assert.ok(this.timeout() >= 20000, `default timeout is ${this.timeout()}ms`)
+  it('gives every suite 20000ms by default, mainly for the npm subprocess tests on a loaded machine', function () {
+    assert.ok(this.timeout() >= 20000, `default timeout is ${this.timeout()}ms, but Repository application commands spawns npm and takes seconds on a loaded machine`)
   })
 })
