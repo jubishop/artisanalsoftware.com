@@ -5,9 +5,6 @@ const path = require('path');
 const { parsePodcastFeed } = require('../services/rssParser');
 
 describe('Episode Route Integration Tests', function() {
-  // Increase timeout for integration tests
-  this.timeout(5000);
-
   let validGuid;
 
   // Get a valid GUID from the sample feed before running tests

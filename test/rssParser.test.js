@@ -6,9 +6,6 @@ const os = require('os');
 const { pathToFileURL } = require('url');
 
 describe('RSS Parser Service', function() {
-  // Increase timeout for RSS parsing
-  this.timeout(5000);
-
   describe('parsePodcastFeed', function() {
     it('should parse encoded fixture paths in worktrees with spaces', async function() {
       const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'podhaven worktree '));

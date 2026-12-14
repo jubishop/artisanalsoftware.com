@@ -5,8 +5,6 @@ const path = require('path');
 const { parsePodcastFeed } = require('../services/rssParser');
 
 describe('SEO and Social Media Metadata Tests', function() {
-  this.timeout(5000);
-
   let validGuid;
 
   before(async function() {

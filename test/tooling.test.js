@@ -115,3 +115,9 @@ describe('Repository application commands', function () {
     assert.match(failed.stdout + failed.stderr, /active failure/)
   })
 })
+
+describe('Mocha configuration', function () {
+  it('gives suites 5000ms by default to render feeds on a loaded machine', function () {
+    assert.ok(this.timeout() >= 5000, `default timeout is ${this.timeout()}ms`)
+  })
+})

@@ -4,9 +4,6 @@ const app = require('../app');
 const path = require('path');
 
 describe('Podcast Route Integration Tests', function() {
-  // Increase timeout for integration tests
-  this.timeout(5000);
-
   describe('GET /podhaven/podcast', function() {
     it('should return 400 when feedURL is missing', async function() {
       const response = await request(app)
