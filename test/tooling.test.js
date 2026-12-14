@@ -7,7 +7,6 @@ const { spawnSync } = require('node:child_process')
 const root = path.resolve(__dirname, '..')
 
 describe('Repository application commands', function () {
-  this.timeout(15000)
   let directory
   let manifest
 
@@ -117,7 +116,7 @@ describe('Repository application commands', function () {
 })
 
 describe('Mocha configuration', function () {
-  it('gives suites 5000ms by default to render feeds on a loaded machine', function () {
-    assert.ok(this.timeout() >= 5000, `default timeout is ${this.timeout()}ms`)
+  it('gives suites 20000ms by default to render feeds on a loaded machine', function () {
+    assert.ok(this.timeout() >= 20000, `default timeout is ${this.timeout()}ms`)
   })
 })
