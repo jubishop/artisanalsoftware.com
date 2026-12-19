@@ -99,19 +99,20 @@ the same shared classes. Both apps' pages frame screenshots with
 One render helper, `controllers/appSite.js`, serves both apps' marketing
 pages from a description of each app in its controller: its name, base path,
 icon and touch icon, detail-page eyebrow and closing heading, and content
-modules. Every app page uses the shared head, `views/partials/app-head.ejs`,
-and every feature, guide, and PodHaven privacy page renders from
-`views/app-detail.ejs`. Each app keeps its own landing page, guide index,
-nav, and footer in `views/<app>/`, since their copy differs.
+modules. Every marketing page uses the shared head,
+`views/partials/app-head.ejs`, and every feature, guide, and PodHaven privacy
+page renders from `views/app-detail.ejs`. Each app keeps its own landing page,
+guide index, nav, and footer in `views/<app>/`, since their copy differs.
 
 The homepage and error pages use `public/images/studio-icon.png` as their
 icon and Apple touch icon: the header's "A" mark scaled to 180 × 180, in New
 York at weight 500 on `--accent-light`. It has square corners and no
 transparency, as Apple touch icons should, since iOS rounds them itself.
-PodHaven's pages use its app icon. Screenr's pages use its rounded
-`app-icon.png` as their icon and, as their Apple touch icon,
-`apple-touch-icon.png`: Screenr's iOS app icon scaled to 180 × 180. Podcast
-and episode pages use the feed's artwork.
+PodHaven's marketing pages use `public/images/podhaven/app-icon.png`, its
+square, opaque app icon at 180 × 180, as their icon, Apple touch icon, and
+brand mark. Screenr's pages use its rounded `app-icon.png` as their icon and,
+as their Apple touch icon, `apple-touch-icon.png`: Screenr's iOS app icon
+scaled to 180 × 180. Podcast and episode pages use the feed's artwork.
 
 `test/studioDesign.test.js` checks that every page type:
 
@@ -120,7 +121,10 @@ and episode pages use the feed's artwork.
 - except podcast and episode pages, declares as its icons a PNG of at least
   180 × 180 through `assetUrl(...)`, since Chrome and Firefox can't decode a
   TIFF or other image named `.png`, and as its Apple touch icon a square one
-  without an alpha channel.
+  without an alpha channel;
+- on an app's marketing pages, declares its brand mark as its icon, and as its
+  Apple touch icon unless the mark has transparency, so the page downloads
+  that artwork once.
 
 It also checks that every app's accent tokens meet WCAG AA contrast against
 the light and dark neutrals, and that the stylesheet defines every `as-` class
