@@ -2,6 +2,7 @@ const express = require('express')
 const path = require('path')
 const fs = require('fs')
 const crypto = require('crypto')
+const http = require('http')
 const helmet = require('helmet')
 const compression = require('compression')
 const { rateLimit, ipKeyGenerator } = require('express-rate-limit')
@@ -145,8 +146,17 @@ app.use((req, res) => {
   })
 })
 
-// Error handling middleware
+// Error handling middleware. A client error keeps its status, such as the
+// router's 400 for a route parameter that isn't valid percent-encoding.
 app.use((err, req, res, next) => {
+  if (err.status >= 400 && err.status < 500) {
+    return res.status(err.status).render('error', {
+      statusCode: err.status,
+      errorTitle: http.STATUS_CODES[err.status],
+      errorMessage: 'This address isn’t valid. Check the link and try again.'
+    })
+  }
+
   console.error(`[ERROR] Unhandled error:`, err)
 
   res.status(500).render('error', {

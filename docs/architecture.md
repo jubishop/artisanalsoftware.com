@@ -47,8 +47,10 @@ the optional `startTime` timestamp in seconds. Marketing copy and screenshot
 placements are in the [PodHaven](podhaven-content.md) and
 [Screenr](screenr-content.md) content guides. Each app's feature and guide
 routes take their lowercase keys from its content modules and, like every
-Express route, match them in any case; an unknown key returns 404. Screenr's privacy policy, terms, support page, and API reference stay on
-screenr.club. Link activation and device checks are in
+Express route, match them in any case; an unknown key returns 404, and one
+that isn't valid percent-encoding returns 400. Screenr's privacy policy,
+terms, support page, and API reference stay on screenr.club. Link activation
+and device checks are in
 [the Universal Links runbook](universal-links.md).
 
 ## Existing content decisions

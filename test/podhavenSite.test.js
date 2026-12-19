@@ -81,6 +81,14 @@ describe('PodHaven feature site', function () {
     }
   })
 
+  // The router rejects a key it can't percent-decode with a 400, which must not become a 500.
+  it('returns 400 for a feature or guide key that is not valid percent-encoding', async function () {
+    for (const path of ['/podhaven/%E0', '/podhaven/guides/%E0']) {
+      const response = await request(app).get(path).expect(400)
+      expect(response.text, path).to.include('<h1>Bad Request</h1>')
+    }
+  })
+
   it('takes the guide index\'s featured guide and the homepage\'s guide count from the guide content', async function () {
     const { escapeXML } = require('ejs')
     const guides = require('../content/podhaven-guides')
