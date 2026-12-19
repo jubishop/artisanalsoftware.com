@@ -5,9 +5,9 @@ status: current
 # Application architecture
 
 Artisanal Software is an Express 5 application on the latest Node LTS
-(minimum 24). EJS templates render the studio homepage, PodHaven marketing
-pages, and RSS podcast pages. All pages use server-rendered HTML and CSS. Do
-not add client-side JavaScript.
+(minimum 24). EJS templates render the studio homepage, PodHaven and Screenr
+marketing pages, and RSS podcast pages. All pages use server-rendered HTML and
+CSS. Do not add client-side JavaScript.
 
 ## Request handling
 
@@ -34,15 +34,22 @@ Links. `services/htmlHelper.js` prepares description text for metadata.
 | `/podhaven/podcast?feedURL=...` | Podcast metadata and episode list. |
 | `/podhaven/episode?feedURL=...&guid=...` | Episode details and audio player. |
 | `/podhaven/open/podcast` and `/podhaven/open/episode` | App Store fallback for app-opening links. |
+| `/screenr` | Screenr feature overview. |
+| `/screenr/<feature>` | Screenr feature pages and screenshots. |
+| `/screenr/guides` and `/screenr/guides/<guide>` | Screenr guides. |
 | `/.well-known/apple-app-site-association` | Apple's app-to-domain association JSON. |
 | `/health` | Health response: HTTP 200 with `ok`. |
 | `/public/...` | Static images and stylesheets. |
 
 RSS routes return 400 for missing or invalid input and 500 for fetch or parse
 errors. An episode missing from its feed returns 404. Episode links support
-the optional `startTime` timestamp in seconds. Marketing copy and screenshot placements are
-in [the content guide](podhaven-content.md). Link activation and device checks
-are in [the Universal Links runbook](universal-links.md).
+the optional `startTime` timestamp in seconds. Marketing copy and screenshot
+placements are in the [PodHaven](podhaven-content.md) and
+[Screenr](screenr-content.md) content guides. Screenr's feature and guide
+routes take their keys from its content modules, so an unknown key returns
+404. Screenr's privacy policy, terms, support page, and API reference stay on
+screenr.club. Link activation and device checks are in
+[the Universal Links runbook](universal-links.md).
 
 ## Existing content decisions
 
@@ -74,15 +81,17 @@ follow `prefers-color-scheme`.
 
 Each page's `<body>` names its app with `data-app`: `studio` for the homepage
 and error pages, `podhaven` for PodHaven's pages, including the podcast and
-episode pages. An app's pages differ only in their accent tokens and content.
-A `data-app` attribute on an element inside a page switches that part to
-another app's accent, as the homepage does for its PodHaven panel. To add an
-app, such as Screenr, add a `[data-app="<app>"]` block that sets only the
-seven `--accent-*` tokens, then set `data-app` on its pages.
+episode pages, and `screenr` for Screenr's. An app's pages differ only in
+their accent tokens and content. A `data-app` attribute on an element inside a
+page switches that part to another app's accent, as the homepage does for its
+PodHaven and Screenr panels. To add an app, add a `[data-app="<app>"]` block
+that sets only the seven `--accent-*` tokens, then set `data-app` on its
+pages.
 
 The studio header and footer are `views/partials/studio-header.ejs` and
-`studio-footer.ejs`; PodHaven's are in `views/podhaven/partials/`. Each app's
-header and footer use the same shared classes.
+`studio-footer.ejs`; each app's are in its `views/<app>/partials/`, and use
+the same shared classes. Both apps' pages frame screenshots with
+`views/partials/screenshot.ejs`.
 
 `test/studioDesign.test.js` checks that every page type links only this
 stylesheet and names its app, that every app's accent tokens meet WCAG AA
@@ -96,7 +105,7 @@ every `as-` class the pages use and styles no class they don't.
 | `app.js`, `config/` | Server composition and process configuration. |
 | `controllers/`, `middleware/` | Requests, rendering, and input validation. |
 | `services/` | RSS parsing, links, and HTML text handling. |
-| `content/` | PodHaven feature copy, guides, privacy, and screenshots. |
+| `content/` | PodHaven and Screenr feature copy, guides, and screenshots, and PodHaven's privacy page. |
 | `views/` | EJS layouts, pages, and partials. |
 | `public/` | Styles and images. |
 | `test/` | Mocha application tests and local RSS fixtures. |

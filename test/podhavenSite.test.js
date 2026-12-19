@@ -70,7 +70,7 @@ describe('PodHaven feature site', function () {
   it('uses clearly labeled placeholders without broken image requests for missing captures', async function () {
     const ejs = require('ejs')
     const path = require('path')
-    const html = await ejs.renderFile(path.join(__dirname, '../views/podhaven/partials/screenshot.ejs'), {
+    const html = await ejs.renderFile(path.join(__dirname, '../views/partials/screenshot.ejs'), {
       id: 'missing-capture',
       screenshots: { 'missing-capture': { title: 'A transcript', src: null } }
     })

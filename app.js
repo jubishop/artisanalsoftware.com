@@ -10,6 +10,7 @@ const config = require('./config')
 const podcastController = require('./controllers/podcastController')
 const episodeController = require('./controllers/episodeController')
 const podhavenLandingController = require('./controllers/podhavenLandingController')
+const screenrController = require('./controllers/screenrController')
 const siteController = require('./controllers/siteController')
 const universalLinkController = require('./controllers/universalLinkController')
 const { validateFeedUrl, validateGuid } = require('./middleware/validateFeedUrl')
@@ -140,6 +141,12 @@ app.get('/podhaven/guides/smart-lists', podhavenLandingController.showSmartLists
 app.get('/podhaven/guides/listening-tactics', podhavenLandingController.showListeningTactics)
 app.get('/podhaven/guides/offline-storage', podhavenLandingController.showOfflineStorageGuide)
 app.get('/podhaven/guides/sharing-and-widgets', podhavenLandingController.showSharingAndWidgets)
+
+// Screenr marketing pages: feature and guide keys come from content/screenr-*.js.
+app.get('/screenr', screenrController.showLanding)
+app.get('/screenr/guides', screenrController.showGuidesIndex)
+app.get('/screenr/guides/:guide', screenrController.showGuide)
+app.get('/screenr/:feature', screenrController.showFeature)
 
 // Routes with validation middleware (RSS-driven deep-link target pages)
 app.get('/podhaven/podcast', validateFeedUrl, podcastController.showPodcast)

@@ -16,6 +16,10 @@ const pageTypes = [
   ['/podhaven/privacy', 'podhaven'],
   ['/podhaven/guides', 'podhaven'],
   ['/podhaven/guides/getting-started', 'podhaven'],
+  ['/screenr', 'screenr'],
+  ['/screenr/feed', 'screenr'],
+  ['/screenr/guides', 'screenr'],
+  ['/screenr/guides/getting-started', 'screenr'],
   ['/no-such-page', 'studio']
 ]
 
@@ -82,7 +86,7 @@ describe('Shared studio design', function () {
     const dark = block(css, /@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{([^}]*--paper:[^}]*)\}/, 'dark neutrals')
     const band = block(css, /\.as-band-ink\s*\{([^}]*)\}/, 'ink band')
     const apps = [...css.matchAll(/\[data-app="([\w-]+)"\]\s*\{([^}]*)\}/g)].map(([, name, body]) => [name, tokens(body)])
-    expect(apps.map(([name]) => name)).to.include.members(['studio', 'podhaven'])
+    expect(apps.map(([name]) => name)).to.include.members(['studio', 'podhaven', 'screenr'])
 
     const failures = []
     const check = (label, foreground, background) => {
@@ -114,7 +118,7 @@ describe('Shared studio design', function () {
     let html = ''
     for (const route of routes) html += (await request(app).get(route)).text
     // A missing capture renders a placeholder; generated markup comes from services.
-    html += await ejs.renderFile(path.join(__dirname, '../views/podhaven/partials/screenshot.ejs'), {
+    html += await ejs.renderFile(path.join(__dirname, '../views/partials/screenshot.ejs'), {
       id: 'missing', compact: true, screenshots: { missing: { title: 'Missing capture', src: null } }
     })
     for (const file of fs.readdirSync(path.join(__dirname, '../services'))) {

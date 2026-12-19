@@ -1,0 +1,18 @@
+<%- include('../partials/head') %>
+<body data-app="screenr">
+<%- include('../partials/nav') %>
+<main id="main" class="as-container">
+  <header class="as-page-header">
+    <p class="as-eyebrow">The Screenr guide</p>
+    <h1>Bring your friends.<br>Bring your opinions.</h1>
+    <p class="as-lead">A little guidance for getting the most from Screenr: join from an invitation, track what you watch, recommend and review, talk it over, and pick something to watch together.</p>
+  </header>
+  <section class="as-grid as-grid-2" aria-label="Guides by topic">
+    <a class="as-card as-card-feature" href="/screenr/guides/getting-started"><div><span class="as-eyebrow">New here? Start with this.</span><h2><%= guides['getting-started'].title %></h2><p><%= guides['getting-started'].description %></p></div><span class="as-card-arrow" aria-hidden="true">↗</span></a>
+    <% for (const [key, guide] of Object.entries(guides)) { if (key === 'getting-started') continue; %>
+      <a href="/screenr/guides/<%= key %>" class="as-card"><span class="as-eyebrow"><%= guide.label %></span><h2><%= guide.title %></h2><p><%= guide.description %></p><span class="as-card-arrow" aria-hidden="true">↗</span></a>
+    <% } %>
+  </section>
+  <section class="as-closing"><p class="as-eyebrow">A useful place to return to</p><h2>Looking for one particular control?</h2><p>The settings reference covers your profile, sign-in methods, streaming services, notifications, invitations, and your account.</p><div class="as-actions"><a class="as-button" href="/screenr/guides/settings">Settings reference</a><a class="as-text-link" href="https://screenr.club/support">Screenr support <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<%- include('../partials/footer') %>

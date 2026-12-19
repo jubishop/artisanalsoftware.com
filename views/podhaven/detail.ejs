@@ -21,7 +21,7 @@
             <h2 id="heading-<%= section.id %>"><%= section.title %></h2>
             <div class="as-prose"><%- section.body %></div>
             <% if (section.screenshots.length) { %>
-              <div class="as-gallery as-gallery-<%= section.screenshots.length %>"><% for (const id of section.screenshots) { %><%- include('partials/screenshot', { id }) %><% } %></div>
+              <div class="as-gallery as-gallery-<%= section.screenshots.length %>"><% for (const id of section.screenshots) { %><%- include('../partials/screenshot', { id }) %><% } %></div>
             <% } %>
           </section>
         <% } %>

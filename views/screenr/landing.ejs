@@ -1,0 +1,57 @@
+<%- include('partials/head') %>
+<body data-app="screenr">
+<%- include('partials/nav') %>
+<main id="main">
+  <section class="as-container as-hero" aria-labelledby="hero-title">
+    <div>
+      <p class="as-eyebrow">TV and movies with friends</p>
+      <h1 id="hero-title">Your next great watch<br><em>starts with a friend.</em></h1>
+      <p class="as-lead">See what your friends are watching, what they recommend, and what they thought. Keep your own top 10, and talk about every show and movie with the people you know.</p>
+      <div class="as-actions"><a class="as-button" href="https://apps.apple.com/app/id6822501070">Download on the App Store <span aria-hidden="true">↗</span></a><a class="as-button as-button-quiet" href="https://screenr.club">Sign in at screenr.club <span aria-hidden="true">↗</span></a><a class="as-text-link" href="#features">Explore Screenr <span aria-hidden="true">↓</span></a><a class="as-text-link" href="/screenr/guides">Take a guided tour <span aria-hidden="true">↗</span></a></div>
+      <p class="as-hero-note">For iPhone and the web · Joining takes an invitation from someone already on Screenr</p>
+    </div>
+    <div class="as-stage">
+      <span class="as-stage-note">What your friends are watching, all in one place.</span>
+      <div class="as-stage-phones"><%- include('../partials/screenshot', { id: 'feed', eager: true }) %><%- include('../partials/screenshot', { id: 'title' }) %></div>
+      <div class="as-stage-label"><span aria-hidden="true">✳</span><span>Recommendations from people you know.<br>Conversations that stay among friends.</span></div>
+    </div>
+  </section>
+  <div class="as-strip"><div class="as-container"><span>Recommendations from people you know</span><span>Shared with friends, not strangers</span><span>Invite-only, with no ads</span></div></div>
+
+  <section class="as-container as-section" id="features" aria-labelledby="features-title">
+    <div class="as-section-heading"><div><p class="as-eyebrow">A social app for TV and movies</p><h2 id="features-title">Less scrolling.<br>More watching together.</h2></div><p>From the first invitation to your hundredth review, here’s what Screenr does.</p></div>
+    <div class="as-index"><% let featureNumber = 0; for (const [key, feature] of Object.entries(features)) { featureNumber++; %><a class="as-index-entry" href="/screenr/<%= key %>"><span class="as-index-number"><%= String(featureNumber).padStart(2, '0') %></span><div><h3><%= feature.label %></h3><p><%= feature.description %></p></div><span aria-hidden="true">↗</span></a><% } %></div>
+  </section>
+
+  <section class="as-band as-band-tint" aria-labelledby="circle-title"><div class="as-container as-showcase">
+    <div class="as-showcase-copy"><p class="as-eyebrow">01 / Your circle</p><h2 id="circle-title">Everyone you trust.<br><em>One feed.</em></h2><p>Circle brings your friends’ watching, recommendations, ratings, reviews, and top 10 picks together, newest activity first. When a friend finishes, reviews, and recommends a show in one evening, it arrives as one card.</p><p>Reply right where they posted, react, save their pick to Want to watch, or rate it yourself. Find a title suggests what your circle loves next.</p><div class="as-actions"><a class="as-text-link" href="/screenr/feed">Explore the friends feed <span aria-hidden="true">↗</span></a><a class="as-text-link" href="/screenr/find#suggestions">Suggestions from your circle</a></div></div>
+    <div class="as-showcase-media"><%- include('../partials/screenshot', { id: 'feed' }) %><%- include('../partials/screenshot', { id: 'find', compact: true }) %></div>
+  </div></section>
+
+  <section class="as-band as-band-alt" aria-labelledby="recommend-title"><div class="as-container as-showcase as-showcase-reverse">
+    <div class="as-showcase-copy"><p class="as-eyebrow">02 / Recommend, rate, and rank</p><h2 id="recommend-title">Loved it?<br><em>Say so.</em></h2><p>Recommend a title to your friends, rate it from one to five stars, and write what you thought. Keep one review per title, and edit it whenever your opinion changes.</p><p>Rank your ten favorites on your profile. Friends recommend gathers every title your friends recommend, with top 10 picks counting for more.</p><a class="as-text-link" href="/screenr/recommendations">Explore recommendations & reviews <span aria-hidden="true">↗</span></a><div class="as-note">Want to watch · Watching · Caught up · Finished · Stopped watching<br><a href="/screenr/tracking">Track every show and movie</a>.</div></div>
+    <div class="as-showcase-media"><%- include('../partials/screenshot', { id: 'title' }) %><%- include('../partials/screenshot', { id: 'profile', compact: true }) %></div>
+  </div></section>
+
+  <section class="as-band as-band-ink" aria-labelledby="find-title"><div class="as-container as-callout">
+    <div class="as-showcase-copy"><p class="as-eyebrow">03 / Find a title</p><h2 id="find-title">Something good.<br><em>Somewhere you can watch it.</em></h2><p>Search any movie or show and see where it streams in the US, with your own services marked. Turn on My services to see only what you can watch tonight, and check which movies are in theaters now.</p><div class="as-actions"><a class="as-button" href="/screenr/find">Explore Find a title <span aria-hidden="true">↗</span></a><a class="as-text-link" href="/screenr/find#services">Your streaming services</a></div></div>
+    <%- include('../partials/screenshot', { id: 'find' }) %>
+  </div></section>
+
+  <section class="as-container as-section" aria-labelledby="together-title">
+    <div class="as-section-heading"><div><p class="as-eyebrow">Better with friends</p><h2 id="together-title">Talk it over.<br>Then press play.</h2></div><p>Conversations, a private circle, and a shortcut to what you both want to watch.</p></div>
+    <div class="as-grid">
+      <a class="as-card" href="/screenr/conversations"><span class="as-eyebrow">Conversations</span><h3>Spoilers stay covered.</h3><p>Talk about a title or a single episode, reply to a friend, and mention someone who should see it. Spoiler warnings keep surprises hidden until you tap.</p><span class="as-card-arrow" aria-hidden="true">↗</span></a>
+      <a class="as-card" href="/screenr/watch-together"><span class="as-eyebrow">Watch together</span><h3>Decide in a minute.</h3><p>Open a friend’s profile to see every title you both want to watch, on a service either of you has first.</p><span class="as-card-arrow" aria-hidden="true">↗</span></a>
+      <a class="as-card" href="/screenr/friends"><span class="as-eyebrow">Friends & privacy</span><h3>A circle, not a crowd.</h3><p>Invite-only, friends by request, and your activity visible to your friends, not to strangers.</p><span class="as-card-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="as-band as-band-tint" aria-labelledby="watch-together-title"><div class="as-container as-callout">
+    <div class="as-showcase-copy"><p class="as-eyebrow">Watch together</p><h2 id="watch-together-title">Your list. Their list.<br><em>Tonight’s pick.</em></h2><p>Watch together compares your Want to watch list with a friend’s. Shared picks on a service either of you has come first, and In theaters shows the movies you both want to see on a big screen.</p><div class="as-actions"><a class="as-text-link" href="/screenr/watch-together">Explore Watch together <span aria-hidden="true">↗</span></a><a class="as-text-link" href="/screenr/guides/watch-together">Read the guide</a></div></div>
+    <%- include('../partials/screenshot', { id: 'profile' }) %>
+  </div></section>
+
+  <section class="as-band" aria-labelledby="guides-title"><div class="as-container"><div class="as-section-heading"><div><p class="as-eyebrow">The Screenr guide</p><h2 id="guides-title">New here?<br>Start with an invitation.</h2></div><a class="as-button" href="/screenr/guides">Browse all <%= Object.keys(guides).length %> guides <span aria-hidden="true">↗</span></a></div><div class="as-grid as-grid-4"><% for (const key of ['getting-started', 'tracking', 'recommending', 'settings']) { %><a class="as-card" href="/screenr/guides/<%= key %>"><span class="as-eyebrow"><%= guides[key].label %></span><h3><%= guides[key].title %></h3><span class="as-card-arrow" aria-hidden="true">↗</span></a><% } %></div><p class="as-note">Screenr’s <a href="https://screenr.club/privacy">privacy policy</a>, <a href="https://screenr.club/terms">Terms of Use</a>, and <a href="https://screenr.club/support">support</a> live on screenr.club.</p></div></section>
+</main>
+<%- include('partials/footer') %>

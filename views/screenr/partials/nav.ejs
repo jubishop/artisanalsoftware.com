@@ -1,0 +1,15 @@
+<a class="as-skip" href="#main">Skip to content</a>
+<header class="as-header">
+  <div class="as-container as-header-inner">
+    <a class="as-brand" href="/screenr" aria-label="Screenr home">
+      <img class="as-brand-mark" src="<%= assetUrl('/public/images/screenr/app-icon.png') %>" alt="" width="36" height="36">
+      <span class="as-brand-name">Screenr<span class="as-brand-note">by Artisanal Software</span></span>
+    </a>
+    <nav aria-label="Main navigation" class="as-nav">
+      <a href="/screenr/feed" <%- locals.activePage === 'feed' ? 'aria-current="page"' : '' %>>Friends feed</a>
+      <a href="/screenr/recommendations" <%- locals.activePage === 'recommendations' ? 'aria-current="page"' : '' %>>Recommendations</a>
+      <a href="/screenr/watch-together" <%- locals.activePage === 'watch-together' ? 'aria-current="page"' : '' %>>Watch together</a>
+      <a href="/screenr/guides" class="as-nav-cta" <%- locals.activePage === 'guides' ? 'aria-current="page"' : '' %>>The guide <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
