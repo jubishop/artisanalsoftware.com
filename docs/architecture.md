@@ -62,9 +62,10 @@ dates are not recorded here.
 
 ## Shared design
 
-Every page uses one stylesheet, `public/css/studio.css`, with the studio
-design the owner asked for on 2026-12-16 (jubishop/artisanalsoftware.com#16):
-warm paper neutrals, serif display type, and one accent color per app. It
+Every page uses one stylesheet, `public/css/studio.css`. On 2026-12-16 the
+owner asked for one studio design across the site, leaving its direction to
+the implementer (jubishop/artisanalsoftware.com#16); it uses warm paper
+neutrals, serif display type, and one accent color per app. It
 defines the design tokens (color, type scale, and spacing) as CSS custom
 properties, the shared components (header, footer, buttons, cards, eyebrows,
 and screenshot frames), and the page layouts. Its classes start with `as-` so
