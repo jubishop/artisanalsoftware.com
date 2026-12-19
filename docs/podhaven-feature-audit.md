@@ -41,7 +41,7 @@ cards:
 
 - The recommendation model and scoring run on device:
   `PodHaven/Recommendations/RecommendationEngine.swift` and
-  `Recommendations/Extensions/NLContextualEmbedding.swift`.
+  `PodHaven/Recommendations/Extensions/NLContextualEmbedding.swift`.
 - No account holds your library: the app has no sign-in, iCloud, or sync code
   or entitlement, as the privacy page, `content/podhaven-privacy.js`, says.
 - No subscription fees or ads: the App Store lists PodHaven as free, StoreKit
