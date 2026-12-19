@@ -45,9 +45,9 @@ RSS routes return 400 for missing or invalid input and 500 for fetch or parse
 errors. An episode missing from its feed returns 404. Episode links support
 the optional `startTime` timestamp in seconds. Marketing copy and screenshot
 placements are in the [PodHaven](podhaven-content.md) and
-[Screenr](screenr-content.md) content guides. Screenr's feature and guide
-routes take their keys from its content modules, so an unknown key returns
-404. Screenr's privacy policy, terms, support page, and API reference stay on
+[Screenr](screenr-content.md) content guides. Each app's feature and guide
+routes take their lowercase keys from its content modules and, like every
+Express route, match them in any case; an unknown key returns 404. Screenr's privacy policy, terms, support page, and API reference stay on
 screenr.club. Link activation and device checks are in
 [the Universal Links runbook](universal-links.md).
 
@@ -91,7 +91,16 @@ pages.
 The studio header and footer are `views/partials/studio-header.ejs` and
 `studio-footer.ejs`; each app's are in its `views/<app>/partials/`, and use
 the same shared classes. Both apps' pages frame screenshots with
-`views/partials/screenshot.ejs`.
+`views/partials/screenshot.ejs`, and every page's head takes its
+`theme-color` from `views/partials/theme-color.ejs`.
+
+One render helper, `controllers/appSite.js`, serves both apps' marketing
+pages from a description of each app in its controller: its name, base path,
+icon and touch icon, detail-page eyebrow and closing heading, and content
+modules. Every app page uses the shared head, `views/partials/app-head.ejs`,
+and every feature, guide, and PodHaven privacy page renders from
+`views/app-detail.ejs`. Each app keeps its own landing page, guide index,
+nav, and footer in `views/<app>/`, since their copy differs.
 
 The homepage and error pages use `public/images/studio-icon.png` as their
 icon and Apple touch icon: the header's "A" mark scaled to 180 × 180, in New
@@ -105,6 +114,7 @@ and episode pages use the feed's artwork.
 `test/studioDesign.test.js` checks that every page type:
 
 - links only this stylesheet and names its app;
+- sets its theme colors to the stylesheet's light and dark `--paper`;
 - except podcast and episode pages, declares as its icons a PNG of at least
   180 × 180 through `assetUrl(...)`, since Chrome and Firefox can't decode a
   TIFF or other image named `.png`, and as its Apple touch icon a square one

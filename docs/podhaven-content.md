@@ -6,8 +6,10 @@ status: current
 
 The `/podhaven` website includes eight feature pages and nine guides. Feature
 copy is in `content/podhaven-features.js`; guide copy is in
-`content/podhaven-guides.js`. They share the `views/podhaven/detail.ejs` template.
-Existing feature and guide URLs remain supported.
+`content/podhaven-guides.js`, and each object key is its page's URL segment.
+They render from `views/app-detail.ejs`, which Screenr's pages share; see
+[shared design](architecture.md#shared-design). Existing feature and guide
+URLs remain supported.
 
 Screenshot captions, alt text, and capture instructions live in
 `content/podhaven-screenshots.js`. New captures go in

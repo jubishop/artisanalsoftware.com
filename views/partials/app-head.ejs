@@ -8,18 +8,17 @@
 
   <meta name="description" content="<%= pageDescription %>">
   <meta name="author" content="Artisanal Software">
-  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <%- include('theme-color') -%>
 
-  <link rel="icon" href="<%= assetUrl('/public/images/screenr/app-icon.png') %>" type="image/png">
-  <link rel="apple-touch-icon" href="<%= assetUrl('/public/images/screenr/apple-touch-icon.png') %>">
+  <link rel="icon" href="<%= assetUrl(site.icon) %>" type="image/png">
+  <link rel="apple-touch-icon" href="<%= assetUrl(site.touchIcon) %>">
 
   <meta property="og:title" content="<%= pageTitle %>">
   <meta property="og:description" content="<%= pageDescription %>">
   <meta property="og:image" content="<%= baseUrl %><%= ogImage %>">
   <meta property="og:url" content="<%= baseUrl %><%= canonicalPath %>">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Screenr">
+  <meta property="og:site_name" content="<%= site.name %>">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<%= pageTitle %>">

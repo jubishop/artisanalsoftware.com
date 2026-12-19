@@ -67,6 +67,20 @@ describe('PodHaven feature site', function () {
     for (const asset of assets) await request(app).get(asset).expect(200)
   })
 
+  // Express matches routes case-insensitively, as PodHaven's per-page routes did.
+  it('serves mixed-case feature and guide URLs under their canonical URLs', async function () {
+    for (const [path, canonical] of [['/podhaven/Recommendations', '/podhaven/recommendations'], ['/PodHaven/Guides/Smart-Lists', '/podhaven/guides/smart-lists']]) {
+      const response = await request(app).get(path).expect(200)
+      expect(response.text, path).to.include(`rel="canonical" href="https://artisanalsoftware.com${canonical}"`)
+    }
+  })
+
+  it('returns 404 for unknown features and guides', async function () {
+    for (const path of ['/podhaven/nope', '/podhaven/guides/nope', '/podhaven/constructor', '/podhaven/guides/__proto__', '/podhaven/open']) {
+      await request(app).get(path).expect(404)
+    }
+  })
+
   it('uses clearly labeled placeholders without broken image requests for missing captures', async function () {
     const ejs = require('ejs')
     const path = require('path')
