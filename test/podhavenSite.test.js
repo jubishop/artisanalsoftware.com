@@ -81,6 +81,17 @@ describe('PodHaven feature site', function () {
     }
   })
 
+  it('takes the guide index\'s featured guide and the homepage\'s guide count from the guide content', async function () {
+    const { escapeXML } = require('ejs')
+    const guides = require('../content/podhaven-guides')
+    const index = (await request(app).get('/podhaven/guides').expect(200)).text
+    const featured = index.match(/<a class="as-card as-card-feature"[\s\S]*?<\/a>/)[0]
+    expect(featured).to.include(`<h2>${escapeXML(guides['getting-started'].title)}</h2>`)
+    expect(featured).to.include(`<p>${escapeXML(guides['getting-started'].description)}</p>`)
+    const landing = (await request(app).get('/podhaven').expect(200)).text
+    expect(landing).to.include(`Browse all ${Object.keys(guides).length} guides`)
+  })
+
   it('uses clearly labeled placeholders without broken image requests for missing captures', async function () {
     const ejs = require('ejs')
     const path = require('path')

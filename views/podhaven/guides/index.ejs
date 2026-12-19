@@ -8,7 +8,7 @@
     <p class="as-lead">A little guidance for your next listen. Get more from on-device recommendations, build useful Smart Lists and filters, and tune the settings to fit your life.</p>
   </header>
   <section class="as-grid as-grid-2" aria-label="Guides by topic">
-    <a class="as-card as-card-feature" href="/podhaven/guides/getting-started"><div><span class="as-eyebrow">New here? Start with this.</span><h2>Your first good listen.</h2><p>Add your shows, set your pace, and meet the parts that make PodHaven personal.</p></div><span class="as-card-arrow" aria-hidden="true">↗</span></a>
+    <a class="as-card as-card-feature" href="/podhaven/guides/getting-started"><div><span class="as-eyebrow">New here? Start with this.</span><h2><%= guides['getting-started'].title %></h2><p><%= guides['getting-started'].description %></p></div><span class="as-card-arrow" aria-hidden="true">↗</span></a>
     <% for (const [key, guide] of Object.entries(guides)) { if (key === 'getting-started') continue; %>
       <a href="/podhaven/guides/<%= key %>" class="as-card"><span class="as-eyebrow"><%= guide.label %></span><h2><%= guide.title %></h2><p><%= guide.description %></p><span class="as-card-arrow" aria-hidden="true">↗</span></a>
     <% } %>
