@@ -8,7 +8,8 @@
 
   <meta name="description" content="<%= pageDescription %>">
   <meta name="author" content="Justin Bishop">
-  <meta name="theme-color" content="#0d7aff">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 
   <link rel="icon" href="/public/images/podhaven/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/public/images/podhaven/icon.png">
@@ -27,142 +28,106 @@
 
   <link rel="canonical" href="<%= baseUrl %><%= canonicalPath %>">
 
-  <link rel="stylesheet" href="<%= assetUrl('/public/css/podhavenLanding.css') %>">
+  <link rel="stylesheet" href="<%= assetUrl('/public/css/studio.css') %>">
 </head>
-<body class="ph-body">
-  <header class="ph-nav">
-    <div class="ph-container ph-nav-inner">
-      <a class="ph-nav-brand" href="/">
-        <span class="ph-nav-brand-mark" aria-hidden="true">A</span>
-        <span class="ph-nav-brand-text">Artisanal Software</span>
-      </a>
-      <nav class="ph-nav-links" aria-label="Site navigation">
-        <a href="#products">Products</a>
-        <a href="#philosophy">Philosophy</a>
-        <a href="#about">About</a>
-        <a href="/podhaven" class="ph-nav-cta">PodHaven</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="ph-hero">
-    <div class="ph-container ph-hero-grid">
-      <div class="ph-hero-copy">
-        <div class="ph-eyebrow">Independent Software Studio</div>
-        <h1 class="ph-hero-title">Software, made by hand.</h1>
-        <p class="ph-hero-sub">Artisanal Software builds thoughtful tools for people who care about the details. Personal software, carefully made and shipped when it's ready.</p>
-        <div class="ph-cta-row">
-          <a class="ph-cta ph-cta-primary" href="/podhaven">Discover PodHaven</a>
-          <a class="ph-cta ph-cta-ghost" href="https://github.com/jubishop" target="_blank" rel="noopener">GitHub</a>
-          <a class="ph-cta ph-cta-secondary" href="https://discord.gg/cMCJeuVY2f" target="_blank" rel="noopener">Join the Discord</a>
-        </div>
-        <ul class="ph-hero-bullets">
-          <li>One person. Hand-tuned. No committee design.</li>
-          <li>On-device recommendations built around your taste.</li>
-          <li>Source-available — read the code, audit the claims.</li>
-          <li>No subscriptions, no surveillance, no enshittification.</li>
-        </ul>
+<body data-app="studio">
+<%- include('partials/studio-header') %>
+<main id="main">
+  <section class="as-container as-hero" aria-labelledby="hero-title">
+    <div>
+      <p class="as-eyebrow">Independent Software Studio</p>
+      <h1 id="hero-title">Software, made <em>by hand.</em></h1>
+      <p class="as-lead">Artisanal Software builds thoughtful tools for people who care about the details. Personal software, carefully made and shipped when it's ready.</p>
+      <div class="as-actions">
+        <a class="as-button" href="/podhaven">Discover PodHaven <span aria-hidden="true">↗</span></a>
+        <a class="as-button as-button-quiet" href="https://github.com/jubishop" target="_blank" rel="noopener">GitHub</a>
+        <a class="as-text-link" href="https://discord.gg/cMCJeuVY2f" target="_blank" rel="noopener">Join the Discord <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="ph-hero-shot">
-        <img src="/public/images/podhaven/episode-detail.png" alt="PodHaven episode detail screen — Artisanal Software's flagship iOS podcast app." width="1320" height="2868" loading="eager">
+      <ul class="as-marks">
+        <li>One person. Hand-tuned. No committee design.</li>
+        <li>On-device recommendations built around your taste.</li>
+        <li>Source-available — read the code, audit the claims.</li>
+        <li>No subscriptions, no surveillance, no enshittification.</li>
+      </ul>
+    </div>
+    <div class="as-stage">
+      <figure class="as-shot">
+        <span class="as-shot-frame"><img src="<%= assetUrl('/public/images/podhaven/episode-detail.png') %>" alt="PodHaven episode detail screen — Artisanal Software's flagship iOS podcast app." width="1320" height="2868" loading="eager"></span>
       </figure>
     </div>
   </section>
 
-  <section class="ph-section ph-section-alt" id="products">
-    <div class="ph-container">
-      <div class="ph-eyebrow">Products</div>
-      <h2 class="ph-section-title">What we make.</h2>
-      <p class="ph-lede">One product today. More to come — but only when each one is worth your time.</p>
-
-      <div class="ph-feature" style="margin-top: 32px;">
-        <div class="ph-feature-copy">
-          <div class="ph-eyebrow">PodHaven · iOS</div>
-          <h2 class="ph-section-title">The podcast app that learns what you actually want to hear.</h2>
+  <section class="as-band as-band-alt" id="products" aria-labelledby="products-title">
+    <div class="as-container">
+      <div class="as-section-heading">
+        <div><p class="as-eyebrow">Products</p><h2 id="products-title">What we make.</h2></div>
+        <p>One product today. More to come — but only when each one is worth your time.</p>
+      </div>
+      <article class="as-product" data-app="podhaven">
+        <div>
+          <p class="as-product-label"><img src="<%= assetUrl('/public/images/podhaven/app-icon.png') %>" alt="" width="44" height="44"><span class="as-eyebrow">PodHaven · iOS</span></p>
+          <h3>The podcast app that learns what you actually want to hear.</h3>
           <p>Personal recommendations built and scored entirely on your device. Smart Lists, flexible filters, and custom tags to organize your library. Configurable silence skipping for downloaded episodes and CarPlay for listening on the road. Plus offline listening, transcripts, sharing, widgets, and settings for each podcast’s routine.</p>
           <p>Built on modern Swift, source-available on GitHub, and available now on the App Store.</p>
-          <div class="ph-cta-row">
-            <a class="ph-cta ph-cta-primary" href="https://apps.apple.com/us/app/podhaven/id6744904018">Download on the App Store</a>
-            <a class="ph-cta ph-cta-ghost" href="/podhaven">Tour PodHaven</a>
-            <a class="ph-cta ph-cta-ghost" href="/podhaven/guides">Read the guides</a>
-            <a class="ph-cta ph-cta-ghost" href="https://github.com/jubishop/podhaven" target="_blank" rel="noopener">View on GitHub</a>
+          <div class="as-actions">
+            <a class="as-button" href="https://apps.apple.com/us/app/podhaven/id6744904018">Download on the App Store <span aria-hidden="true">↗</span></a>
+            <a class="as-button as-button-quiet" href="/podhaven">Tour PodHaven</a>
+            <a class="as-text-link" href="/podhaven/guides">Read the guides</a>
+            <a class="as-text-link" href="https://github.com/jubishop/podhaven" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="ph-feature-shot">
-          <img src="/public/images/podhaven/up-next.png" alt="PodHaven Up Next showing a queue of episodes followed by the on-device Recommended section." loading="lazy">
+        <figure class="as-shot">
+          <span class="as-shot-frame"><img src="<%= assetUrl('/public/images/podhaven/up-next.png') %>" alt="PodHaven Up Next showing a queue of episodes followed by the on-device Recommended section." width="1206" height="2622" loading="lazy"></span>
         </figure>
-      </div>
+      </article>
     </div>
   </section>
 
-  <section class="ph-section" id="philosophy">
-    <div class="ph-container">
-      <div class="ph-eyebrow">Philosophy</div>
-      <h2 class="ph-section-title">Things we believe.</h2>
-      <p class="ph-lede">Software has gotten worse, on average, every year for the last decade. We don't think that has to be true.</p>
-      <div class="ph-grid">
-        <div class="ph-card">
-          <h3>Privacy is a feature, not a flag.</h3>
-          <p>PodHaven's recommendation model and scoring run on your device. Feeds, search, and downloads use the network. Sentry diagnostics and in-app feedback help us investigate problems.</p>
-        </div>
-        <div class="ph-card">
-          <h3>On-device, by default.</h3>
-          <p>Modern phones are absurdly capable. Recommendations, search, ranking — they belong on your device, not behind someone else's API key.</p>
-        </div>
-        <div class="ph-card">
-          <h3>Source-available.</h3>
-          <p>Our code is public. Read it, audit it, fork it, build it yourself. Trust that's grounded in code is the only kind worth having.</p>
-        </div>
-        <div class="ph-card">
-          <h3>No subscriptions for software.</h3>
-          <p>You should be able to buy software, own it, and keep using it. Recurring revenue isn't a substitute for shipping things people want.</p>
-        </div>
-        <div class="ph-card">
-          <h3>Hand-tuned, not template-built.</h3>
-          <p>Every interaction, every animation, every margin gets attention. The "hundred small things" are the actual product — they just don't show up on a feature list.</p>
-        </div>
-        <div class="ph-card">
-          <h3>Ship when it's ready.</h3>
-          <p>No artificial release cadences, no quarterly OKRs forcing half-baked features. We ship when something is good. We don't ship when it isn't.</p>
+  <section class="as-container as-section" id="philosophy" aria-labelledby="philosophy-title">
+    <div class="as-section-heading">
+      <div><p class="as-eyebrow">Philosophy</p><h2 id="philosophy-title">Things we believe.</h2></div>
+      <p>Software has gotten worse, on average, every year for the last decade. We don't think that has to be true.</p>
+    </div>
+    <div class="as-grid as-grid-numbered">
+      <article class="as-card">
+        <h3>Privacy is a feature, not a flag.</h3>
+        <p>PodHaven's recommendation model and scoring run on your device. Feeds, search, and downloads use the network. Sentry diagnostics and in-app feedback help us investigate problems.</p>
+      </article>
+      <article class="as-card">
+        <h3>On-device, by default.</h3>
+        <p>Modern phones are absurdly capable. Recommendations, search, ranking — they belong on your device, not behind someone else's API key.</p>
+      </article>
+      <article class="as-card">
+        <h3>Source-available.</h3>
+        <p>Our code is public. Read it, audit it, fork it, build it yourself. Trust that's grounded in code is the only kind worth having.</p>
+      </article>
+      <article class="as-card">
+        <h3>No subscriptions for software.</h3>
+        <p>You should be able to buy software, own it, and keep using it. Recurring revenue isn't a substitute for shipping things people want.</p>
+      </article>
+      <article class="as-card">
+        <h3>Hand-tuned, not template-built.</h3>
+        <p>Every interaction, every animation, every margin gets attention. The "hundred small things" are the actual product — they just don't show up on a feature list.</p>
+      </article>
+      <article class="as-card">
+        <h3>Ship when it's ready.</h3>
+        <p>No artificial release cadences, no quarterly OKRs forcing half-baked features. We ship when something is good. We don't ship when it isn't.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="as-band as-band-ink" id="about" aria-labelledby="about-title">
+    <div class="as-container as-split">
+      <div><p class="as-eyebrow">About</p><h2 id="about-title">A studio of <em>one.</em></h2></div>
+      <div>
+        <p class="as-lead">Artisanal Software is the work of <strong>Justin Bishop</strong> — engineer, long-time podcast nerd, and reluctant subscription-skeptic. The studio is small on purpose: one person, deep focus, no roadmap meetings.</p>
+        <p class="as-lead">If you'd like to follow along, the Discord is the most active channel. Code lives on GitHub. Ideas, bug reports, and well-argued disagreements are all welcome.</p>
+        <div class="as-actions">
+          <a class="as-button" href="https://discord.gg/cMCJeuVY2f" target="_blank" rel="noopener">Join the Discord <span aria-hidden="true">↗</span></a>
+          <a class="as-button as-button-quiet" href="https://github.com/jubishop" target="_blank" rel="noopener">github.com/jubishop</a>
         </div>
       </div>
     </div>
   </section>
-
-  <section class="ph-section ph-section-alt" id="about">
-    <div class="ph-container">
-      <div class="ph-eyebrow">About</div>
-      <h2 class="ph-section-title">A studio of one.</h2>
-      <p class="ph-lede">Artisanal Software is the work of <strong style="color: var(--ph-text);">Justin Bishop</strong> — engineer, long-time podcast nerd, and reluctant subscription-skeptic. The studio is small on purpose: one person, deep focus, no roadmap meetings.</p>
-      <p class="ph-lede">If you'd like to follow along, the Discord is the most active channel. Code lives on GitHub. Ideas, bug reports, and well-argued disagreements are all welcome.</p>
-      <div class="ph-cta-row">
-        <a class="ph-cta ph-cta-secondary" href="https://discord.gg/cMCJeuVY2f" target="_blank" rel="noopener">Join the Discord</a>
-        <a class="ph-cta ph-cta-ghost" href="https://github.com/jubishop" target="_blank" rel="noopener">github.com/jubishop</a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="ph-footer">
-    <div class="ph-container ph-footer-inner">
-      <div class="ph-footer-cols">
-        <div class="ph-footer-col">
-          <h4>Products</h4>
-          <a href="/podhaven">PodHaven</a>
-          <a href="/podhaven/guides">PodHaven Guides</a>
-        </div>
-        <div class="ph-footer-col">
-          <h4>Project</h4>
-          <a href="https://github.com/jubishop" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://discord.gg/cMCJeuVY2f" target="_blank" rel="noopener">Discord</a>
-        </div>
-        <div class="ph-footer-col">
-          <h4>Studio</h4>
-          <a href="#philosophy">Philosophy</a>
-          <a href="#about">About</a>
-        </div>
-      </div>
-      <p class="ph-footer-meta">© <%= new Date().getFullYear() %> Justin Bishop. Artisanal Software is an independent studio. Source-available license.</p>
-    </div>
-  </footer>
-</body>
-</html>
+</main>
+<%- include('partials/studio-footer') %>

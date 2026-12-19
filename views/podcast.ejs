@@ -10,6 +10,8 @@
   <!-- SEO Meta Tags -->
   <meta name="description" content="<%= metaDescription %>">
   <meta name="author" content="<%= podcast.author %>">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 
   <!-- Favicon -->
   <% if (podcast.imageUrl) { %>
@@ -36,55 +38,49 @@
   <% } %>
 
   <!-- CSS -->
-  <link rel="stylesheet" href="<%= assetUrl('/public/css/styles.css') %>">
+  <link rel="stylesheet" href="<%= assetUrl('/public/css/studio.css') %>">
 </head>
-<body>
-  <div class="container">
-    <div class="podcast-header">
-      <% if (podcast.imageUrl) { %>
-      <img src="<%= podcast.imageUrl %>" alt="<%= podcast.title %>" class="podcast-image">
+<body data-app="podhaven">
+<%- include('podhaven/partials/nav') %>
+<main id="main" class="as-container">
+  <header class="as-media-header">
+    <% if (podcast.imageUrl) { %>
+    <img src="<%= podcast.imageUrl %>" alt="<%= podcast.title %>" class="as-artwork">
+    <% } %>
+    <div>
+      <p class="as-eyebrow">Podcast</p>
+      <h1><%= podcast.title %></h1>
+      <p class="as-byline">By <%= podcast.author %></p>
+      <% if (podcast.descriptionHtml) { %>
+      <div class="as-prose"><%- podcast.descriptionHtml %></div>
+      <% } else { %>
+      <p class="as-prose"><%= podcast.description %></p>
       <% } %>
-
-      <div class="podcast-info">
-        <h1 class="podcast-title"><%= podcast.title %></h1>
-        <p class="podcast-author">By <%= podcast.author %></p>
-
-        <% if (podcast.descriptionHtml) { %>
-        <div class="podcast-description"><%- podcast.descriptionHtml %></div>
-        <% } else { %>
-        <p class="podcast-description"><%= podcast.description %></p>
+      <div class="as-actions">
+        <a href="<%= podcastShareLink %>" class="as-button">Open in PodHaven</a>
+        <% if (podcast.link) { %>
+        <a href="<%= podcast.link %>" class="as-button as-button-quiet" target="_blank">Visit Website <span aria-hidden="true">↗</span></a>
         <% } %>
-
-        <div class="podcast-links">
-          <% if (podcast.link) { %>
-          <a href="<%= podcast.link %>" class="btn btn-secondary" target="_blank">Visit Website</a>
-          <% } %>
-          <a href="<%= podcastShareLink %>" class="btn btn-primary">Open in PodHaven</a>
-        </div>
       </div>
     </div>
+  </header>
 
-    <div class="episodes-section">
-      <h2>Episodes</h2>
-      <div class="episodes-list">
-        <% episodes.forEach(episode => { %>
-        <div class="episode-item">
-          <div class="episode-content">
-            <h3 class="episode-title">
-              <a href="<%= episode.webUrl %>"><%= episode.title %></a>
-            </h3>
-            <p class="episode-date"><%= new Date(episode.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
-            <% if (episode.duration) { %>
-            <p class="episode-duration">Duration: <%= episode.duration %></p>
-            <% } %>
-          </div>
-          <div class="episode-actions">
-            <a href="<%= episode.shareLink %>" class="btn btn-primary btn-small">Open in PodHaven</a>
-          </div>
+  <section class="as-media-section" aria-labelledby="episodes-title">
+    <h2 id="episodes-title">Episodes</h2>
+    <ol class="as-episode-list">
+      <% episodes.forEach(episode => { %>
+      <li class="as-episode-row">
+        <div>
+          <h3><a href="<%= episode.webUrl %>"><%= episode.title %></a></h3>
+          <p class="as-meta">
+            <span><%= new Date(episode.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+            <% if (episode.duration) { %><span>Duration: <%= episode.duration %></span><% } %>
+          </p>
         </div>
-        <% }); %>
-      </div>
-    </div>
-  </div>
-</body>
-</html>
+        <a href="<%= episode.shareLink %>" class="as-button as-button-quiet as-button-small">Open in PodHaven</a>
+      </li>
+      <% }); %>
+    </ol>
+  </section>
+</main>
+<%- include('podhaven/partials/footer') %>

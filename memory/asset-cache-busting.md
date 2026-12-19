@@ -20,7 +20,7 @@ Commit `97d9159` introduced the content-hash URL helper. It produces a new
 query string when asset contents change. For example:
 
 ```ejs
-<link rel="stylesheet" href="<%= assetUrl('/public/css/podhaven.css') %>">
+<link rel="stylesheet" href="<%= assetUrl('/public/css/studio.css') %>">
 ```
 
 Do not add a bare reused stylesheet URL. Verify a changed asset gets a new

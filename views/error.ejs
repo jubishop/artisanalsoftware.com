@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
   <title><%= statusCode %> - <%= errorTitle %></title>
-  <link rel="stylesheet" href="<%= assetUrl('/public/css/styles.css') %>">
+  <link rel="stylesheet" href="<%= assetUrl('/public/css/studio.css') %>">
 </head>
-<body>
-  <div class="error-container">
-    <div class="error-content">
-      <h1 class="error-code"><%= statusCode %></h1>
-      <h2 class="error-title"><%= errorTitle %></h2>
-      <p class="error-message"><%= errorMessage %></p>
-      <a href="/" class="error-link">Go Home</a>
-    </div>
-  </div>
-</body>
-</html>
+<body data-app="studio">
+<%- include('partials/studio-header') %>
+<main id="main" class="as-container as-error">
+  <p class="as-error-code"><%= statusCode %></p>
+  <h1><%= errorTitle %></h1>
+  <p><%= errorMessage %></p>
+  <div class="as-actions"><a class="as-button" href="/">Go Home</a></div>
+</main>
+<%- include('partials/studio-footer') %>

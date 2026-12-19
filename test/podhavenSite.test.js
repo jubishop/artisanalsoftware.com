@@ -78,10 +78,4 @@ describe('PodHaven feature site', function () {
     expect(html).to.include('App screenshot to be added')
     expect(html).not.to.include('<img')
   })
-
-  it('keeps the studio homepage on its original stylesheet', async function () {
-    const response = await request(app).get('/').expect(200)
-    expect(response.text).to.include('/public/css/podhavenLanding.css?v=')
-    expect(response.text).not.to.include('/public/css/podhaven.css')
-  })
 })

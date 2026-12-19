@@ -1,6 +1,8 @@
 const { parsePodcastFeed } = require('../services/rssParser')
 const { generatePodcastLink, generatePodcastWebUrl, generateEpisodeLink } = require('../services/urlHelper')
 const { createMetaDescription, createOgDescription } = require('../services/htmlHelper')
+const features = require('../content/podhaven-features')
+const guides = require('../content/podhaven-guides')
 
 /**
  * Podcast Page Controller
@@ -48,6 +50,8 @@ async function showPodcast(req, res) {
 
     // Render podcast page
     res.render('podcast', {
+      features,
+      guides,
       podcast: podcastData,
       episodes: episodesWithLinks,
       podcastShareLink,

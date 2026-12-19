@@ -1,6 +1,8 @@
 const { findEpisodeByGuid } = require('../services/rssParser')
 const { generateEpisodeLink, generateEpisodeWebUrl, parseTimestamp } = require('../services/urlHelper')
 const { createMetaDescription, createOgDescription, processTimestamps, secondsToTimestamp, formatDuration } = require('../services/htmlHelper')
+const features = require('../content/podhaven-features')
+const guides = require('../content/podhaven-guides')
 
 /**
  * Episode Page Controller
@@ -72,6 +74,8 @@ async function showEpisode(req, res) {
 
     // Render episode page
     res.render('episode', {
+      features,
+      guides,
       episode: episodeData.episode,
       podcast: episodeData.podcast,
       episodeImage,

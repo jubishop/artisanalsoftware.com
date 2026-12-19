@@ -10,6 +10,8 @@
   <!-- SEO Meta Tags -->
   <meta name="description" content="<%= metaDescription %>">
   <meta name="author" content="<%= podcast.title %>">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 
   <!-- Favicon -->
   <% if (episodeImage) { %>
@@ -39,55 +41,43 @@
   <% } %>
 
   <!-- CSS -->
-  <link rel="stylesheet" href="<%= assetUrl('/public/css/styles.css') %>">
+  <link rel="stylesheet" href="<%= assetUrl('/public/css/studio.css') %>">
 </head>
-<body>
-  <div class="container">
-    <div class="episode-header">
-      <% if (episodeImage) { %>
-      <img src="<%= episodeImage %>" alt="<%= episode.title %>" class="episode-image">
+<body data-app="podhaven">
+<%- include('podhaven/partials/nav') %>
+<main id="main" class="as-container">
+  <header class="as-media-header">
+    <% if (episodeImage) { %>
+    <img src="<%= episodeImage %>" alt="<%= episode.title %>" class="as-artwork">
+    <% } %>
+    <div>
+      <p class="as-eyebrow">Episode</p>
+      <h1><%= episode.title %></h1>
+      <p class="as-byline">From <a href="<%= podcastPageUrl %>"><%= podcast.title %></a></p>
+      <p class="as-meta">
+        <span><%= new Date(episode.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+        <% if (episode.duration) { %><span>Duration: <%= episode.duration %></span><% } %>
+      </p>
+      <% if (episode.audioUrl) { %>
+      <audio class="as-audio" controls>
+        <source src="<%= episode.audioUrl %><%= startTime ? '#t=' + startTime : '' %>" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
       <% } %>
-
-      <div class="episode-info">
-        <h1 class="episode-title"><%= episode.title %></h1>
-
-        <p class="episode-podcast">
-          From <a href="<%= podcastPageUrl %>"><%= podcast.title %></a>
-        </p>
-
-        <div class="episode-meta">
-          <p class="episode-date">
-            <%= new Date(episode.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>
-          </p>
-          <% if (episode.duration) { %>
-          <p class="episode-duration">Duration: <%= episode.duration %></p>
-          <% } %>
-        </div>
-
-        <% if (episode.audioUrl) { %>
-        <div class="episode-audio">
-          <audio controls>
-            <source src="<%= episode.audioUrl %><%= startTime ? '#t=' + startTime : '' %>" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-        </div>
-        <% } %>
-
-        <div class="episode-links">
-          <a href="<%= episodeShareLink %>" class="btn btn-primary">Open in PodHaven</a>
-          <a href="<%= podcastPageUrl %>" class="btn btn-secondary">View Podcast</a>
-        </div>
+      <div class="as-actions">
+        <a href="<%= episodeShareLink %>" class="as-button">Open in PodHaven</a>
+        <a href="<%= podcastPageUrl %>" class="as-button as-button-quiet">View Podcast</a>
       </div>
     </div>
+  </header>
 
-    <div class="episode-description-section">
-      <h2>Episode Description</h2>
-      <% if (episode.descriptionHtml) { %>
-      <div class="episode-description"><%- episode.descriptionHtml %></div>
-      <% } else { %>
-      <p class="episode-description"><%= episode.description %></p>
-      <% } %>
-    </div>
-  </div>
-</body>
-</html>
+  <section class="as-media-section" aria-labelledby="description-title">
+    <h2 id="description-title">Episode Description</h2>
+    <% if (episode.descriptionHtml) { %>
+    <div class="as-prose"><%- episode.descriptionHtml %></div>
+    <% } else { %>
+    <p class="as-prose"><%= episode.description %></p>
+    <% } %>
+  </section>
+</main>
+<%- include('podhaven/partials/footer') %>
