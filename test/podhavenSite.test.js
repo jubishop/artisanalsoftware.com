@@ -67,6 +67,39 @@ describe('PodHaven feature site', function () {
     for (const asset of assets) await request(app).get(asset).expect(200)
   })
 
+  // Express matches routes case-insensitively, as PodHaven's per-page routes did.
+  it('serves mixed-case feature and guide URLs under their canonical URLs', async function () {
+    for (const [path, canonical] of [['/podhaven/Recommendations', '/podhaven/recommendations'], ['/PodHaven/Guides/Smart-Lists', '/podhaven/guides/smart-lists']]) {
+      const response = await request(app).get(path).expect(200)
+      expect(response.text, path).to.include(`rel="canonical" href="https://artisanalsoftware.com${canonical}"`)
+    }
+  })
+
+  it('returns 404 for unknown features and guides', async function () {
+    for (const path of ['/podhaven/nope', '/podhaven/guides/nope', '/podhaven/constructor', '/podhaven/guides/__proto__', '/podhaven/open']) {
+      await request(app).get(path).expect(404)
+    }
+  })
+
+  // The router rejects a key it can't percent-decode with a 400, which must not become a 500.
+  it('returns 400 for a feature or guide key that is not valid percent-encoding', async function () {
+    for (const path of ['/podhaven/%E0', '/podhaven/guides/%E0']) {
+      const response = await request(app).get(path).expect(400)
+      expect(response.text, path).to.include('<h1>Bad Request</h1>')
+    }
+  })
+
+  it('takes the guide index\'s featured guide and the homepage\'s guide count from the guide content', async function () {
+    const { escapeXML } = require('ejs')
+    const guides = require('../content/podhaven-guides')
+    const index = (await request(app).get('/podhaven/guides').expect(200)).text
+    const featured = index.match(/<a class="as-card as-card-feature"[\s\S]*?<\/a>/)[0]
+    expect(featured).to.include(`<h2>${escapeXML(guides['getting-started'].title)}</h2>`)
+    expect(featured).to.include(`<p>${escapeXML(guides['getting-started'].description)}</p>`)
+    const landing = (await request(app).get('/podhaven').expect(200)).text
+    expect(landing).to.include(`Browse all ${Object.keys(guides).length} guides`)
+  })
+
   it('uses clearly labeled placeholders without broken image requests for missing captures', async function () {
     const ejs = require('ejs')
     const path = require('path')

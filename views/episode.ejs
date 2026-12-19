@@ -10,8 +10,7 @@
   <!-- SEO Meta Tags -->
   <meta name="description" content="<%= metaDescription %>">
   <meta name="author" content="<%= podcast.title %>">
-  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <%- include('partials/theme-color') -%>
 
   <!-- Favicon -->
   <% if (episodeImage) { %>

@@ -47,6 +47,13 @@ function block(css, pattern, label) {
   return tokens(match[1])
 }
 
+function neutrals(css) {
+  return {
+    light: block(css, /(?:^|\})\s*:root\s*\{([^}]*--paper:[^}]*)\}/, 'light neutrals'),
+    dark: block(css, /@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{([^}]*--paper:[^}]*)\}/, 'dark neutrals')
+  }
+}
+
 function luminance(hex) {
   expect(hex, 'contrast-checked tokens must be six-digit hex colors').to.match(/^#[0-9a-f]{6}$/i)
   const channel = value => {
@@ -85,6 +92,16 @@ describe('Shared studio design', function () {
     }
   })
 
+  it('sets every page type\'s theme colors to the stylesheet\'s light and dark paper', async function () {
+    const { light: { paper: light }, dark: { paper: dark } } = neutrals(stylesheet())
+    for (const [route] of [...pageTypes, ...await rssPaths()]) {
+      const html = (await request(app).get(route)).text
+      const themeColors = [...html.matchAll(/<meta name="theme-color" content="([^"]*)" media="\(prefers-color-scheme: (\w+)\)">/g)]
+        .map(([, color, mode]) => [mode, color])
+      expect(themeColors, route).to.deep.equal([['light', light], ['dark', dark]])
+    }
+  })
+
   // Podcast and episode pages use the feed's artwork as their icon instead.
   it('declares a versioned PNG of at least 180 × 180 as every page type\'s icons, its touch icon opaque and square', async function () {
     for (const [route] of pageTypes) {
@@ -117,8 +134,7 @@ describe('Shared studio design', function () {
 
   it('keeps every app accent at WCAG AA contrast in light and dark modes', function () {
     const css = stylesheet()
-    const light = block(css, /(?:^|\})\s*:root\s*\{([^}]*--paper:[^}]*)\}/, 'light neutrals')
-    const dark = block(css, /@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{([^}]*--paper:[^}]*)\}/, 'dark neutrals')
+    const { light, dark } = neutrals(css)
     const band = block(css, /\.as-band-ink\s*\{([^}]*)\}/, 'ink band')
     const apps = [...css.matchAll(/\[data-app="([\w-]+)"\]\s*\{([^}]*)\}/g)].map(([, name, body]) => [name, tokens(body)])
     expect(apps.map(([name]) => name)).to.include.members(['studio', 'podhaven', 'screenr'])

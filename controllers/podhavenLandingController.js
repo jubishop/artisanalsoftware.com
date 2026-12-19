@@ -1,8 +1,6 @@
 const fs = require('fs')
 const path = require('path')
-const config = require('../config')
-const features = require('../content/podhaven-features')
-const guides = require('../content/podhaven-guides')
+const appSite = require('./appSite')
 const screenshotInventory = require('../content/podhaven-screenshots')
 const privacy = require('../content/podhaven-privacy')
 
@@ -14,54 +12,29 @@ const screenshots = Object.fromEntries(screenshotInventory.map(shot => {
   return [shot.id, { ...shot, src }]
 }))
 
-function render(res, template, page, canonicalPath, activePage) {
-  res.render(template, {
-    baseUrl: config.baseUrl,
-    page,
-    features,
-    guides,
-    screenshots,
-    activePage,
-    canonicalPath,
-    pageTitle: `${page.label} — PodHaven`,
-    pageDescription: page.description,
-    ogImage: '/public/images/podhaven/recommended-episode-detail.png'
-  })
-}
-
-function feature(key) {
-  return (req, res) => render(res, 'podhaven/detail', features[key], `/podhaven/${key}`, key)
-}
-
-function guide(key) {
-  return (req, res) => render(res, 'podhaven/detail', guides[key], `/podhaven/guides/${key}`, 'guides')
-}
-
-module.exports = {
-  showPrivacy: (req, res) => render(res, 'podhaven/detail', privacy, '/podhaven/privacy', 'privacy'),
-  showLanding: (req, res) => render(res, 'podhaven/landing', {
+const podhaven = appSite({
+  key: 'podhaven',
+  name: 'PodHaven',
+  basePath: '/podhaven',
+  icon: '/public/images/podhaven/icon.png',
+  touchIcon: '/public/images/podhaven/icon.png',
+  ogImage: '/public/images/podhaven/recommended-episode-detail.png',
+  featureEyebrow: 'Meet your next podcast app',
+  closingHeading: 'There’s more to make your own.',
+  features: require('../content/podhaven-features'),
+  guides: require('../content/podhaven-guides'),
+  screenshots,
+  landing: {
     label: 'Podcasts, at your pace',
     description: 'Meet PodHaven: on-device recommendations, Smart Lists, configurable silence skipping, and CarPlay. Make every listen your own.'
-  }, '/podhaven', 'landing'),
-  showGuidesIndex: (req, res) => render(res, 'podhaven/guides/index', {
+  },
+  guidesIndex: {
     label: 'Guides',
     description: 'Get more from PodHaven with guides to on-device recommendations, Smart Lists and filters, customization, playback, offline listening, and transcripts.'
-  }, '/podhaven/guides', 'guides'),
-  showRecommendations: feature('recommendations'),
-  showTranscripts: feature('transcripts'),
-  showSmartLists: feature('smart-lists'),
-  showPlayer: feature('player'),
-  showQueue: feature('queue'),
-  showLibrary: feature('library'),
-  showOffline: feature('offline'),
-  showCustomization: feature('customization'),
-  showGettingStarted: guide('getting-started'),
-  showSettingsGuide: guide('settings'),
-  showPerPodcastSettings: guide('per-podcast-settings'),
-  showTrainingRecommendations: guide('training-recommendations'),
-  showTranscriptsGuide: guide('transcripts'),
-  showSmartListsGuide: guide('smart-lists'),
-  showListeningTactics: guide('listening-tactics'),
-  showOfflineStorageGuide: guide('offline-storage'),
-  showSharingAndWidgets: guide('sharing-and-widgets')
+  }
+})
+
+module.exports = {
+  ...podhaven,
+  showPrivacy: (req, res) => podhaven.render(res, 'app-detail', privacy, '/podhaven/privacy', 'privacy')
 }

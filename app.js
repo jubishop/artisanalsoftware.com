@@ -2,6 +2,7 @@ const express = require('express')
 const path = require('path')
 const fs = require('fs')
 const crypto = require('crypto')
+const http = require('http')
 const helmet = require('helmet')
 const compression = require('compression')
 const { rateLimit, ipKeyGenerator } = require('express-rate-limit')
@@ -120,37 +121,21 @@ app.use((req, res, next) => {
 // Site root (Artisanal Software studio landing)
 app.get('/', siteController.showHome)
 
-// PodHaven marketing landing pages (no validation needed)
+// Routes with validation middleware (RSS-driven deep-link target pages).
+// Registered before the feature routes below so a feature key can't shadow them.
+app.get('/podhaven/podcast', validateFeedUrl, podcastController.showPodcast)
+app.get('/podhaven/episode', validateFeedUrl, validateGuid, episodeController.showEpisode)
+
+// App marketing pages: feature and guide keys come from content/<app>-*.js.
 app.get('/podhaven', podhavenLandingController.showLanding)
 app.get('/podhaven/privacy', podhavenLandingController.showPrivacy)
-app.get('/podhaven/recommendations', podhavenLandingController.showRecommendations)
-app.get('/podhaven/transcripts', podhavenLandingController.showTranscripts)
-app.get('/podhaven/smart-lists', podhavenLandingController.showSmartLists)
-app.get('/podhaven/player', podhavenLandingController.showPlayer)
-app.get('/podhaven/queue', podhavenLandingController.showQueue)
-app.get('/podhaven/library', podhavenLandingController.showLibrary)
-app.get('/podhaven/offline', podhavenLandingController.showOffline)
-app.get('/podhaven/customization', podhavenLandingController.showCustomization)
 app.get('/podhaven/guides', podhavenLandingController.showGuidesIndex)
-app.get('/podhaven/guides/getting-started', podhavenLandingController.showGettingStarted)
-app.get('/podhaven/guides/settings', podhavenLandingController.showSettingsGuide)
-app.get('/podhaven/guides/per-podcast-settings', podhavenLandingController.showPerPodcastSettings)
-app.get('/podhaven/guides/training-recommendations', podhavenLandingController.showTrainingRecommendations)
-app.get('/podhaven/guides/transcripts', podhavenLandingController.showTranscriptsGuide)
-app.get('/podhaven/guides/smart-lists', podhavenLandingController.showSmartListsGuide)
-app.get('/podhaven/guides/listening-tactics', podhavenLandingController.showListeningTactics)
-app.get('/podhaven/guides/offline-storage', podhavenLandingController.showOfflineStorageGuide)
-app.get('/podhaven/guides/sharing-and-widgets', podhavenLandingController.showSharingAndWidgets)
-
-// Screenr marketing pages: feature and guide keys come from content/screenr-*.js.
+app.get('/podhaven/guides/:guide', podhavenLandingController.showGuide)
+app.get('/podhaven/:feature', podhavenLandingController.showFeature)
 app.get('/screenr', screenrController.showLanding)
 app.get('/screenr/guides', screenrController.showGuidesIndex)
 app.get('/screenr/guides/:guide', screenrController.showGuide)
 app.get('/screenr/:feature', screenrController.showFeature)
-
-// Routes with validation middleware (RSS-driven deep-link target pages)
-app.get('/podhaven/podcast', validateFeedUrl, podcastController.showPodcast)
-app.get('/podhaven/episode', validateFeedUrl, validateGuid, episodeController.showEpisode)
 
 // 404 handler
 app.use((req, res) => {
@@ -161,8 +146,17 @@ app.use((req, res) => {
   })
 })
 
-// Error handling middleware
+// Error handling middleware. A client error keeps its status, such as the
+// router's 400 for a route parameter that isn't valid percent-encoding.
 app.use((err, req, res, next) => {
+  if (err.status >= 400 && err.status < 500) {
+    return res.status(err.status).render('error', {
+      statusCode: err.status,
+      errorTitle: http.STATUS_CODES[err.status],
+      errorMessage: 'This address isn’t valid. Check the link and try again.'
+    })
+  }
+
   console.error(`[ERROR] Unhandled error:`, err)
 
   res.status(500).render('error', {

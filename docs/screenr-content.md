@@ -8,8 +8,9 @@ The `/screenr` website describes Screenr and how to use it, as PodHaven's
 pages do, through seven feature pages and seven guides
 (jubishop/artisanalsoftware.com#14). Feature copy is in
 `content/screenr-features.js` and guide copy in `content/screenr-guides.js`;
-both share the `views/screenr/detail.ejs` template, and each object key is
-its page's URL segment. Restart the server after changing content modules.
+both render from `views/app-detail.ejs`, which PodHaven's pages share, and
+each object key is its page's URL segment. Restart the server after changing
+content modules.
 
 Screenr's pages, like every page on the site, use the shared studio
 stylesheet with Screenr's deep green and lime accent tokens, taken from its
