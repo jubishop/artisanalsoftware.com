@@ -61,6 +61,35 @@ describe('Podcast Route Integration Tests', function() {
       // Check for PodHaven links
       expect(response.text).to.include('podhaven://share?url=');
     });
+
+    it('should format durations given in seconds as the episode page does', async function() {
+      const feedPath = path.join(__dirname, 'fixtures', 'feed-with-second-durations.xml');
+      const feedURL = 'file://' + feedPath;
+
+      const response = await request(app)
+        .get('/podhaven/podcast')
+        .query({ feedURL })
+        .expect(200);
+
+      expect(response.text).to.include('Duration: 47:55');
+      expect(response.text).to.include('Duration: 1:02:05');
+      expect(response.text).to.not.include('Duration: 2875');
+      expect(response.text).to.not.include('Duration: 3725');
+    });
+
+    it('should drop leading zeros from HH:MM:SS durations as the episode page does', async function() {
+      const feedPath = path.join(__dirname, 'fixtures', 'sample-valid-feed.xml');
+      const feedURL = 'file://' + feedPath;
+
+      const response = await request(app)
+        .get('/podhaven/podcast')
+        .query({ feedURL })
+        .expect(200);
+
+      expect(response.text).to.include('Duration: 30:59');
+      expect(response.text).to.include('Duration: 1:00:50');
+      expect(response.text).to.not.include('Duration: 00:30:59');
+    });
   });
 
   describe('404 Handler', function() {
