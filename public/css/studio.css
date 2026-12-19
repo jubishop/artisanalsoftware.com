@@ -494,6 +494,8 @@ a.as-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); tra
 /* ===== Podcasts and episodes ===== */
 
 .as-media-header { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: start; gap: var(--space-6) clamp(2rem, 5vw, 4rem); padding-block: var(--space-7); }
+/* A feed without artwork leaves only the text, which takes the whole row. */
+.as-media-header > :only-child { grid-column: 1 / -1; }
 .as-artwork { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius); background: var(--paper-alt); box-shadow: var(--shadow); }
 .as-media-header h1 { margin-block: var(--space-3); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); }
 .as-byline { font-size: var(--text-lg); color: var(--copy); }
