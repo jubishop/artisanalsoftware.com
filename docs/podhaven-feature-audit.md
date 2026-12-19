@@ -112,7 +112,7 @@ The original September 4 audit retained “App Store coming soon.” The site no
 - Existing public feature/guide URLs are retained. New routes: `/podhaven/transcripts`, `/podhaven/smart-lists`, and their guide counterparts.
 - Static editorial content lives in `content/podhaven-features.js` and `content/podhaven-guides.js`; shared EJS renders the pages, navigation, contents links, and screenshot galleries.
 - The site remains server-rendered with no client-side JavaScript.
-- The PodHaven redesign uses `public/css/podhaven.css`. The studio homepage keeps its existing stylesheet and layout; only its PodHaven summary/privacy claims changed.
+- The PodHaven redesign used `public/css/podhaven.css`, and the studio homepage kept its own stylesheet; only its PodHaven summary/privacy claims changed. Since December 2026 every page uses the [shared studio design](architecture.md#shared-design).
 - See [the screenshot inventory](podhaven-screenshots.md) for the complete set of 24 original captures: 13 new and 10 replacements, plus the supplementary lower podcast-settings capture. These use real app screenshots supplied by the user. Control Center, OPML import, transcription queue and pause controls, publisher transcripts, and transcript filters remain covered in the copy without dedicated screenshots.
 
 ## Validation

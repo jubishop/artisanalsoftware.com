@@ -60,6 +60,35 @@ dates are not recorded here.
 - Preserve existing public feature, guide, podcast, and episode URLs when
   reorganizing content.
 
+## Shared design
+
+Every page uses one stylesheet, `public/css/studio.css`. On 2026-12-16 the
+owner asked for one studio design across the site, leaving its direction to
+the implementer (jubishop/artisanalsoftware.com#16); it uses warm paper
+neutrals, serif display type, and one accent color per app. It
+defines the design tokens (color, type scale, and spacing) as CSS custom
+properties, the shared components (header, footer, buttons, cards, eyebrows,
+and screenshot frames), and the page layouts. Its classes start with `as-` so
+they don't collide with classes in trusted RSS HTML. Light and dark modes
+follow `prefers-color-scheme`.
+
+Each page's `<body>` names its app with `data-app`: `studio` for the homepage
+and error pages, `podhaven` for PodHaven's pages, including the podcast and
+episode pages. An app's pages differ only in their accent tokens and content.
+A `data-app` attribute on an element inside a page switches that part to
+another app's accent, as the homepage does for its PodHaven panel. To add an
+app, such as Screenr, add a `[data-app="<app>"]` block that sets only the
+seven `--accent-*` tokens, then set `data-app` on its pages.
+
+The studio header and footer are `views/partials/studio-header.ejs` and
+`studio-footer.ejs`; PodHaven's are in `views/podhaven/partials/`. Each app's
+header and footer use the same shared classes.
+
+`test/studioDesign.test.js` checks that every page type links only this
+stylesheet and names its app, that every app's accent tokens meet WCAG AA
+contrast against the light and dark neutrals, and that the stylesheet defines
+every `as-` class the pages use and styles no class they don't.
+
 ## Application layout
 
 | Location | Responsibility |
