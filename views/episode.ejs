@@ -52,7 +52,7 @@
     <% } %>
     <div>
       <p class="as-eyebrow">Episode</p>
-      <h1><%= episode.title %></h1>
+      <h1 class="as-media-title"><%= episode.title %></h1>
       <p class="as-byline">From <a href="<%= podcastPageUrl %>"><%= podcast.title %></a></p>
       <p class="as-meta">
         <span><%= new Date(episode.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>

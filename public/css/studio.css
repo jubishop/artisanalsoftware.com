@@ -453,7 +453,8 @@ a.as-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); tra
 .as-article-section { padding-block: var(--space-7); border-bottom: 1px solid var(--rule); scroll-margin-top: var(--space-5); }
 .as-article-section h2 { margin-bottom: var(--space-5); font-size: var(--text-2xl); }
 .as-prose { max-width: var(--measure); color: var(--copy); overflow-wrap: break-word; }
-.as-prose > * + * { margin-top: var(--space-4); }
+/* Space blocks however publisher RSS HTML nests them, as in <div><p>…</p><p>…</p></div>, but not inline content such as timestamp links. */
+.as-prose * + :is(p, ul, ol, dl, blockquote, pre, figure, table, div, img) { margin-top: var(--space-4); }
 .as-prose ul, .as-prose ol { padding-left: 1.4em; }
 .as-prose li + li { margin-top: var(--space-2); }
 .as-prose li::marker { color: var(--accent); }
@@ -461,7 +462,7 @@ a.as-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); tra
 .as-prose dt + dd { margin: var(--space-1) 0 0; }
 .as-prose dd + dt { margin-top: var(--space-4); }
 .as-prose a { color: var(--ink); }
-.as-prose h2, .as-prose h3, .as-prose h4 { margin-top: var(--space-6); font-size: var(--text-xl); }
+.as-prose :is(h1, h2, h3, h4) { margin-top: var(--space-6); font-size: var(--text-xl); }
 .as-prose blockquote { margin-inline: 0; padding-left: var(--space-4); border-left: 3px solid var(--accent); }
 .as-prose img { border-radius: var(--radius-sm); }
 .as-prose .timestamp-link {
@@ -497,7 +498,7 @@ a.as-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); tra
 /* A feed without artwork leaves only the text, which takes the whole row. */
 .as-media-header > :only-child { grid-column: 1 / -1; }
 .as-artwork { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius); background: var(--paper-alt); box-shadow: var(--shadow); }
-.as-media-header h1 { margin-block: var(--space-3); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); }
+.as-media-title { margin-block: var(--space-3); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); }
 .as-byline { font-size: var(--text-lg); color: var(--copy); }
 .as-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
 .as-media-header .as-prose { margin-top: var(--space-5); }
