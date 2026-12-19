@@ -97,11 +97,19 @@ The homepage and error pages use `public/images/studio-icon.png` as their
 icon and Apple touch icon: the header's "A" mark scaled to 180 × 180, in New
 York at weight 500 on `--accent-light`. It has square corners and no
 transparency, as Apple touch icons should, since iOS rounds them itself.
+PodHaven's and Screenr's pages use their app icons. Podcast and episode pages
+use the feed's artwork.
 
-`test/studioDesign.test.js` checks that every page type links only this
-stylesheet and names its app, that every app's accent tokens meet WCAG AA
-contrast against the light and dark neutrals, and that the stylesheet defines
-every `as-` class the pages use and styles no class they don't.
+`test/studioDesign.test.js` checks that every page type:
+
+- links only this stylesheet and names its app;
+- except podcast and episode pages, declares as its icons a PNG of at least
+  180 × 180 through `assetUrl(...)`, since Chrome and Firefox can't decode a
+  TIFF or other image named `.png`.
+
+It also checks that every app's accent tokens meet WCAG AA contrast against
+the light and dark neutrals, and that the stylesheet defines every `as-` class
+the pages use and styles no class they don't.
 
 ## Application layout
 

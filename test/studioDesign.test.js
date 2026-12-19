@@ -74,6 +74,25 @@ describe('Shared studio design', function () {
     }
   })
 
+  // Podcast and episode pages use the feed's artwork as their icon instead.
+  it('declares a versioned PNG of at least 180 × 180 as every page type\'s icons', async function () {
+    for (const [route] of pageTypes) {
+      const html = (await request(app).get(route)).text
+      for (const rel of ['icon', 'apple-touch-icon']) {
+        const link = html.match(new RegExp(`<link rel="${rel}" href="([^"]*)"`))
+        expect(link, `${route} declares ${rel}`).to.not.equal(null)
+        const url = new URL(link[1], 'https://artisanalsoftware.com')
+        expect(url.pathname, `${route} ${rel}`).to.match(/^\/public\/[\w/-]+\.png$/)
+        // Chrome and Firefox can't decode a TIFF or other image named .png.
+        const png = fs.readFileSync(path.join(__dirname, '..', url.pathname))
+        expect(png.subarray(0, 8).toString('hex'), `${route} ${rel} PNG signature`).to.equal('89504e470d0a1a0a')
+        expect(png.readUInt32BE(16), `${route} ${rel} width`).to.be.at.least(180)
+        expect(png.readUInt32BE(20), `${route} ${rel} height`).to.be.at.least(180)
+        expect(url.search, `${route} ${rel} declared through assetUrl()`).to.match(/^\?v=[0-9a-f]{8}$/)
+      }
+    }
+  })
+
   it('retires the per-page stylesheets', async function () {
     for (const retired of ['podhavenLanding.css', 'podhaven.css', 'styles.css']) {
       await request(app).get(`/public/css/${retired}`).expect(404)
