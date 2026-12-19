@@ -1,6 +1,6 @@
 const { parsePodcastFeed } = require('../services/rssParser')
 const { generatePodcastLink, generatePodcastWebUrl, generateEpisodeLink } = require('../services/urlHelper')
-const { createMetaDescription, createOgDescription } = require('../services/htmlHelper')
+const { createMetaDescription, createOgDescription, formatDuration } = require('../services/htmlHelper')
 const features = require('../content/podhaven-features')
 const guides = require('../content/podhaven-guides')
 
@@ -37,9 +37,11 @@ async function showPodcast(req, res) {
     const podcastShareLink = generatePodcastLink(feedURL, req.hostname)
     const podcastWebUrl = generatePodcastWebUrl(feedURL)
 
-    // Generate episode links
+    // Generate episode links and normalize durations (iTunes feeds may return
+    // raw seconds or HH:MM:SS), as the episode page does
     const episodesWithLinks = podcastData.episodes.map(episode => ({
       ...episode,
+      duration: formatDuration(episode.duration),
       shareLink: generateEpisodeLink(feedURL, episode.guid, undefined, req.hostname),
       webUrl: `/podhaven/episode?feedURL=${encodeURIComponent(feedURL)}&guid=${encodeURIComponent(episode.guid)}`
     }))
