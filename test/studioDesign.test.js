@@ -126,6 +126,19 @@ describe('Shared studio design', function () {
     }
   })
 
+  // A touch icon can't have transparency, so only an app whose mark has some needs a second file for it.
+  it('declares each app page\'s brand mark as its icons, so the page downloads the artwork once', async function () {
+    for (const [route] of pageTypes.filter(([, appName]) => appName !== 'studio')) {
+      const html = (await request(app).get(route)).text
+      const mark = html.match(/<img class="as-brand-mark" src="([^"]*)"/)
+      expect(mark, `${route} brand mark`).to.not.equal(null)
+      const markPng = fs.readFileSync(path.join(__dirname, '..', new URL(mark[1], 'https://artisanalsoftware.com').pathname))
+      for (const rel of pngHasAlpha(markPng) ? ['icon'] : ['icon', 'apple-touch-icon']) {
+        expect(html.match(new RegExp(`<link rel="${rel}" href="([^"]*)"`))[1], `${route} ${rel}`).to.equal(mark[1])
+      }
+    }
+  })
+
   it('retires the per-page stylesheets', async function () {
     for (const retired of ['podhavenLanding.css', 'podhaven.css', 'styles.css']) {
       await request(app).get(`/public/css/${retired}`).expect(404)
