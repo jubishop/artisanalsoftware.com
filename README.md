@@ -1,8 +1,9 @@
 # Artisanal Software
 
-The Artisanal Software studio website and PodHaven companion site. Express
-renders marketing pages, app guides, and podcast or episode pages from RSS
-feeds. EJS and CSS provide the interface without client-side JavaScript.
+The Artisanal Software studio website, with feature pages and guides for its
+PodHaven and Screenr apps. Express also renders PodHaven's podcast and episode
+pages from RSS feeds. EJS and CSS provide the interface without client-side
+JavaScript.
 
 ## Start locally
 
@@ -17,8 +18,8 @@ bin/doctor
 npm start
 ```
 
-Open `http://localhost:3000`. Use `/podhaven` for the app website,
-`/podhaven/podcast?feedURL=<RSS_FEED_URL>` for a podcast, or
+Open `http://localhost:3000`. Use `/podhaven` or `/screenr` for an app's
+pages, `/podhaven/podcast?feedURL=<RSS_FEED_URL>` for a podcast, or
 `/podhaven/episode?feedURL=<RSS_FEED_URL>&guid=<EPISODE_GUID>` for an episode.
 
 `npm ci` enforces the declared minimum Node version. `npm start` and
