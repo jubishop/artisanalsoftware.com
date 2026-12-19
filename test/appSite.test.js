@@ -81,6 +81,16 @@ for (const site of apps) {
       for (const page of guidePaths) expect(index, page).to.include(`href="${page}"`)
     })
 
+    it('takes the guide index\'s featured guide and the homepage\'s guide count from the guide content', async function () {
+      const index = (await request(app).get(`${base}/guides`).expect(200)).text
+      const featured = index.match(/<a class="as-card as-card-feature"[\s\S]*?<\/a>/)
+      expect(featured, 'featured guide card').to.not.equal(null)
+      expect(featured[0]).to.include(`<h2>${ejs.escapeXML(site.guides['getting-started'].title)}</h2>`)
+      expect(featured[0]).to.include(`<p>${ejs.escapeXML(site.guides['getting-started'].description)}</p>`)
+      const landing = (await request(app).get(base).expect(200)).text
+      expect(landing).to.include(`Browse all ${Object.keys(site.guides).length} guides`)
+    })
+
     // Keys are lowercase; Express matches the rest of the path case-insensitively.
     it('serves mixed-case feature and guide URLs under their canonical URLs', async function () {
       for (const canonical of [featurePaths[0], guidePaths[0]]) {
