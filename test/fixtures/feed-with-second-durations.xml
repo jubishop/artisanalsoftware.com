@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Test Podcast with Durations in Seconds</title>
+    <description>A podcast whose feed gives each episode's duration in seconds.</description>
+    <link>https://example.com/podcast</link>
+    <itunes:author>Test Author</itunes:author>
+    <item>
+      <guid>episode-under-an-hour</guid>
+      <title>Episode Under an Hour</title>
+      <description>Its duration is 2875 seconds.</description>
+      <pubDate>Mon, 20 Jan 2025 10:00:00 +0000</pubDate>
+      <enclosure url="https://example.com/episode1.mp3" type="audio/mpeg" length="12345678"/>
+      <itunes:duration>2875</itunes:duration>
+    </item>
+    <item>
+      <guid>episode-over-an-hour</guid>
+      <title>Episode Over an Hour</title>
+      <description>Its duration is 3725 seconds.</description>
+      <pubDate>Mon, 13 Jan 2025 10:00:00 +0000</pubDate>
+      <enclosure url="https://example.com/episode2.mp3" type="audio/mpeg" length="12345678"/>
+      <itunes:duration>3725</itunes:duration>
+    </item>
+  </channel>
+</rss>
