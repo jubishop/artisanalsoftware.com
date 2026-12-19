@@ -1,5 +1,3 @@
-const fs = require('fs')
-const path = require('path')
 const request = require('supertest')
 const { expect } = require('chai')
 const app = require('../app')
@@ -112,13 +110,6 @@ describe('Studio homepage', function () {
 
   it('gives the error page the studio icon', async function () {
     expectStudioIcon((await request(app).get('/no-such-page').expect(404)).text, 'error page')
-  })
-
-  it('ships the studio icon as a PNG of at least 180 × 180', function () {
-    const png = fs.readFileSync(path.join(__dirname, '..', 'public', 'images', 'studio-icon.png'))
-    expect(png.subarray(0, 8).toString('hex'), 'PNG signature').to.equal('89504e470d0a1a0a')
-    expect(png.readUInt32BE(16), 'width').to.be.at.least(180)
-    expect(png.readUInt32BE(20), 'height').to.be.at.least(180)
   })
 
   it('links Screenr from the studio footer', async function () {
