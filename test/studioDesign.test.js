@@ -62,6 +62,17 @@ function contrast(a, b) {
   return (light + 0.05) / (dark + 0.05)
 }
 
+// A PNG has an alpha channel through a color type with alpha (4 or 6) or a tRNS chunk.
+function pngHasAlpha(png) {
+  if ([4, 6].includes(png[25])) return true
+  for (let offset = 8; offset + 8 <= png.length; offset += 12 + png.readUInt32BE(offset)) {
+    const type = png.toString('latin1', offset + 4, offset + 8)
+    if (type === 'tRNS') return true
+    if (type === 'IEND') break
+  }
+  return false
+}
+
 describe('Shared studio design', function () {
   it('styles every page type with only the shared stylesheet and its app accent', async function () {
     for (const [route, appName] of [...pageTypes, ...await rssPaths()]) {
@@ -75,7 +86,7 @@ describe('Shared studio design', function () {
   })
 
   // Podcast and episode pages use the feed's artwork as their icon instead.
-  it('declares a versioned PNG of at least 180 × 180 as every page type\'s icons', async function () {
+  it('declares a versioned PNG of at least 180 × 180 as every page type\'s icons, its touch icon opaque and square', async function () {
     for (const [route] of pageTypes) {
       const html = (await request(app).get(route)).text
       for (const rel of ['icon', 'apple-touch-icon']) {
@@ -89,6 +100,11 @@ describe('Shared studio design', function () {
         expect(png.readUInt32BE(16), `${route} ${rel} width`).to.be.at.least(180)
         expect(png.readUInt32BE(20), `${route} ${rel} height`).to.be.at.least(180)
         expect(url.search, `${route} ${rel} declared through assetUrl()`).to.match(/^\?v=[0-9a-f]{8}$/)
+        // iOS rounds a touch icon itself and fills its transparent pixels with black.
+        if (rel === 'apple-touch-icon') {
+          expect(pngHasAlpha(png), `${route} ${rel} has no alpha channel`).to.equal(false)
+          expect(png.readUInt32BE(16), `${route} ${rel} is square`).to.equal(png.readUInt32BE(20))
+        }
       }
     }
   })
