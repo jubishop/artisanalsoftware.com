@@ -63,3 +63,4 @@ hand-written pages to bypass failed checks.
 - [PodHaven content](podhaven-content.md): copy, styles, and screenshot maintenance.
 - [PodHaven feature audit](podhaven-feature-audit.md): dated source evidence for feature claims.
 - [PodHaven screenshots](podhaven-screenshots.md): supplied originals and capture guidance.
+- [Screenr content](screenr-content.md): copy, links, screenshots, and dated source evidence.

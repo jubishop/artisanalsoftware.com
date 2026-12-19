@@ -103,6 +103,17 @@
   --accent-deep: #173c33;
 }
 
+/* Screenr's deep green and lime, from its app icon and wordmark. */
+[data-app="screenr"] {
+  --accent-light: #163c34;
+  --accent-light-hover: #28554a;
+  --accent-light-tint: #eaf0d4;
+  --accent-dark: #d9eb85;
+  --accent-dark-hover: #e7f3a9;
+  --accent-dark-tint: #1d2618;
+  --accent-deep: #163c34;
+}
+
 /* Map the nearest app's accents to the color scheme in use. */
 :root, [data-app] {
   --accent: var(--accent-light);
@@ -397,6 +408,7 @@ a.as-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); tra
   background: var(--accent-tint);
   border-radius: var(--radius-lg);
 }
+.as-product + .as-product { margin-top: var(--space-5); }
 .as-product-label { display: flex; align-items: center; gap: var(--space-3); }
 .as-product-label img { border-radius: 10px; }
 .as-product h3 { margin-block: var(--space-4) var(--space-5); font-size: var(--text-2xl); }

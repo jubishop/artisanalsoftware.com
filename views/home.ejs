@@ -39,21 +39,29 @@
       <h1 id="hero-title">Software, made <em>by hand.</em></h1>
       <p class="as-lead">Artisanal Software builds thoughtful tools for people who care about the details. Personal software, carefully made and shipped when it's ready.</p>
       <div class="as-actions">
-        <a class="as-button" href="/podhaven">Discover PodHaven <span aria-hidden="true">↗</span></a>
+        <a class="as-button" href="/podhaven" data-app="podhaven">Discover PodHaven <span aria-hidden="true">↗</span></a>
+        <a class="as-button" href="/screenr" data-app="screenr">Discover Screenr <span aria-hidden="true">↗</span></a>
         <a class="as-button as-button-quiet" href="https://github.com/jubishop" target="_blank" rel="noopener">GitHub</a>
         <a class="as-text-link" href="https://discord.gg/cMCJeuVY2f" target="_blank" rel="noopener">Join the Discord <span aria-hidden="true">↗</span></a>
       </div>
       <ul class="as-marks">
         <li>One person. Hand-tuned. No committee design.</li>
-        <li>On-device recommendations built around your taste.</li>
+        <li>Private by design: on-device recommendations, friends-only sharing.</li>
         <li>Source-available — read the code, audit the claims.</li>
         <li>No subscriptions, no surveillance, no enshittification.</li>
       </ul>
     </div>
     <div class="as-stage">
-      <figure class="as-shot">
-        <span class="as-shot-frame"><img src="<%= assetUrl('/public/images/podhaven/episode-detail.png') %>" alt="PodHaven episode detail screen — Artisanal Software's flagship iOS podcast app." width="1320" height="2868" loading="eager"></span>
-      </figure>
+      <div class="as-stage-phones">
+        <figure class="as-shot">
+          <span class="as-shot-frame"><img src="<%= assetUrl('/public/images/podhaven/episode-detail.png') %>" alt="PodHaven episode detail screen, from Artisanal Software's iOS podcast app." width="1320" height="2868" loading="eager"></span>
+          <figcaption>PodHaven</figcaption>
+        </figure>
+        <figure class="as-shot">
+          <span class="as-shot-frame"><img src="<%= assetUrl('/public/images/screenr/screenshots/feed.png') %>" alt="Screenr's Circle feed, showing what friends are watching and a reply to a post." width="1206" height="2622" loading="eager"></span>
+          <figcaption>Screenr</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -61,7 +69,7 @@
     <div class="as-container">
       <div class="as-section-heading">
         <div><p class="as-eyebrow">Products</p><h2 id="products-title">What we make.</h2></div>
-        <p>One product today. More to come — but only when each one is worth your time.</p>
+        <p>Two apps today. More to come — but only when each one is worth your time.</p>
       </div>
       <article class="as-product" data-app="podhaven">
         <div>
@@ -80,6 +88,24 @@
           <span class="as-shot-frame"><img src="<%= assetUrl('/public/images/podhaven/up-next.png') %>" alt="PodHaven Up Next showing a queue of episodes followed by the on-device Recommended section." width="1206" height="2622" loading="lazy"></span>
         </figure>
       </article>
+      <article class="as-product" data-app="screenr">
+        <div>
+          <p class="as-product-label"><img src="<%= assetUrl('/public/images/screenr/app-icon.png') %>" alt="" width="44" height="44"><span class="as-eyebrow">Screenr · iPhone and web</span></p>
+          <h3>TV and movies, with the people you actually know.</h3>
+          <p>See what your friends are watching, what they recommend, and what they thought, together in one feed. Track every show and movie, rate and review it, keep a top 10 on your profile, and talk about a title or a single episode, with spoiler warnings that keep surprises hidden until you tap.</p>
+          <p>Find where to stream a title in the US, with your own services marked, and open Watch together to see what you and a friend both want to watch. Screenr is invite-only and has no ads, and your activity is visible to your friends, not to strangers.</p>
+          <div class="as-actions">
+            <a class="as-button" href="https://apps.apple.com/app/id6822501070">Download on the App Store <span aria-hidden="true">↗</span></a>
+            <a class="as-button as-button-quiet" href="/screenr">Tour Screenr</a>
+            <a class="as-text-link" href="/screenr/guides">Read the guides</a>
+            <a class="as-text-link" href="https://screenr.club">Sign in at screenr.club <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="as-note">Joining takes an invitation from someone already on Screenr.</p>
+        </div>
+        <figure class="as-shot">
+          <span class="as-shot-frame"><img src="<%= assetUrl('/public/images/screenr/screenshots/title.png') %>" alt="A Screenr title page for Ted Lasso, with Recommend to friends, Add to top 10, a Want to watch status, Rate or review, and where to watch it in the United States." width="1206" height="2622" loading="lazy"></span>
+        </figure>
+      </article>
     </div>
   </section>
 
@@ -91,7 +117,7 @@
     <div class="as-grid as-grid-numbered">
       <article class="as-card">
         <h3>Privacy is a feature, not a flag.</h3>
-        <p>PodHaven's recommendation model and scoring run on your device. Feeds, search, and downloads use the network. Sentry diagnostics and in-app feedback help us investigate problems.</p>
+        <p>PodHaven's recommendation model and scoring run on your device. Feeds, search, and downloads use the network. Screenr shares your activity only with the friends you accept. Sentry diagnostics and in-app feedback help us investigate problems in both apps.</p>
       </article>
       <article class="as-card">
         <h3>On-device, by default.</h3>

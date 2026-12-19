@@ -1,0 +1,106 @@
+---
+status: current
+---
+
+# Screenr website content
+
+The `/screenr` website describes Screenr and how to use it, as PodHaven's
+pages do, through seven feature pages and seven guides
+(jubishop/artisanalsoftware.com#14). Feature copy is in
+`content/screenr-features.js` and guide copy in `content/screenr-guides.js`;
+both share the `views/screenr/detail.ejs` template, and each object key is
+its page's URL segment. Restart the server after changing content modules.
+
+Screenr's pages, like every page on the site, use the shared studio
+stylesheet with Screenr's deep green and lime accent tokens, taken from its
+app icon and wordmark; see [shared design](architecture.md#shared-design).
+Mark each new Screenr page's `<body>` with `data-app="screenr"`.
+
+## What stays on screenr.club
+
+Screenr's own decision,
+[Screenr pages on Artisanal Software](https://github.com/jubishop/screenr/blob/main/docs/product-brief.md#screenr-pages-on-artisanal-software--2026-12-16),
+keeps its privacy policy, terms of use, support page, and member API
+reference on screenr.club, where a change to how Screenr works can't miss
+them. These pages link there and never restate them. Signing in also links to
+https://screenr.club.
+
+The install link is the App Store listing,
+https://apps.apple.com/app/id6822501070, which Screenr's
+`docs/running-screenr.md` records as production's invitation install link
+since 2026-12-17. Anyone can install the app, but joining needs an
+invitation, so the pages say so beside the link.
+
+The API reference link waits for jubishop/screenr#904 to publish
+https://screenr.club/docs/api; jubishop/artisanalsoftware.com#20 adds it
+then.
+
+## Screenshots
+
+`content/screenr-screenshots.js` lists the four captures from Screenr's
+`app-store/screenshots/APP_IPHONE_61/`, installed as
+`public/images/screenr/screenshots/<id>.png` at 1206 × 2622:
+
+| Screenr file | Installed as |
+| --- | --- |
+| `1-feed.png` | `feed.png` |
+| `2-title.png` | `title.png` |
+| `3-profile.png` | `profile.png` |
+| `4-find.png` | `find.png` |
+
+Capturing new screenshots was out of scope (settled 2026-12-19), so features
+without a matching capture, such as spoilers, mentions, Settings, and
+invitations, are described in text only. To add one, put it in
+`public/images/screenr/screenshots/`, add an entry to the inventory, and name
+its ID in a section's `screenshots`.
+
+`public/images/studio-preview.png`, the studio homepage's social preview,
+places PodHaven's Up Next capture and Screenr's feed capture side by side on
+their accent tints, at 1200 × 630.
+
+## Feature accounting
+
+Audited 2026-12-19 against Screenr `main` at
+`2aa27710ff988a32720c6da3d1d0feb0e3212e10`. Website base: `d622f87`.
+
+Current app code is the authority for behavior. Screenr's
+[product brief](https://github.com/jubishop/screenr/blob/main/docs/product-brief.md)
+and decision pages helped find each area, but some decisions were later
+reversed or are still open, so every claim was checked in the web
+(`src/`) and iPhone (`ios/`) sources. Source paths are relative to
+`jubishop/screenr`. The guides use the iPhone app's labels and name the web's
+where they differ.
+
+| User-facing area | Source evidence | Website coverage |
+| --- | --- | --- |
+| Invitations: 1–12 signups, 30 days, revoke, who joined, 18+ line | `src/server/invitations.ts`, `src/components/invitations-view.tsx`, `ios/Screenr/Screens/InvitesView.swift` | Friends & privacy; getting started and friends guides |
+| Invitation links install the app, pickup, and fallback | `src/app/join/[token]/route.ts`, `ios/ScreenrKit/Sources/ScreenrKit/SignIn/InvitationPickup.swift`, `docs/running-screenr.md` | Getting started guide |
+| Sign in with Apple (iPhone only), Google, and email codes; no passwords | `src/server/auth.ts`, `src/components/sign-in.tsx`, `ios/Screenr/SignIn/SignInView.swift` | Getting started and settings guides |
+| Terms agreement, 18+, display name and username, automatic inviter friendship | `ios/Screenr/Screens/TermsAgreementView.swift`, `SetupView.swift`, `src/server/invitations.ts` | Friends & privacy; getting started guide |
+| Circle feed: entry types, combined cards, ordering, New activity | `src/server/feed.ts`, `src/shared.ts`, `ios/ScreenrKit/Sources/ScreenrKit/Conversation/EntryPresentation.swift` | Friends feed; watch statuses |
+| Entry actions and seven reactions | `ios/Screenr/Conversation/EntryView.swift`, `ReactionControls.swift`, `src/server/reactions.ts` | Friends feed; conversations guide |
+| Watch statuses, Caught up for TV, Clear status, Last finished | `src/server/title-actions.ts`, `src/components/watch-status.tsx`, `ios/Screenr/TitlePage/WatchStatusSheet.swift` | Watch statuses; tracking guide |
+| Not interested is private and leaves suggestions | `src/server/feed.ts`, `src/server/title-suggestions.ts`, `src/server/friends-recommend.ts` | Watch statuses; tracking guide |
+| Want to watch, Watching, and Recommends lists; At home and In theaters | `src/server/profile-lists.ts`, `ios/Screenr/People/ProfileTitleList.swift`, `ios/Screenr/Shared/Titles/ListModePicker.swift` | Watch statuses; tracking guide |
+| Recommend and Want to watch are exclusive; restoring reuses the entry | `src/server/title-actions.ts` | Recommendations; recommending guide |
+| Ratings and reviews: 1–5 stars, 2,000 characters, spoilers, Edited | `src/server/reviews.ts`, `src/components/review.tsx`, `ios/Screenr/TitlePage/ReviewSheet.swift` | Recommendations; recommending guide |
+| Top 10: add, replace when full, reorder, visibility | `src/components/top-ten.tsx`, `ios/Screenr/Shared/TopTen/`, `ios/Screenr/TitlePage/TopTenReplaceSheet.swift`, `src/server/screens.ts` | Recommendations; recommending guide |
+| Friends recommend ordering, Show finished, one-tap Want to watch | `src/server/friends-recommend.ts`, `ios/Screenr/Find/FriendsRecommendView.swift` | Recommendations; recommending guide |
+| Suggestions from your circle; anonymous friends-of-friends counts | `src/server/title-suggestions.ts`, `ios/ScreenrKit/Sources/ScreenrKit/Find/FindWording.swift` | Find a title |
+| Search, Where to watch, release status, TMDB score, trailer | `src/server/catalog.ts`, `src/components/title-availability.tsx`, `src/server/title-release.ts`, `src/server/title-score.ts` | Find a title |
+| Streaming services, My services, Count free services | `src/components/streaming-services-editor.tsx`, `ios/Screenr/Screens/Settings/StreamingServicesSection.swift`, `ios/Screenr/Shared/Titles/MyServicesSection.swift` | Find a title; settings and Watch together guides |
+| Share extension, Siri and Shortcuts, Share links | `ios/ScreenrShare/`, `ios/Screenr/Shortcuts/ScreenrIntents.swift`, `ios/Screenr/Shell/ShareButton.swift` | Find a title |
+| Conversations: posts, title comments, season and episode labels | `src/components/start-conversation.tsx`, `ios/ScreenrKit/Sources/ScreenrKit/Conversation/ConversationStarter.swift` | Conversations; conversations guide |
+| Replies, one level of nesting, Delete and Remove, Comment removed | `src/server/comments.ts`, `ios/Screenr/Conversation/ThreadView.swift`, `src/components/thread.tsx` | Conversations; conversations guide |
+| `@` friend and `#` title mentions | `src/server/mentions.ts`, `src/server/mention-cards.ts`, `src/mention-drafts.ts` | Conversations; conversations guide |
+| Spoiler covers and notification previews | `src/server/notifications.ts`, `ios/ScreenrKit/Sources/ScreenrKit/Push/PushContent.swift` | Conversations; conversations guide |
+| Watch together: shared Want to watch, Ready to watch, In theaters | `src/server/watch-together.ts`, `src/components/watch-together.tsx`, `ios/ScreenrKit/Sources/ScreenrKit/People/WatchTogether.swift` | Watch together; Watch together guide |
+| Friend requests, People you may know, unfriending | `src/server/relationships.ts`, `ios/Screenr/People/FriendsList.swift`, `src/components/people-view.tsx` | Friends & privacy; friends guide |
+| Who sees what | `db/001-domain.sql` (`screenr_can_read`), `src/server/screens.ts`, `src/app/privacy/page.tsx` | Friends feed; Friends & privacy |
+| Notifications, Activity notifications bell, push settings, activity emails | `src/server/notifications.ts`, `src/server/friend-activity.ts`, `ios/Screenr/Screens/Settings/PushSettingsSection.swift`, `ActivityEmailSection.swift` | Friends & privacy; friends and settings guides |
+| Reports, blocking, and the owner's 24-hour review | `src/server/reports.ts`, `ios/Screenr/Shared/ReportSheet.swift`, `src/app/support/page.tsx` | Conversations; Friends & privacy; conversations and friends guides |
+| Settings sections, feedback, sign out, and account deletion | `ios/Screenr/Screens/AccountView.swift`, `ios/Screenr/Screens/Settings/`, `src/components/account-view.tsx`, `src/server/account-deletion.ts` | Settings guide |
+
+The pages leave out details that change often or that only the owner uses,
+such as the owner's report review page, the demo circle for App Review, and
+the number of streaming services Screenr knows.

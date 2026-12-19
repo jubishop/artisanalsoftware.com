@@ -1,0 +1,16 @@
+<footer class="as-footer">
+  <div class="as-container">
+    <div class="as-footer-top">
+      <div><a class="as-brand" href="/screenr"><img class="as-brand-mark" src="<%= assetUrl('/public/images/screenr/app-icon.png') %>" alt="" width="36" height="36"><span class="as-brand-name">Screenr</span></a><p>TV and movies with the people you know. Joining takes an invitation from a member.</p></div>
+      <div class="as-actions"><a href="https://apps.apple.com/app/id6822501070" class="as-button">Download on the App Store <span aria-hidden="true">↗</span></a><a href="https://screenr.club" class="as-button as-button-quiet">Sign in at screenr.club <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="as-footer-columns">
+      <nav aria-label="All features"><h2>Explore the app</h2><% for (const [key, feature] of Object.entries(features)) { %><a href="/screenr/<%= key %>"><%= feature.label %></a><% } %></nav>
+      <nav aria-label="All guides"><h2>The Screenr guide</h2><a href="/screenr/guides">All guides</a><% for (const [key, guide] of Object.entries(guides)) { %><a href="/screenr/guides/<%= key %>"><%= guide.label %></a><% } %></nav>
+      <nav aria-label="Project links"><h2>Made with care</h2><a href="/">Artisanal Software</a><a href="https://screenr.club/privacy">Privacy Policy</a><a href="https://screenr.club/terms">Terms of Use</a><a href="https://screenr.club/support">Support</a><a href="https://github.com/jubishop/screenr">Source on GitHub</a></nav>
+    </div>
+    <p class="as-colophon">© <%= new Date().getFullYear() %> Justin Bishop · Source-available software · Made for people who love talking about what they watch.</p>
+  </div>
+</footer>
+</body>
+</html>
