@@ -105,3 +105,26 @@ where they differ.
 The pages leave out details that change often or that only the owner uses,
 such as the owner's report review page, the demo circle for App Review, and
 the number of streaming services Screenr knows.
+
+## Studio homepage philosophy
+
+Checked 2026-12-19 against Screenr `main` at
+`7f83ba031c4b30d064c00594608a41c74d6f500d`
+(jubishop/artisanalsoftware.com#22). The studio homepage's Philosophy cards
+claim for Screenr only what its source supports:
+
+- Nothing members share is public, and only a member and their accepted
+  friends see that member's watch activity, ratings, reviews,
+  recommendations, and posts: `screenr_can_read` in `db/001-domain.sql` and
+  `src/app/privacy/page.tsx`. Any signed-in member can see a profile's top 10
+  and friends list, and a member's comments on a friend's entries reach that
+  friend's other friends, so the cards name the kinds of activity that stay
+  among friends rather than claiming all of it does.
+- Sentry diagnostics and in-app feedback: `src/app/privacy/page.tsx` and
+  `ios/Screenr/Screens/Settings/FeedbackSection.swift`.
+- No ads or paid features: `docs/product-brief.md` and the privacy page's
+  No ads or selling section.
+
+Screenr's recommendations, suggestions, and search run on its server, with
+title and where-to-watch data from TMDB and JustWatch, so the homepage makes
+no on-device claim for it.
