@@ -32,6 +32,25 @@ page, and the listening guide. Global and per-podcast settings guides explain
 silence controls. Existing URLs and screenshot placements remain in use; the
 new sections do not claim that older screenshots show these controls.
 
+## Studio homepage philosophy check
+
+Verified 2026-12-19 against PodHaven `main` at
+`e5b2f941d5e6f2ec923bc1a1af1622c93ca59196`
+(jubishop/artisanalsoftware.com#22), for the studio homepage's Philosophy
+cards:
+
+- The recommendation model and scoring run on device:
+  `PodHaven/Recommendations/RecommendationEngine.swift` and
+  `PodHaven/Recommendations/Extensions/NLContextualEmbedding.swift`.
+- No account holds your library: the app has no sign-in, iCloud, or sync code
+  or entitlement, as the privacy page, `content/podhaven-privacy.js`, says.
+- No subscription fees or ads: the App Store lists PodHaven as free, StoreKit
+  appears only in error filtering (`PodHaven/Errors/ErrorKit.swift`), and no
+  package in `Package.resolved` serves ads.
+
+Screenr's evidence for the same cards is in
+[Screenr content](screenr-content.md#studio-homepage-philosophy).
+
 ## Editorial priorities
 
 The homepage leads with recommendations powered entirely on device, Smart Lists and flexible filters, and extensive settings and customization. These areas lead the feature index, navigation, and featured guide links. Up Next and Smart Lists occupy the hero; settings have their own screenshot showcase. Transcription has a smaller, single-screenshot callout near the bottom of the homepage, after the everyday listening section. Its dedicated feature page and guide remain available.
