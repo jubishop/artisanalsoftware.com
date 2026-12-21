@@ -23,18 +23,15 @@ Screenr's own decision,
 [Screenr pages on Artisanal Software](https://github.com/jubishop/screenr/blob/main/docs/product-brief.md#screenr-pages-on-artisanal-software--2026-12-16),
 keeps its privacy policy, terms of use, support page, and member API
 reference on screenr.club, where a change to how Screenr works can't miss
-them. These pages link there and never restate them. Signing in also links to
-https://screenr.club.
+them. These pages link there, from the footer and the homepage's guides
+section, and never restate them; the API reference is
+https://screenr.club/docs/api. Signing in also links to https://screenr.club.
 
 The install link is the App Store listing,
 https://apps.apple.com/app/id6822501070, which Screenr's
 `docs/running-screenr.md` records as production's invitation install link
 since 2026-12-17. Anyone can install the app, but joining needs an
 invitation, so the pages say so beside the link.
-
-The API reference link waits for jubishop/screenr#904 to publish
-https://screenr.club/docs/api; jubishop/artisanalsoftware.com#20 adds it
-then.
 
 ## Screenshots
 
