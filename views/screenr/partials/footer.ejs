@@ -7,7 +7,7 @@
     <div class="as-footer-columns">
       <nav aria-label="All features"><h2>Explore the app</h2><% for (const [key, feature] of Object.entries(features)) { %><a href="/screenr/<%= key %>"><%= feature.label %></a><% } %></nav>
       <nav aria-label="All guides"><h2>The Screenr guide</h2><a href="/screenr/guides">All guides</a><% for (const [key, guide] of Object.entries(guides)) { %><a href="/screenr/guides/<%= key %>"><%= guide.label %></a><% } %></nav>
-      <nav aria-label="Project links"><h2>Made with care</h2><a href="/">Artisanal Software</a><a href="https://screenr.club/privacy">Privacy Policy</a><a href="https://screenr.club/terms">Terms of Use</a><a href="https://screenr.club/support">Support</a><a href="https://github.com/jubishop/screenr">Source on GitHub</a></nav>
+      <nav aria-label="Project links"><h2>Made with care</h2><a href="/">Artisanal Software</a><a href="https://screenr.club/privacy">Privacy Policy</a><a href="https://screenr.club/terms">Terms of Use</a><a href="https://screenr.club/support">Support</a><a href="https://screenr.club/docs/api">API Reference</a><a href="https://github.com/jubishop/screenr">Source on GitHub</a></nav>
     </div>
     <p class="as-colophon">© <%= new Date().getFullYear() %> Justin Bishop · Source-available software · Made for people who love talking about what they watch.</p>
   </div>
