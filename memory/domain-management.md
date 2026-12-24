@@ -12,4 +12,6 @@ Squarespace as current is stale.
 
 Check the Cloudflare account and Railway domain settings before changing DNS.
 Use [the deployment runbook](../docs/deployment.md) for service context and the
-source of current DNS targets. This migration did not reverify either account.
+source of current DNS targets. On 2026-12-24, public WHOIS named Cloudflare as
+registrar and public DNS listed Cloudflare nameservers; neither account was
+checked.
