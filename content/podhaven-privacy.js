@@ -2,7 +2,7 @@ module.exports = {
   label: 'Privacy Policy',
   title: 'PodHaven Privacy Policy',
   description: 'How PodHaven handles your library, on-device recommendations, diagnostics, and optional feedback.',
-  intro: 'Effective October 15, 2026. PodHaven is developed by Justin Bishop, doing business as Artisanal Software. No account or sign-in is required.',
+  intro: 'Effective December 24, 2026. PodHaven is developed by Justin Bishop, doing business as Artisanal Software. No account or sign-in is required.',
   sections: [
     {
       id: 'on-your-device',
@@ -19,7 +19,7 @@ module.exports = {
     {
       id: 'diagnostics',
       title: 'Crash reports and diagnostics',
-      body: '<p>PodHaven uses Sentry to receive crash reports, error reports, app hang reports, performance information, and diagnostic logs. These reports help us find faults and improve reliability.</p><p>Reports can include the app and operating system versions, device details, a device-specific vendor identifier, IP address, timestamps, network request details, and recent app or widget logs. Logs can include podcast and episode details, search terms, playback activity, and settings involved in a problem. The device identifier can link reports from the same device.</p><p>If an OPML import fails, the report can include the name and a copy of the file you chose, up to a size limit. An OPML file lists the podcasts and feed addresses it contains.</p><p>Diagnostic reporting is enabled in distributed builds, including TestFlight and App Store builds. It does not depend on sending feedback. Sentry processes these reports for us. See <a href="https://sentry.io/privacy/">Sentry’s privacy policy</a>.</p>',
+      body: '<p>PodHaven uses Sentry to receive crash reports, error reports, app hang reports, performance information, and diagnostic logs. These reports help us find faults and improve reliability.</p><p>Reports can include the app and operating system versions, device details, a device-specific vendor identifier, IP address, timestamps, network request details, and recent app or widget logs. Logs can include podcast and episode details, search terms, playback activity, and settings involved in a problem. The device identifier can link reports from the same device.</p><p>If an OPML import fails, the report can include the name and a copy of the file you chose, up to a size limit. An OPML file lists the podcasts and feed addresses it contains.</p><p>These reports are sent automatically, whether or not you send feedback, and are on by default in distributed builds, including TestFlight and App Store builds. App Store versions after 1.9 and TestFlight builds after 600 have a switch for them: in PodHaven’s Settings, under Privacy, turn off <strong>Send Problem Reports</strong>. PodHaven then stops sending automatic reports and deletes any still waiting on your device. If you turn it on again, reports leave out logs recorded before then. Feedback you choose to send goes either way.</p><p>Sentry processes these reports for us. See <a href="https://sentry.io/privacy/">Sentry’s privacy policy</a>.</p>',
       screenshots: []
     },
     {
@@ -37,7 +37,7 @@ module.exports = {
     {
       id: 'choices',
       title: 'Storage, deletion, and your choices',
-      body: '<p>You can remove subscriptions and downloads in the app. Deleting PodHaven removes its local app data from that device; copies in device backups are managed separately through Apple’s backup settings. Deleting the app does not delete reports already sent to Sentry.</p><p>Diagnostic and feedback records are subject to the retention settings of the services that store them. You can request access to or deletion of information associated with your reports by using Send Feedback in the app. Providing an email address and details of the report helps us identify the records and reply. We may need more information to verify and complete a request.</p><p>You can choose not to submit feedback or attach photos. PodHaven currently has no in-app switch to disable automatic diagnostic reporting.</p>',
+      body: '<p>You can remove subscriptions and downloads in the app. Deleting PodHaven removes its local app data from that device; copies in device backups are managed separately through Apple’s backup settings. Deleting the app does not delete reports already sent to Sentry.</p><p>Diagnostic and feedback records are subject to the retention settings of the services that store them. You can request access to or deletion of information associated with your reports by using Send Feedback in the app. Providing an email address and details of the report helps us identify the records and reply. We may need more information to verify and complete a request.</p><p>You can choose not to submit feedback or attach photos. To stop automatic reports, turn off <strong>Send Problem Reports</strong> in PodHaven’s Settings, under Privacy, in App Store versions after 1.9 and TestFlight builds after 600. Earlier versions have no such switch. Turning it off does not delete reports already sent.</p>',
       screenshots: []
     },
     {
