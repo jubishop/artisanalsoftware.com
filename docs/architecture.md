@@ -65,7 +65,7 @@ dates are not recorded here.
   and CSS without client-side scripts.
 - Use `assetUrl(...)` for reused static asset paths in templates. It appends
   a content hash so changed assets receive a new URL. The
-  [cache incident](../memory/asset-cache-busting.md) explains why this matters.
+  [cache incident](../memory/archive/asset-cache-busting.md) explains why this matters.
 - Preserve existing public feature, guide, podcast, and episode URLs when
   reorganizing content.
 

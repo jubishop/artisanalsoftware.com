@@ -26,5 +26,5 @@ query string when asset contents change. For example:
 Do not add a bare reused stylesheet URL. Verify a changed asset gets a new
 URL and test a normal reload after deployment. The app caches hashes for the
 process lifetime, so restart it after local asset changes. The
-[historical redesign record](archive/podhaven-redesign.md) preserves the
+[historical redesign record](podhaven-redesign.md) preserves the
 original incident context.

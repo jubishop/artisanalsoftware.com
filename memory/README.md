@@ -57,5 +57,4 @@ review records or convert them into ordinary memory pages.
 
 ## Active pages
 
-- [Static asset cache guidance](asset-cache-busting.md): prevent stale CSS after deployment.
 - [Domain management](domain-management.md): registrar history and DNS authority.

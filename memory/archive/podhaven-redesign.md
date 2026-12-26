@@ -12,7 +12,7 @@ follow-up notes below describe that work, not the current state.
 
 ## Status: SHIPPED to production on `main`
 
-Deployed via Railway. Key commits: `02533a0` redesign (21 files, +605/−103), `9ccc3d1` real app icon in nav, `97d9159` CSS cache-busting fix (see [asset cache guidance](../asset-cache-busting.md) — the redesign briefly looked "stretched/broken" for returning visitors due to stale cached CSS; fixed with content-hash asset URLs). Verified live at a 1920px viewport — hero phone constrained to ~366px, not full-width.
+Deployed via Railway. Key commits: `02533a0` redesign (21 files, +605/−103), `9ccc3d1` real app icon in nav, `97d9159` CSS cache-busting fix (see [asset cache guidance](asset-cache-busting.md) — the redesign briefly looked "stretched/broken" for returning visitors due to stale cached CSS; fixed with content-hash asset URLs). Verified live at a 1920px viewport — hero phone constrained to ~366px, not full-width.
 
 - Visually reviewed every page in **light + dark** (Playwright + Chrome, reduced-motion forced to defeat the scroll-reveal screenshot artifact). All device frames render cleanly — no distortion/overflow. The "black" phone screens are just genuinely dark-mode app screenshots, not broken images.
 - All 95 mocha tests pass.
