@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Rebuild public/images/studio-preview.png, the studio homepage's social preview, from its two app captures.
+
+Needs Google Chrome, which draws the page below. Run it after either capture changes.
+"""
+
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+IMAGES = ROOT / "public/images"
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# Each app's capture on its light accent tint from public/css/studio.css.
+CARDS = [("#e2ede6", IMAGES / "podhaven/screenshots/up-next.png"), ("#eaf0d4", IMAGES / "screenr/screenshots/feed.png")]
+STYLE = """
+body { margin: 0; padding: 40px; box-sizing: border-box; width: 1200px; height: 630px;
+  display: flex; gap: 20px; background: #f6f4ee; }
+div { flex: 1; display: flex; justify-content: center; align-items: center; border-radius: 32px; }
+img { width: 230px; height: 500px; border: 6px solid #1b1a17; border-radius: 36px; }
+"""
+
+
+def main():
+    cards = "".join(f'<div style="background:{tint}"><img src="{capture.as_uri()}"></div>' for tint, capture in CARDS)
+    with tempfile.TemporaryDirectory() as folder:
+        page = Path(folder, "preview.html")
+        page.write_text(f"<!doctype html><style>{STYLE}</style>{cards}", encoding="utf-8")
+        output = Path(folder, "preview.png")
+        subprocess.run([CHROME, "--headless", f"--user-data-dir={folder}/profile", "--hide-scrollbars",
+                        "--force-device-scale-factor=1", "--window-size=1200,630", f"--screenshot={output}",
+                        page.as_uri()], check=True, capture_output=True, timeout=60)
+        (IMAGES / "studio-preview.png").write_bytes(output.read_bytes())
+
+
+if __name__ == "__main__":
+    sys.exit(main())
