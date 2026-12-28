@@ -136,9 +136,9 @@ only what its source supports:
   profile's top 10 and friends list, and a member's comments on a friend's
   entries reach that friend's other friends, so the cards name the kinds of
   activity that stay among friends rather than claiming all of it does.
-  Friends of friends see a member's recommendations, Want to watch saves, and Watching or Caught up
-  statuses only as anonymous counts in Find a title, which never name anyone
-  (`src/server/title-suggestions.ts`).
+  Friends of friends see a member's recommendations, Want to watch saves, and
+  Watching or Caught up statuses only as anonymous counts in Find a title,
+  which never name anyone (`src/server/title-suggestions.ts`).
 - Sentry diagnostics and in-app feedback: the same privacy page and
   `ios/Screenr/Screens/Settings/FeedbackSection.swift`.
 - No ads or paid features: `docs/product-brief.md` and the privacy page's
