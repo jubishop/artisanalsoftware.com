@@ -18,7 +18,7 @@ module.exports = {
       },
       {
         id: 'actions', title: 'Act on a good idea right away.',
-        body: `<p>Every entry about a title offers the same actions: <strong>Recommend</strong>, a watch status menu, <strong>Rate or review</strong>, <strong>React</strong>, <strong>Comment</strong>, and <strong>Share</strong>. Save a friend’s pick to Want to watch, say you’re watching too, or add your own rating without opening the title.</p><p>Reactions offer seven choices: 👍 Like, ❤️ Love, 🥰 Care, 😆 Haha, 😮 Wow, 😢 Sad, and 😡 Angry. Each person has one reaction per entry or reply, and reactions never send notifications.</p>`,
+        body: `<p>Every entry about a title has three buttons beneath it: your watch status, which reads <strong>Watch</strong> until you choose one, <strong>React</strong>, and <strong>Comment</strong>. Save a friend’s pick to Want to watch, or say you’re watching too, without opening the title.</p><p>The entry’s <strong>⋯</strong> menu has <strong>Recommend</strong>, <strong>Rate or review</strong>, and <strong>Share</strong>. It also has <strong>Report</strong> on someone else’s post, comment, or review, and <strong>Delete</strong> on your own post or comment.</p><p>Reactions offer seven choices: 👍 Like, ❤️ Love, 🥰 Care, 😆 Haha, 😮 Wow, 😢 Sad, and 😡 Angry. Each person has one reaction per entry or reply, and reactions never send notifications.</p>`,
         screenshots: []
       },
       {
@@ -37,7 +37,7 @@ module.exports = {
     sections: [
       {
         id: 'statuses', title: 'A status for every stage.',
-        body: `<dl><dt>Want to watch</dt><dd>A title you’d like to see. It goes on your Want to watch list and into Watch together.</dd><dt>Watching</dt><dd>You’ve started.</dd><dt>Caught up</dt><dd>For TV shows: you’re up to date and waiting for more.</dd><dt>Finished</dt><dd>You saw it through. Screenr records the date you finished.</dd><dt>Stopped watching</dt><dd>You’ve set it aside.</dd><dt>Not interested</dt><dd>Private to you. It keeps the title out of your suggestions.</dd></dl><p>Choose a status from the status button on a title page or the status menu on any feed entry, and choose <strong>Clear status</strong> to remove it. TV shows are tracked as a whole show, not episode by episode.</p>`,
+        body: `<dl><dt>Want to watch</dt><dd>A title you’d like to see. It goes on your Want to watch list and into Watch together.</dd><dt>Watching</dt><dd>You’ve started.</dd><dt>Caught up</dt><dd>For TV shows: you’re up to date and waiting for more.</dd><dt>Finished</dt><dd>You saw it through. Screenr records the date you finished.</dd><dt>Stopped watching</dt><dd>You’ve set it aside.</dd><dt>Not interested</dt><dd>Private to you. It keeps the title out of your suggestions.</dd></dl><p>Tap <strong>Watch</strong> on a title page, or on any feed entry about a title, to choose a status. The button then shows your status; tap it again to change it, or choose <strong>Clear status</strong> to remove it. TV shows are tracked as a whole show, not episode by episode.</p>`,
         screenshots: ['title']
       },
       {
@@ -52,7 +52,7 @@ module.exports = {
       },
       {
         id: 'theaters', title: 'At home, or out at the movies.',
-        body: `<p>Want to watch lists switch between <strong>At home</strong> and <strong>In theaters</strong>. In theaters shows the movies on the list that are in US theaters now, based on US release dates. Screenr doesn’t list showtimes, so check your local theaters before you go.</p>`,
+        body: `<p>Want to watch lists switch between <strong>At home</strong> and <strong>In theaters</strong>. In theaters shows the movies on the list that are in US theaters now, based on US release dates, and At home leaves out the ones you can’t watch at home yet. Screenr doesn’t list showtimes, so check your local theaters before you go.</p>`,
         screenshots: []
       },
       {
@@ -71,7 +71,7 @@ module.exports = {
     sections: [
       {
         id: 'recommend', title: 'Recommend to friends.',
-        body: `<p>Tap <strong>Recommend to friends</strong> on a title page, or <strong>Recommend</strong> on a feed entry. Your recommendation appears in your friends’ feeds, on your Recommends list, and in your friends’ suggestions and Friends recommend.</p><p>Recommend and Want to watch can’t both be on for one title: choosing one removes the other. You can recommend a title you’ve finished. Tap again to withdraw a recommendation; recommending it later brings back the same entry, replies and all.</p>`,
+        body: `<p>Tap <strong>Recommend</strong> on a title page, or choose it from a feed entry’s <strong>⋯</strong> menu. Your recommendation appears in your friends’ feeds, on your Recommends list, and in your friends’ suggestions and Friends recommend.</p><p>Recommend and Want to watch can’t both be on for one title: choosing one removes the other. You can recommend a title you’ve finished. Tap again to withdraw a recommendation; recommending it later brings back the same entry, replies and all.</p>`,
         screenshots: ['title']
       },
       {
@@ -81,12 +81,12 @@ module.exports = {
       },
       {
         id: 'top-ten', title: 'A top 10 that says who you are.',
-        body: `<p>Choose <strong>Add to top 10</strong> on a title page to rank up to ten titles on your profile. Adding a title also recommends it. When your list is full, Screenr asks which title to replace; the one you remove stays recommended.</p><p>Reorder your list from <strong>Edit</strong> on your profile: drag titles by their handles, and swipe left to remove one. Adding or moving a title shows in your friends’ feeds, as in “added it to their top 10 at #3.”</p><p>Any signed-in member you haven’t blocked can see your top 10, along with your name, photo, and friends. The recommendations behind it, and their conversations, stay with your friends.</p>`,
+        body: `<p>Tap <strong>Top 10</strong> on a title page to rank up to ten titles on your profile. Adding a title also recommends it. When your list is full, Screenr asks which title to replace; the one you remove stays recommended.</p><p>Reorder your list from <strong>Edit</strong> on your profile: drag titles by their handles, and swipe left to remove one. Adding or moving a title shows in your friends’ feeds, as in “added it to their top 10 at #3.”</p><p>Any signed-in member you haven’t blocked can see your top 10, along with your name, photo, and friends. The recommendations behind it, and their conversations, stay with your friends.</p>`,
         screenshots: ['profile']
       },
       {
         id: 'friends-recommend', title: 'Everything your friends recommend.',
-        body: `<p>In <strong>Find a title</strong>, switch to <strong>Friends recommend</strong> to see every title your friends recommend and who recommends it, as in “Recommended by Maya (#1) and Sam.” Titles more friends recommend come first, and a top 10 pick counts for more the higher it ranks.</p><p>Filter by All, Movies, or TV. Titles you’ve finished stay hidden until you turn on <strong>Show finished</strong>. Tap <strong>Want to watch</strong> on any of them to save it in one step.</p>`,
+        body: `<p>In <strong>Find a title</strong>, tap <strong>Friends</strong> for Friends recommend: every title your friends recommend and who recommends it, as in “Recommended by Maya (#1) and Sam.” Titles more friends recommend come first, and a top 10 pick counts for more the higher it ranks.</p><p>Filter by All, Movies, or TV. Titles you’ve finished stay hidden until you turn on <strong>Show finished</strong>. Tap <strong>Want to watch</strong> on any of them to save it in one step.</p>`,
         screenshots: []
       }
     ]
@@ -100,12 +100,12 @@ module.exports = {
     sections: [
       {
         id: 'start', title: 'Start a conversation.',
-        body: `<p>On a title page, <strong>Start a conversation</strong> under <strong>Around this title</strong> posts a comment about that movie or show. For a TV show, you can label it with a season or an episode. The label stays visible even when the comment is covered as a spoiler.</p><p>From Circle, <strong>Start a conversation</strong> posts without choosing a title, for anything else on your mind. Either way, only you and your friends can see it.</p>`,
+        body: `<p>On a title page, <strong>Start a conversation</strong> posts a comment about that movie or show. For a TV show, you can label it with a season or an episode. The label stays visible even when the comment is covered as a spoiler.</p><p>In Circle, <strong>Start a conversation</strong>, the pencil at the top, posts without choosing a title, for anything else on your mind. Either way, only you and your friends can see it.</p>`,
         screenshots: []
       },
       {
         id: 'replies', title: 'Replies that stay easy to follow.',
-        body: `<p>Tap <strong>Comment</strong> to reply to an entry, or <strong>Reply</strong> to answer a comment. Replies to a comment gather beneath it, one level deep, and each shows who it’s replying to. The latest comments show, with earlier ones a tap away.</p><p>Whoever posted the entry is notified of each comment, and the person you reply to is notified of your reply.</p>`,
+        body: `<p>Tap <strong>Comment</strong>, the speech bubble, to reply to an entry, or <strong>Reply</strong>, the arrow, to answer a comment. Replies to a comment gather beneath it, one level deep, and each shows who it’s replying to. The latest comments show, with earlier ones a tap away.</p><p>Whoever posted the entry is notified of each comment, and the person you reply to is notified of your reply.</p>`,
         screenshots: ['feed']
       },
       {
@@ -128,7 +128,7 @@ module.exports = {
   find: {
     label: 'Find a title',
     title: 'Find something to watch, and where to watch it.',
-    description: 'Get suggestions from your circle, search movies and TV shows, see where they stream in the US with your services marked, and check what’s in theaters.',
+    description: 'Get suggestions from your circle and your own AI agent, search movies and TV shows, see where they stream in the US with your services marked, and look up their cast and crew.',
     intro: 'Find a title starts with what your friends love. Search any movie or show, see where it streams, and open its page for everything your circle has said about it.',
     sections: [
       {
@@ -137,23 +137,33 @@ module.exports = {
         screenshots: ['find']
       },
       {
+        id: 'for-you', title: 'For you, from your own AI agent.',
+        body: `<p><strong>For you</strong> lists the movies and shows that your own AI agent recommends to you, each with its reason. Until the first one arrives, it shows a prompt that sets your agent up, which also needs your <a href="/screenr/guides/settings#api-key">API key</a>. The agent learns what you like from you, and from what you and your friends share in Screenr. Only you and your agent see what it recommends.</p><p>Tap a poster marked with a play button to watch the trailer, or choose a watch status right on the card. Its <strong>⋯</strong> menu has <strong>Recommend</strong>, <strong>Rate or review</strong>, <strong>Share</strong>, and <strong>Add a note</strong>, for telling your agent what you thought. A recommendation stays until you <strong>Dismiss</strong> it or your agent withdraws it, then moves to <strong>Past recommendations</strong>.</p>`,
+        screenshots: []
+      },
+      {
         id: 'search', title: 'Search every movie and show.',
         body: `<p>Search movies and TV shows from The Movie Database (TMDB). Each result shows where it streams in the US, from JustWatch, such as “On Netflix” or “Free on Tubi TV,” with your own services marked.</p>`,
         screenshots: []
       },
       {
         id: 'title-pages', title: 'A page for every title.',
-        body: `<p>A title page brings together its overview, your Recommend, top 10, status, and review controls, and a line naming the friends who recommend it or want to watch it.</p><p><strong>Where to watch</strong> lists US subscription and free options under <strong>Subs</strong> and <strong>Free</strong>, with when they were last checked. The page also shows whether a movie is in theaters, its upcoming theatrical, digital, or premiere dates, TMDB’s user score once at least 20 people have rated it there, and a trailer that loads only when you tap <strong>Play trailer</strong>.</p><p>Below, <strong>Around this title</strong> collects your friends’ entries and conversations about it.</p>`,
+        body: `<p>A title page brings together its overview, your watch status, <strong>Recommend</strong>, <strong>Rate or review</strong>, and <strong>Top 10</strong>. A button <a href="/screenr/watch-together#our-picks">saves it to watch with a friend</a>, and a line names the friends who recommend it or want to watch it.</p><p><strong>Where to watch</strong> lists US subscription and free options under <strong>Subs</strong> and <strong>Free</strong>. The page also shows whether a movie is in theaters, its upcoming theatrical, digital, or premiere dates, TMDB’s user score once at least 20 people have rated it there, and a link to its Rotten Tomatoes page. If the poster has a play button, tap it for the trailer, which loads only then.</p><p>Your entries and your friends’, with their conversations about the title, follow at the bottom.</p>`,
         screenshots: ['title']
       },
       {
+        id: 'cast-and-crew', title: 'Follow the cast and crew.',
+        body: `<p><strong>Cast and crew</strong> on a title page shows a movie’s directors or a show’s creators, then its top-billed cast, each with their role. Tap anyone to open their page, with a photo, a short bio, and the titles they’re <strong>Known for</strong>.</p><p><strong>All titles</strong> on that page lists the movies and shows they acted in, directed, or created, newest first. Filter it by All, Movies, or TV, and tap any title to open it.</p>`,
+        screenshots: []
+      },
+      {
         id: 'services', title: 'Your services, marked.',
-        body: `<p>Save the streaming services you have, and Screenr marks them in search results, suggestions, and Friends recommend. Turn on <strong>My services</strong> to see only titles on your services and free options. Free options count unless you turn off <strong>Count free services</strong>.</p><p>Your saved services are private.</p>`,
+        body: `<p>Save the streaming services you have, and Screenr marks them in search results, Suggestions, Friends recommend, and For you. Turn on <strong>My services</strong> to see only titles on your services and free options. Free options count unless you turn off <strong>Count free services</strong>.</p><p>Your saved services are private.</p>`,
         screenshots: []
       },
       {
         id: 'sharing', title: 'From another app, straight to Screenr.',
-        body: `<p>Share a TMDB, IMDb, or JustWatch link to Screenr from another app to open that title, then recommend it or save it to Want to watch. Siri and Shortcuts can add a title to Want to watch or tell you what your friends recommend.</p><p>The <strong>Share</strong> button on a title, profile, or feed entry shares a screenr.club link. It opens in the app. Without Screenr, it opens a page that says so and links to the App Store.</p>`,
+        body: `<p>Share a TMDB, IMDb, or JustWatch link to Screenr from another app to open that title, then recommend it or save it to Want to watch. Siri and Shortcuts can add a title to Want to watch or tell you what your friends recommend.</p><p><strong>Share</strong>, on a title, a profile, or a cast member’s page and in a feed entry’s <strong>⋯</strong> menu, shares a screenr.club link. It opens in the app. Without Screenr, it opens a page that says so and links to the App Store.</p>`,
         screenshots: []
       }
     ]
@@ -161,28 +171,33 @@ module.exports = {
   'watch-together': {
     label: 'Watch together',
     title: 'Pick something you both want to watch.',
-    description: 'Compare your Want to watch list with a friend’s, see which shared picks are on a service either of you has, and find movies you both want to see in theaters.',
-    intro: 'Deciding what to watch with someone shouldn’t take longer than the movie. Watch together starts from what you both already want to see.',
+    description: 'Save titles to watch with a friend, compare your Want to watch lists, see what’s on a service either of you has, and find movies you both want to see in theaters.',
+    intro: 'Deciding what to watch with someone shouldn’t take longer than the movie. Watch together starts from the titles you’ve saved for the two of you and what you both already want to see.',
     guide: 'watch-together',
     sections: [
       {
         id: 'shared', title: 'Start from what you both want.',
-        body: `<p>Open a friend’s profile and tap <strong>Watch together</strong>. Screenr lists every title you both have in Want to watch, newest shared match first. A title becomes shared when the second of you adds it.</p><p>Watch together is for friends: the button appears only on the profiles of people you’re friends with.</p>`,
+        body: `<p>Open a friend’s profile and tap <strong>Watch together</strong>. After <a href="#our-picks">Our picks</a>, Screenr lists the other titles you both have in Want to watch, newest shared match first. A title becomes shared when the second of you adds it.</p><p>Watch together is for friends: the button appears only on the profiles of people you’re friends with.</p>`,
         screenshots: ['profile']
       },
       {
+        id: 'our-picks', title: 'Save one for the two of you.',
+        body: `<p>Found something for you and one friend? Tap <strong>Watch together</strong> on its title page and pick the friend, even if you’ve both seen it before. From then on, the button offers the last friend you picked, as in <strong>Watch with Maya</strong>, and the arrow beside it leads to the others. A feed entry’s watch status choices start with the same offer.</p><p>Your friend is notified, and the title goes to the top of your Watch together page, under <strong>Our picks</strong>, with who added it. Only the two of you can see a pick. You can save a title with several friends, and each sees only the list they share with you.</p><p>A pick stays until one of you chooses <strong>Watched together</strong>, which also marks the title Finished for whoever tapped it, or <strong>Remove from our list</strong>. The <a href="/screenr/guides/watch-together#picks">guide</a> walks through it.</p>`,
+        screenshots: []
+      },
+      {
         id: 'ready', title: 'Ready to watch tonight.',
-        body: `<p>Titles on a streaming service either of you saved come first, under <strong>Ready to watch</strong>. One of you having the service is enough. Free options count too, unless you turned off <strong>Count free services</strong>. Your other shared picks follow under <strong>Not on your services</strong>.</p><p>Watch together shows only which service carries each title, never either person’s full list of services. If you haven’t saved yours yet, it reminds you.</p>`,
+        body: `<p>Among the titles you both want to watch, those on a streaming service either of you saved come first, under <strong>Ready to watch</strong>. One of you having the service is enough. Free options count too, unless you turned off <strong>Count free services</strong>. Your other shared titles follow under <strong>Not on your services</strong>.</p><p>Watch together shows only which service carries each title, never either person’s full list of services. If you haven’t saved yours yet, it reminds you.</p>`,
         screenshots: []
       },
       {
         id: 'theaters', title: 'Or make a night of it.',
-        body: `<p>Switch from <strong>At home</strong> to <strong>In theaters</strong> to see the movies you both want to watch that are in US theaters now. Screenr doesn’t list showtimes or theaters, so check locally before you go.</p>`,
+        body: `<p>Switch from <strong>At home</strong> to <strong>In theaters</strong> to see your picks and the movies you both want to watch that are in US theaters now. Screenr doesn’t list showtimes or theaters, so check locally before you go.</p>`,
         screenshots: []
       },
       {
         id: 'narrow', title: 'Narrow it down.',
-        body: `<p>Filter by All, Movies, or TV. Tap any title to open its page, where each of you sets your own status. Once either of you marks it Watching or Finished, it leaves that person’s Want to watch, and Watch together with it.</p>`,
+        body: `<p>Filter At home by All, Movies, or TV. Tap any title to open its page, where each of you sets your own status. Once either of you marks it Watching or Finished, it leaves that person’s Want to watch, and your shared titles with it. Our picks stay put.</p>`,
         screenshots: []
       }
     ]
@@ -206,17 +221,17 @@ module.exports = {
       },
       {
         id: 'privacy', title: 'Who sees what.',
-        body: `<p>Your watch activity, ratings, reviews, recommendations, and posts are visible to you and your current friends, and only that group can reply. Any signed-in member can see your display name, username, photo, friends, and top 10. Friends of friends appear only as fellow commenters on a mutual friend’s entries, and as anonymous counts in Find a title.</p><p>Not interested and your saved streaming services stay private. Read the full <a href="https://screenr.club/privacy">privacy policy</a> on screenr.club.</p>`,
+        body: `<p>Your watch activity, ratings, reviews, recommendations, and posts are visible to you and your current friends, and only that group can reply. Any signed-in member can see your display name, username, photo, friends, and top 10. Friends of friends appear only as fellow commenters on a mutual friend’s entries, and as anonymous counts in Find a title.</p><p>A title in <a href="/screenr/watch-together#our-picks">Our picks</a> is visible only to you and the friend you share it with. What your AI agent recommends in <a href="/screenr/find#for-you">For you</a>, its reasons, and your notes are visible only to you and your agent. A friend’s own scripts and AI agents can read what that friend can see of yours in the app.</p><p>Not interested and your saved streaming services stay private. Read the full <a href="https://screenr.club/privacy">privacy policy</a> on screenr.club.</p>`,
         screenshots: []
       },
       {
         id: 'notifications', title: 'Hear about what matters.',
-        body: `<p>Screenr notifies you of friend requests, new friendships, comments on your entries, replies to your comments, and mentions. Turn on <strong>Activity notifications</strong>, the bell on a friend’s profile, to hear when that friend sets a status, rates, reviews, recommends, or posts; actions close together arrive as one notification.</p><p>Notifications reach your iPhone as they happen, and you can accept a friend request or reply to a comment right from the notification. Activity emails, which you can turn on in Settings, gather your unread notifications into one message.</p>`,
+        body: `<p>Screenr notifies you of friend requests, new friendships, comments on your entries, replies to your comments, mentions, titles friends save to watch with you, and new recommendations from your AI agent. Turn on <strong>Activity notifications</strong>, the bell on a friend’s profile, to hear when that friend sets a status, rates, reviews, recommends, or posts; actions close together arrive as one notification.</p><p>Notifications reach your iPhone as they happen, and you can accept a friend request or reply to a comment right from the notification. Activity emails, which you can turn on in Settings, gather your unread notifications into one message.</p>`,
         screenshots: []
       },
       {
         id: 'safety', title: 'Report and block.',
-        body: `<p>Report any post, comment, review, reply, or profile. Reported content disappears for you right away, and Screenr offers to block its author. Screenr’s owner reviews every report within 24 hours.</p><p>Blocking ends any friendship, stops friend requests between you, and hides each person’s profile and content from the other, including comments in mutual friends’ conversations. Unblock someone under <strong>Blocked people</strong> on the Friends tab.</p>`,
+        body: `<p>Report any post, comment, review, reply, or profile. A post, comment, review, or reply you report disappears for you right away, and Screenr offers to block its author. Screenr’s owner reviews every report within 24 hours.</p><p>Blocking ends any friendship, stops friend requests between you, and hides each person’s profile and content from the other, including comments in mutual friends’ conversations. Unblock someone under <strong>Blocked people</strong> on the Friends tab.</p>`,
         screenshots: []
       }
     ]
