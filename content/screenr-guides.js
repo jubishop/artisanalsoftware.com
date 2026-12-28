@@ -2,21 +2,21 @@ module.exports = {
   'getting-started': {
     label: 'Getting started', title: 'From an invitation to your first good watch.',
     description: 'Join Screenr from a friend’s invitation, set up your profile, add a few titles, and bring in the people you know.',
-    intro: 'Screenr is invite-only. All you need is an invitation link from someone who’s already there.',
+    intro: 'Screenr is an invite-only iPhone app. All you need is an iPhone and an invitation link from someone who’s already there.',
     sections: [
       {
         id: 'invitation', title: '1. Open your invitation.',
-        body: `<p>Tap the invitation link a friend sent you. On an iPhone without Screenr, the link remembers your invitation and opens the <a href="https://apps.apple.com/app/id6822501070">App Store</a> so you can install the app, which needs iOS 27 or later. Anyone can install Screenr, but joining takes an invitation.</p><p>When you first sign in, the app picks up your invitation from Safari; when iOS asks whether Screenr may use screenr.club to sign in, allow it. If the app can’t find your invitation, as when the link opened in another app’s browser, tap the link again to open it in Screenr.</p><p>On other devices, the link opens Screenr on the web at <a href="https://screenr.club">screenr.club</a>.</p>`,
+        body: `<p>Tap the invitation link a friend sent you. On an iPhone without Screenr, the link remembers your invitation and opens the <a href="https://apps.apple.com/app/id6822501070">App Store</a> so you can install the app, which needs iOS 27 or later. Anyone can install Screenr, but joining takes an invitation.</p><p>When you first sign in, the app picks up your invitation from Safari; when iOS asks whether Screenr may use screenr.club to sign in, allow it. If the app can’t find your invitation, as when the link opened in another app’s browser, tap the link again to open it in Screenr.</p><p>Joining needs an iPhone. On any other device, the link only asks you to open it on your iPhone.</p>`,
         screenshots: []
       },
       {
         id: 'sign-in', title: '2. Sign in.',
-        body: `<p>In the iPhone app, sign in with Apple, continue with Google, or use an email code. On the web, continue with Google or use an email code. There’s no Screenr password: enter the six-digit code Screenr emails you within 10 minutes.</p>`,
+        body: `<p>Sign in with Apple, continue with Google, or use an email code. There’s no Screenr password: enter the six-digit code Screenr emails you within 10 minutes.</p>`,
         screenshots: []
       },
       {
         id: 'setup', title: '3. Agree and set up your profile.',
-        body: `<p>Agree to the Terms of Use and confirm you’re 18 or older. Then choose a <strong>Display name</strong> and a <strong>Username</strong> of 3–24 letters, numbers, or underscores, and tap <strong>Join Screenr</strong>. A profile photo is optional.</p><p>Joining makes you friends with the person who invited you, so your Circle has someone in it from the start. In the iPhone app, allow notifications when asked, to hear about friend requests, comments, and replies.</p>`,
+        body: `<p>Agree to the Terms of Use and confirm you’re 18 or older. Then choose a <strong>Display name</strong> and a <strong>Username</strong> of 3–24 letters, numbers, or underscores, and tap <strong>Join Screenr</strong>. A profile photo is optional.</p><p>Joining makes you friends with the person who invited you, so your Circle has someone in it from the start. Allow notifications when asked, to hear about friend requests, comments, and replies.</p>`,
         screenshots: []
       },
       {
@@ -80,7 +80,7 @@ module.exports = {
       },
       {
         id: 'top-ten', title: 'Build your top 10.',
-        body: `<ol><li>On a title page, tap <strong>Add to top 10</strong>. Screenr adds the title to your list and recommends it.</li><li>When your list is full, choose a title to replace. The new title joins at #10, and the one you remove stays recommended.</li><li>To reorder, tap <strong>Edit</strong> beside your top 10 on the You tab. Drag a title by its handle to change its rank, or swipe left to remove it.</li></ol><p>On the web, Edit offers Move up, Move down, and Remove, and you can drag posters with a mouse or trackpad. To take a title off your list but keep recommending it, tap its <strong>#N in your top 10</strong> button on the title page.</p>`,
+        body: `<ol><li>On a title page, tap <strong>Add to top 10</strong>. Screenr adds the title to your list and recommends it.</li><li>When your list is full, choose a title to replace. The new title joins at #10, and the one you remove stays recommended.</li><li>To reorder, tap <strong>Edit</strong> beside your top 10 on the You tab. Drag a title by its handle to change its rank, or swipe left to remove it.</li></ol><p>To take a title off your list but keep recommending it, tap its <strong>#N in top 10</strong> button on the title page.</p>`,
         screenshots: ['profile']
       },
       {
@@ -134,7 +134,7 @@ module.exports = {
     sections: [
       {
         id: 'invite', title: 'Invite someone new.',
-        body: `<ol><li>On the <strong>Friends</strong> tab, tap <strong>Invite friends</strong>. It’s also in Settings, under Invitations.</li><li>Set <strong>Maximum signups</strong>, from 1 to 12. One link can serve a whole group chat.</li><li>Tap <strong>Create invitation</strong>, then <strong>Share invitation link</strong>.</li></ol><p>A link works for 30 days or until it’s used up. Each active link shows how many signups it has had and who joined. <strong>Revoke invitation</strong> stops a link at any time. Only invite people 18 or older.</p><p>On the web, open <strong>Friends</strong>, choose <strong>Invite friends</strong>, and use <strong>Copy link</strong> or <strong>Share</strong>.</p>`,
+        body: `<ol><li>On the <strong>Friends</strong> tab, tap <strong>Invite friends</strong>. It’s also in Settings, under Invitations.</li><li>Set <strong>Maximum signups</strong>, from 1 to 12. One link can serve a whole group chat.</li><li>Tap <strong>Create invitation</strong>, then <strong>Share invitation link</strong>.</li></ol><p>A link works for 30 days or until it’s used up. Each active link shows how many signups it has had and who joined. <strong>Revoke invitation</strong> stops a link at any time. Only invite people 18 or older.</p>`,
         screenshots: []
       },
       {
@@ -184,7 +184,7 @@ module.exports = {
   settings: {
     label: 'Settings', title: 'Every setting, in one place.',
     description: 'Edit your profile and photo, invite friends, choose notifications and activity emails, save streaming services, manage sign-in methods, send feedback, and delete your account.',
-    intro: 'In the iPhone app, open the You tab and tap the Settings gear. On the web, open Account, which has many of the same settings.',
+    intro: 'Open the You tab and tap the Settings gear.',
     sections: [
       {
         id: 'profile', title: 'Your profile and photo.',
@@ -193,12 +193,12 @@ module.exports = {
       },
       {
         id: 'invitations', title: 'Invitations.',
-        body: `<p><strong>Invite friends</strong> creates and lists your invitation links. On the web, it’s on the Friends page. The <a href="/screenr/guides/friends#invite">friends guide</a> walks through it.</p>`,
+        body: `<p><strong>Invite friends</strong> creates and lists your invitation links. The <a href="/screenr/guides/friends#invite">friends guide</a> walks through it.</p>`,
         screenshots: []
       },
       {
         id: 'notifications', title: 'Notifications and emails.',
-        body: `<p>In the iPhone app, <strong>Push notifications</strong> has a switch for each kind: Friend requests, Accepted friend requests, Comments on your posts, Replies to your comments, Friend activity, and Mentions. All start on. If notifications are off for Screenr in iOS, <strong>Open iOS Settings</strong> takes you there.</p><p><strong>Activity emails</strong> are off until you turn on <strong>Email me about new activity</strong>. Screenr then emails you when notifications have gone unread for 10 minutes, grouped into one message.</p><p>For your notifications themselves, tap the bell at the top of any tab. Filter by <strong>All</strong> or <strong>Unread</strong>, accept or decline friend requests there, and choose <strong>Mark all as read</strong> when you’re done.</p>`,
+        body: `<p><strong>Push notifications</strong> has a switch for each kind, including Friend requests, Accepted friend requests, Comments on your posts, Replies to your comments, Friend activity, and Mentions. All start on. If notifications are off for Screenr in iOS, <strong>Open iOS Settings</strong> takes you there.</p><p><strong>Activity emails</strong> are off until you turn on <strong>Email me about new activity</strong>. Screenr then emails you when notifications have gone unread for 10 minutes, grouped into one message.</p><p>For your notifications themselves, tap the bell at the top of any tab. Filter by <strong>All</strong> or <strong>Unread</strong>, accept or decline friend requests there, and choose <strong>Mark all as read</strong> when you’re done.</p>`,
         screenshots: []
       },
       {
@@ -208,17 +208,17 @@ module.exports = {
       },
       {
         id: 'sign-in', title: 'Sign-in methods.',
-        body: `<p>Your profile and friendships stay the same whichever way you sign in. Email codes always reach your account at the address you joined with. Connect Google, or Apple in the iPhone app, with that same address to sign in that way too. On the web, Account offers <strong>Connect Google</strong>.</p>`,
+        body: `<p>Your profile and friendships stay the same whichever way you sign in. Email codes always reach your account at the address you joined with. Connect Google or Apple with that same address to sign in that way too.</p>`,
         screenshots: []
       },
       {
         id: 'feedback', title: 'Feedback and help.',
-        body: `<p><strong>Send feedback</strong>, in the iPhone app, sends a message with up to three screenshots. Recent app logs go with it; they show what the app did, never what anyone wrote. <strong>About</strong> links to the <a href="https://screenr.club/privacy">privacy policy</a>, <a href="https://screenr.club/terms">Terms of Use</a>, <a href="https://screenr.club/support">support</a>, and catalog credits on screenr.club.</p>`,
+        body: `<p><strong>Send feedback</strong> sends a message with up to three screenshots. Recent app logs go with it; they show what the app did, never what anyone wrote. <strong>About</strong> links to the <a href="https://screenr.club/privacy">privacy policy</a>, <a href="https://screenr.club/terms">Terms of Use</a>, <a href="https://screenr.club/support">support</a>, and catalog credits on screenr.club.</p>`,
         screenshots: []
       },
       {
         id: 'account', title: 'Sign out or delete your account.',
-        body: `<p><strong>Sign out</strong> is near the bottom of Settings; on the web, it’s under Sign-in methods. <strong>Delete account</strong> first confirms it’s you with a fresh sign-in or an email code, then asks once more.</p><p>Deletion is immediate and permanent. It erases your profile, photo, friendships, invitations, recommendations, watch statuses, reviews, top 10, reactions, and notifications. Your posts and title comments are removed with their conversations, and a comment of yours with replies in someone else’s conversation becomes “Comment removed.”</p>`,
+        body: `<p><strong>Sign out</strong> is near the bottom of Settings. <strong>Delete account</strong> first confirms it’s you with a fresh sign-in or an email code, then asks once more.</p><p>Deletion is immediate and permanent. It erases your profile, photo, friendships, invitations, recommendations, watch statuses, reviews, top 10, reactions, and notifications. Your posts and title comments are removed with their conversations, and a comment of yours with replies in someone else’s conversation becomes “Comment removed.”</p>`,
         screenshots: []
       }
     ]
