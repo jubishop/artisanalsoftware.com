@@ -177,7 +177,7 @@ module.exports = {
     sections: [
       {
         id: 'shared', title: 'Start from what you both want.',
-        body: `<p>Open a friend’s profile and tap <strong>Watch together</strong>. After <a href="#our-picks">Our picks</a>, Screenr lists the other titles you both have in Want to watch, newest shared match first. A title becomes shared when the second of you adds it.</p><p>Watch together is for friends: the button appears only on the profiles of people you’re friends with.</p>`,
+        body: `<p>Open a friend’s profile and tap <strong>Watch together</strong>. After <a href="#our-picks">Our picks</a>, Screenr lists the other titles you both have in Want to watch, newest shared match first. A title becomes shared when the second of you adds it.</p><p>Watch together is for friends: a profile shows the button only once you’re friends.</p>`,
         screenshots: ['profile']
       },
       {
