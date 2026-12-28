@@ -20,7 +20,7 @@ describe('Studio homepage', function () {
 
     const screenr = html.match(/<article class="as-product" data-app="screenr">[\s\S]*?<\/article>/)
     expect(screenr, 'Screenr product panel').to.not.equal(null)
-    for (const link of ['/screenr', '/screenr/guides', 'https://screenr.club']) expect(screenr[0], link).to.include(`href="${link}"`)
+    for (const link of ['/screenr', '/screenr/guides']) expect(screenr[0], link).to.include(`href="${link}"`)
     expect(html).to.include('<article class="as-product" data-app="podhaven">')
 
     const title = html.match(/<title>([^<]*)<\/title>/)[1]

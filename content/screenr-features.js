@@ -18,7 +18,7 @@ module.exports = {
       },
       {
         id: 'actions', title: 'Act on a good idea right away.',
-        body: `<p>Every entry about a title has the same row of actions: <strong>Recommend</strong>, a watch status menu, <strong>Rate or review</strong>, <strong>React</strong>, <strong>Comment</strong>, and <strong>Share</strong>. Save a friend’s pick to Want to watch, say you’re watching too, or add your own rating without opening the title. On the web, <strong>Copy link to discussion</strong> takes the place of Share.</p><p>Reactions offer seven choices: 👍 Like, ❤️ Love, 🥰 Care, 😆 Haha, 😮 Wow, 😢 Sad, and 😡 Angry. Each person has one reaction per entry or reply, and reactions never send notifications.</p>`,
+        body: `<p>Every entry about a title offers the same actions: <strong>Recommend</strong>, a watch status menu, <strong>Rate or review</strong>, <strong>React</strong>, <strong>Comment</strong>, and <strong>Share</strong>. Save a friend’s pick to Want to watch, say you’re watching too, or add your own rating without opening the title.</p><p>Reactions offer seven choices: 👍 Like, ❤️ Love, 🥰 Care, 😆 Haha, 😮 Wow, 😢 Sad, and 😡 Angry. Each person has one reaction per entry or reply, and reactions never send notifications.</p>`,
         screenshots: []
       },
       {
@@ -81,7 +81,7 @@ module.exports = {
       },
       {
         id: 'top-ten', title: 'A top 10 that says who you are.',
-        body: `<p>Choose <strong>Add to top 10</strong> on a title page to rank up to ten titles on your profile. Adding a title also recommends it. When your list is full, Screenr asks which title to replace; the one you remove stays recommended.</p><p>Reorder your list from <strong>Edit</strong> on your profile. In the iPhone app, drag titles by their handles and swipe left to remove one. Adding or moving a title shows in your friends’ feeds, as in “added it to their top 10 at #3.”</p><p>Any signed-in member you haven’t blocked can see your top 10, along with your name, photo, and friends. The recommendations behind it, and their conversations, stay with your friends.</p>`,
+        body: `<p>Choose <strong>Add to top 10</strong> on a title page to rank up to ten titles on your profile. Adding a title also recommends it. When your list is full, Screenr asks which title to replace; the one you remove stays recommended.</p><p>Reorder your list from <strong>Edit</strong> on your profile: drag titles by their handles, and swipe left to remove one. Adding or moving a title shows in your friends’ feeds, as in “added it to their top 10 at #3.”</p><p>Any signed-in member you haven’t blocked can see your top 10, along with your name, photo, and friends. The recommendations behind it, and their conversations, stay with your friends.</p>`,
         screenshots: ['profile']
       },
       {
@@ -153,7 +153,7 @@ module.exports = {
       },
       {
         id: 'sharing', title: 'From another app, straight to Screenr.',
-        body: `<p>In the iPhone app, share a TMDB, IMDb, or JustWatch link to Screenr from another app to open that title, then recommend it or save it to Want to watch. Siri and Shortcuts can add a title to Want to watch or tell you what your friends recommend.</p><p>The <strong>Share</strong> button on a title, profile, or feed entry shares a screenr.club link. It opens in Screenr, or on the web for anyone without the app.</p>`,
+        body: `<p>Share a TMDB, IMDb, or JustWatch link to Screenr from another app to open that title, then recommend it or save it to Want to watch. Siri and Shortcuts can add a title to Want to watch or tell you what your friends recommend.</p><p>The <strong>Share</strong> button on a title, profile, or feed entry shares a screenr.club link. It opens in the app. Without Screenr, it opens a page that says so and links to the App Store.</p>`,
         screenshots: []
       }
     ]
@@ -211,7 +211,7 @@ module.exports = {
       },
       {
         id: 'notifications', title: 'Hear about what matters.',
-        body: `<p>Screenr notifies you of friend requests, new friendships, comments on your entries, replies to your comments, and mentions. Turn on <strong>Activity notifications</strong>, the bell on a friend’s profile, to hear when that friend sets a status, rates, reviews, recommends, or posts; actions close together arrive as one notification.</p><p>The iPhone app sends notifications as they happen, and you can accept a friend request or reply to a comment right from the notification. Activity emails, which you can turn on in Settings, or Account on the web, gather your unread notifications into one message.</p>`,
+        body: `<p>Screenr notifies you of friend requests, new friendships, comments on your entries, replies to your comments, and mentions. Turn on <strong>Activity notifications</strong>, the bell on a friend’s profile, to hear when that friend sets a status, rates, reviews, recommends, or posts; actions close together arrive as one notification.</p><p>Notifications reach your iPhone as they happen, and you can accept a friend request or reply to a comment right from the notification. Activity emails, which you can turn on in Settings, gather your unread notifications into one message.</p>`,
         screenshots: []
       },
       {

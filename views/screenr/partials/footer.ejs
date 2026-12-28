@@ -2,7 +2,7 @@
   <div class="as-container">
     <div class="as-footer-top">
       <div><a class="as-brand" href="/screenr"><img class="as-brand-mark" src="<%= assetUrl('/public/images/screenr/app-icon.png') %>" alt="" width="36" height="36"><span class="as-brand-name">Screenr</span></a><p>TV and movies with the people you know. Joining takes an invitation from a member.</p></div>
-      <div class="as-actions"><a href="https://apps.apple.com/app/id6822501070" class="as-button">Download on the App Store <span aria-hidden="true">↗</span></a><a href="https://screenr.club" class="as-button as-button-quiet">Sign in at screenr.club <span aria-hidden="true">↗</span></a></div>
+      <div class="as-actions"><a href="https://apps.apple.com/app/id6822501070" class="as-button">Download on the App Store <span aria-hidden="true">↗</span></a></div>
     </div>
     <div class="as-footer-columns">
       <nav aria-label="All features"><h2>Explore the app</h2><% for (const [key, feature] of Object.entries(features)) { %><a href="/screenr/<%= key %>"><%= feature.label %></a><% } %></nav>
