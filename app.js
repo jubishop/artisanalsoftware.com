@@ -8,12 +8,14 @@ const compression = require('compression')
 const { rateLimit, ipKeyGenerator } = require('express-rate-limit')
 
 const config = require('./config')
+const appSite = require('./controllers/appSite')
 const podcastController = require('./controllers/podcastController')
 const episodeController = require('./controllers/episodeController')
 const podhavenLandingController = require('./controllers/podhavenLandingController')
 const screenrController = require('./controllers/screenrController')
 const siteController = require('./controllers/siteController')
 const universalLinkController = require('./controllers/universalLinkController')
+const privateApps = require('./content/private-apps')
 const { validateFeedUrl, validateGuid } = require('./middleware/validateFeedUrl')
 
 const app = express()
@@ -40,6 +42,8 @@ function assetUrl(publicPath) {
   return assetUrlCache.get(publicPath)
 }
 app.locals.assetUrl = assetUrl
+// For the homepage's cards and the studio footer, which error pages have too.
+app.locals.privateApps = privateApps
 
 // Behind Cloudflare → Railway proxy. Trust the forwarded chain so req.ip
 // reflects the real client IP instead of the proxy's IP (otherwise the
@@ -136,6 +140,7 @@ app.get('/screenr', screenrController.showLanding)
 app.get('/screenr/guides', screenrController.showGuidesIndex)
 app.get('/screenr/guides/:guide', screenrController.showGuide)
 app.get('/screenr/:feature', screenrController.showFeature)
+for (const site of privateApps) app.get(site.basePath, appSite(site).showLanding)
 
 // 404 handler
 app.use((req, res) => {

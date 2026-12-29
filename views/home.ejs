@@ -68,7 +68,7 @@
     <div class="as-container">
       <div class="as-section-heading">
         <div><p class="as-eyebrow">Products</p><h2 id="products-title">What we make.</h2></div>
-        <p>Two apps today. More to come — but only when each one is worth your time.</p>
+        <p>On the App Store today, with more to come — but only when each one is worth your time.</p>
       </div>
       <article class="as-product" data-app="podhaven">
         <div>
@@ -104,6 +104,21 @@
           <span class="as-shot-frame"><img src="<%= assetUrl('/public/images/screenr/screenshots/title.png') %>" alt="A Screenr title page for Ted Lasso, with a Want to watch status, Recommend, Rate or review, Top 10, and Watch together buttons, and where to watch it in the United States." width="1206" height="2622" loading="lazy"></span>
         </figure>
       </article>
+      <section class="as-subsection" id="private-apps" aria-labelledby="private-apps-title">
+        <div class="as-section-heading">
+          <div><p class="as-eyebrow">Made for our own home</p><h2 id="private-apps-title">Private apps.</h2></div>
+          <p>Not on the App Store, and no download. But the source is on GitHub, and with an agent you could repurpose one to run for yourself, on your own private server.</p>
+        </div>
+        <div class="as-grid as-grid-2">
+          <% for (const site of privateApps) { %><a class="as-card" data-app="<%= site.key %>" href="<%= site.basePath %>">
+            <p class="as-product-label"><img src="<%= assetUrl(site.icon) %>" alt="" width="44" height="44"><span class="as-eyebrow"><%= site.card.label %></span></p>
+            <h3><%= site.card.title %></h3>
+            <p><%= site.card.description %></p>
+            <span class="as-card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <% } %>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -115,7 +130,7 @@
     <div class="as-grid as-grid-numbered">
       <article class="as-card">
         <h3>Privacy is a feature, not a flag.</h3>
-        <p>PodHaven has no account to upload your library to, and nothing Screenr members share is public. PodHaven's feeds, search, and downloads use the network, and Sentry diagnostics and in-app feedback help us investigate problems in both apps.</p>
+        <p>PodHaven has no account to upload your library to, and nothing Screenr members share is public. PodHaven's feeds, search, and downloads use the network, and Sentry diagnostics and in-app feedback help us investigate problems in all our apps.</p>
       </article>
       <article class="as-card">
         <h3>Your data, where it belongs.</h3>

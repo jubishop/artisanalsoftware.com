@@ -6,8 +6,9 @@ const app = require('../app')
 
 // Every app's marketing pages render through controllers/appSite.js, so these
 // checks run once per app. Feature and guide paths come from the app's content
-// modules, so a new page is checked without a test edit. Each app's own copy
-// checks stay in its test file.
+// modules, so a new page is checked without a test edit. An app without them,
+// such as each private app, has one page. Each app's own copy checks stay in
+// its test file.
 const apps = [
   {
     key: 'podhaven',
@@ -26,7 +27,8 @@ const apps = [
     extraPages: [],
     // Screenr's privacy policy stays on screenr.club.
     notFound: ['/screenr/privacy']
-  }
+  },
+  ...require('../content/private-apps').map(({ key, name }) => ({ key, name, extraPages: [], notFound: [`/${key}/guides`] }))
 ]
 
 // Capitalizes each word of a path, as in /Podhaven/Guides/Smart-Lists.
@@ -36,12 +38,13 @@ function mixedCase(urlPath) {
 
 for (const site of apps) {
   const base = `/${site.key}`
-  const featurePaths = Object.keys(site.features).map(key => `${base}/${key}`)
-  const guidePaths = Object.keys(site.guides).map(key => `${base}/guides/${key}`)
-  const paths = [base, `${base}/guides`, ...featurePaths, ...guidePaths, ...site.extraPages]
+  const hasGuides = Boolean(site.guides)
+  const featurePaths = Object.keys(site.features ?? {}).map(key => `${base}/${key}`)
+  const guidePaths = Object.keys(site.guides ?? {}).map(key => `${base}/guides/${key}`)
+  const paths = [base, ...(hasGuides ? [`${base}/guides`] : []), ...featurePaths, ...guidePaths, ...site.extraPages]
 
   describe(`${site.name} app pages`, function () {
-    it('keeps every feature and guide reachable with valid local links and images', async function () {
+    it('keeps every page reachable with valid local links and images', async function () {
       const pages = new Map()
       for (const page of paths) {
         const response = await request(app).get(page).expect(200)
@@ -52,7 +55,7 @@ for (const site of apps) {
         expect(response.text, page).not.to.match(/<script\b/i)
         expect(response.text, page).not.to.include('App screenshot to be added')
         expect(response.text, page).to.include(`rel="canonical" href="https://artisanalsoftware.com${page}"`)
-        expect(response.text, page).to.include(`href="${base}/guides"`)
+        if (hasGuides) expect(response.text, page).to.include(`href="${base}/guides"`)
       }
       const assets = new Set()
       for (const [page, html] of pages) {
@@ -74,14 +77,14 @@ for (const site of apps) {
       for (const asset of assets) await request(app).get(asset).expect(200)
     })
 
-    it('links every feature from the homepage and every guide from the guide index', async function () {
+    if (hasGuides) it('links every feature from the homepage and every guide from the guide index', async function () {
       const landing = (await request(app).get(base).expect(200)).text
       const index = (await request(app).get(`${base}/guides`).expect(200)).text
       for (const page of featurePaths) expect(landing, page).to.include(`href="${page}"`)
       for (const page of guidePaths) expect(index, page).to.include(`href="${page}"`)
     })
 
-    it('takes the guide index\'s featured guide and the homepage\'s guide count from the guide content', async function () {
+    if (hasGuides) it('takes the guide index\'s featured guide and the homepage\'s guide count from the guide content', async function () {
       const index = (await request(app).get(`${base}/guides`).expect(200)).text
       const featured = index.match(/<a class="as-card as-card-feature"[\s\S]*?<\/a>/)
       expect(featured, 'featured guide card').to.not.equal(null)
@@ -92,8 +95,8 @@ for (const site of apps) {
     })
 
     // Keys are lowercase; Express matches the rest of the path case-insensitively.
-    it('serves mixed-case feature and guide URLs under their canonical URLs', async function () {
-      for (const canonical of [featurePaths[0], guidePaths[0]]) {
+    it('serves mixed-case URLs under their canonical URLs', async function () {
+      for (const canonical of [base, featurePaths[0], guidePaths[0]].filter(Boolean)) {
         const response = await request(app).get(mixedCase(canonical)).expect(200)
         expect(response.text, canonical).to.include(`rel="canonical" href="https://artisanalsoftware.com${canonical}"`)
       }
@@ -106,7 +109,7 @@ for (const site of apps) {
     })
 
     // The router rejects a key it can't percent-decode with a 400, which must not become a 500.
-    it('returns 400 for a feature or guide key that is not valid percent-encoding', async function () {
+    if (hasGuides) it('returns 400 for a feature or guide key that is not valid percent-encoding', async function () {
       for (const page of [`${base}/%E0`, `${base}/guides/%E0`]) {
         const response = await request(app).get(page).expect(400)
         expect(response.text, page).to.include('<h1>Bad Request</h1>')
