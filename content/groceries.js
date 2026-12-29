@@ -53,7 +53,7 @@ module.exports = {
         label: 'Store views',
         description: 'Each store shows what it carries, and the list switches when you get there.',
         title: 'Walk in.<br><em>There’s the list for this store.</em>',
-        body: `<p>The list can show everything, or just what one store carries. Say which stores carry an item, and it shows in each of their views: milk can be at two stores, and the sourdough only at the bakery.</p><p>Open the app at one of your stores, and the list switches to that store by itself. It checks where the phone is only while the app is open, never in the background.</p>`,
+        body: `<p>The list can show everything, or just what one store carries. Say which stores carry an item, and it shows in each of their views: milk can be at two stores, and the sourdough only at the bakery. An item with no store shows in every store’s view, except where you turn that off.</p><p>Open the app at one of your stores, and the list switches to that store by itself. It checks where the phone is only while the app is open, never in the background.</p>`,
         screenshots: ['store-menu', 'other-store']
       },
       {
@@ -97,7 +97,7 @@ module.exports = {
         cards: [
           { title: 'Your changes wait.', body: 'What you change shows on your phone at once. While you’re offline, a line at the bottom says how many edits are waiting to sync, and they go out when you’re back.' },
           { title: 'Different changes both count.', body: 'If one of you writes a note on an item while the other checks it off, both happen. Add different things on each phone, and the list gets them all.' },
-          { title: 'For the same thing, the later change stays.', body: 'If you both rename the same item, you both end up with the later name, whichever phone comes back online first. Nobody has to pick between two versions.' }
+          { title: 'For the same thing, the later change stays.', body: 'If you both change the same item’s note, you both end up with the later note, whichever phone comes back online first. Nobody has to pick between two versions.' }
         ]
       },
       {
@@ -109,7 +109,7 @@ module.exports = {
         cards: [
           { title: 'Swift on both ends.', body: 'A SwiftUI app and a small sync server, each with an SQLite database. Both use the same code to decide how two changes merge.' },
           { title: 'Tested as a pair.', body: 'Tests run two phones against the real server code, take them offline, and check that both end up the same. Others tap through the app’s screens.' },
-          { title: 'The household’s server knows where it shops.', body: 'The app needs each phone’s precise location. The household’s own server keeps those locations for 400 days, in a record of how the app is used, along with the list, purchases, and photos. The other person’s phone doesn’t get that record.' },
+          { title: 'The household’s server knows where it shops.', body: 'The app needs each phone’s precise location. The household’s own server keeps those locations for 400 days, in a record of how the app is used that the other person’s phone doesn’t get. It keeps the list, purchases, and photos too, and its backups are encrypted and stored somewhere else.' },
           { title: 'Crash reports leave the list out.', body: 'Crashes and errors go to Sentry without names, places, or anything from the list. Feedback goes there only when someone sends it, with their message and any screenshots they add.' }
         ]
       },

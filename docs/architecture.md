@@ -6,8 +6,8 @@ status: current
 
 Artisanal Software is an Express 5 application on the latest Node LTS (minimum
 24). EJS templates render the studio homepage, PodHaven, Screenr, Honeydo, and
-Groceries marketing pages, and RSS podcast pages. All pages use server-rendered HTML and
-CSS. Do not add client-side JavaScript.
+Groceries marketing pages, and RSS podcast pages. All pages use server-rendered
+HTML and CSS. Do not add client-side JavaScript.
 
 ## Request handling
 

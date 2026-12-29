@@ -69,13 +69,13 @@ decides what the app does. In the table, GroceriesKit is
 | --- | --- |
 | One shared list | `ListModel.swift` and `ListContents.swift` in GroceriesKit; `ListView.swift` in the app; `docs/sync-design.md`, for changes that show while the app is open |
 | Adding items | `ListModel.swift` and `RememberedItemsModel.swift` in GroceriesKit; `AddItemsIntent.swift` in the app; the product brief's "Adding by voice with Siri" |
-| Store views | `Stores.swift` and `StoreFinder.swift` in GroceriesKit; the product brief's "The store the phone is in" |
+| Store views | `Stores.swift` and `StoreFinder.swift` in GroceriesKit; the product brief's "Household stores and store views" and "The store the phone is in" |
 | An order that learns | `LearnedOrder.swift`, `Trip.swift`, `Drag.swift`, and `Visits.swift` in GroceriesKit |
 | Clip art & photos | `Packages/ClipArt/catalog.json`, with 429 drawings; `ArtGuesser.swift` and `ItemImageModel.swift` in GroceriesKit; `ItemImageEditor.swift` in the app |
 | Purchases & visits | `PurchaseLine.swift`, `PurchaseGap.swift`, and `Visits.swift` in GroceriesKit; `VisitsView.swift` in the app |
 | The cart | `CheckedRows.swift` and `CartMove.swift` in GroceriesKit |
-| Offline & in step | `Packages/AppSyncPhone/Sources/AppSyncPhone/SyncModel.swift`; `docs/sync-design.md`; `harness/Tests/HarnessTests/` |
-| How it's made | `docs/architecture.md`; `SentryReporter.swift` and `EventLog.swift` in GroceriesKit; the product brief's "Precise location is required" and "A record of use", for what the server keeps |
+| Offline & in step | `Packages/AppSyncPhone/Sources/AppSyncPhone/SyncModel.swift`; `docs/sync-design.md`'s "Merge rules", where renaming one item to two names keeps both, unlike in Honeydo; `harness/Tests/HarnessTests/` |
+| How it's made | `docs/architecture.md`; `SentryReporter.swift` and `EventLog.swift` in GroceriesKit; the product brief's "Precise location is required" and "A record of use", for what the server keeps; `docs/vps-service/README.md`'s "Backups" |
 | Run your own | `README.md`'s "Run your own" |
 
 The page leaves out finer rules, such as how a drag and later trips weigh
