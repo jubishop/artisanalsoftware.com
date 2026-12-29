@@ -5,8 +5,8 @@ status: current
 # Application architecture
 
 Artisanal Software is an Express 5 application on the latest Node LTS (minimum
-24). EJS templates render the studio homepage, PodHaven, Screenr, and Honeydo
-marketing pages, and RSS podcast pages. All pages use server-rendered HTML and
+24). EJS templates render the studio homepage, PodHaven, Screenr, Honeydo, and
+Groceries marketing pages, and RSS podcast pages. All pages use server-rendered HTML and
 CSS. Do not add client-side JavaScript.
 
 ## Request handling
@@ -38,6 +38,7 @@ Links. `services/htmlHelper.js` prepares description text for metadata.
 | `/screenr/<feature>` | Screenr feature pages and screenshots. |
 | `/screenr/guides` and `/screenr/guides/<guide>` | Screenr guides. |
 | `/honeydo` | Honeydo, a [private app](#one-page-apps), on one page. |
+| `/groceries` | Groceries, a [private app](#one-page-apps), on one page. |
 | `/.well-known/apple-app-site-association` | Apple's app-to-domain association JSON. |
 | `/health` | Health response: HTTP 200 with `ok`. |
 | `/public/...` | Static images and stylesheets. |
@@ -46,7 +47,8 @@ RSS routes return 400 for missing or invalid input and 500 for fetch or parse
 errors. An episode missing from its feed returns 404. Episode links support the
 optional `startTime` timestamp in seconds. Marketing copy and screenshot
 placements are in the [PodHaven](podhaven-content.md),
-[Screenr](screenr-content.md), and [Honeydo](honeydo-content.md) content guides.
+[Screenr](screenr-content.md), [Honeydo](honeydo-content.md), and
+[Groceries](groceries-content.md) content guides.
 Each app's feature and guide routes take their lowercase keys from its content
 modules and, like every Express route, match them in any case; an unknown key
 returns 404, and one that isn't valid percent-encoding returns 400. Screenr's
@@ -84,12 +86,12 @@ follow `prefers-color-scheme`.
 
 Each page's `<body>` names its app with `data-app`: `studio` for the homepage
 and error pages, `podhaven` for PodHaven's pages, including the podcast and
-episode pages, `screenr` for Screenr's, and `honeydo` for Honeydo's. An app's
-pages differ only in their accent tokens and content. A `data-app` attribute on
-an element inside a page switches that part to another app's accent, as the
-homepage does for each app's panel or card. To add an app, add a
-`[data-app="<app>"]` block that sets only the seven `--accent-*` tokens, then
-set `data-app` on its pages.
+episode pages, `screenr` for Screenr's, `honeydo` for Honeydo's, and `groceries`
+for Groceries'. An app's pages differ only in their accent tokens and content. A
+`data-app` attribute on an element inside a page switches that part to another
+app's accent, as the homepage does for each app's panel or card. To add an app,
+add a `[data-app="<app>"]` block that sets only the seven `--accent-*` tokens,
+then set `data-app` on its pages.
 
 The studio header and footer are `views/partials/studio-header.ejs` and
 `studio-footer.ejs`; PodHaven's and Screenr's are in `views/<app>/partials/`,

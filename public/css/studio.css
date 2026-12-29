@@ -125,6 +125,17 @@
   --accent-deep: #3f2600;
 }
 
+/* Groceries' leaf green, from its app icon. */
+[data-app="groceries"] {
+  --accent-light: #1c7431;
+  --accent-light-hover: #155a25;
+  --accent-light-tint: #dff0d8;
+  --accent-dark: #74dc85;
+  --accent-dark-hover: #a0e9ac;
+  --accent-dark-tint: #15271a;
+  --accent-deep: #0e3f1c;
+}
+
 /* Map the nearest app's accents to the color scheme in use. */
 :root, [data-app] {
   --accent: var(--accent-light);
