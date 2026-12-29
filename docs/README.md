@@ -65,3 +65,4 @@ hand-written pages to bypass failed checks.
 - [PodHaven screenshots](podhaven-screenshots.md): supplied originals and capture guidance.
 - [Screenr content](screenr-content.md): copy, links, screenshots, and dated source evidence.
 - [Honeydo content](honeydo-content.md): what its page must say, screenshots, and dated source evidence.
+- [Groceries content](groceries-content.md): what its page must say, screenshots, and dated source evidence.

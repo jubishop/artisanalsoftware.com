@@ -1,9 +1,9 @@
 # Artisanal Software
 
 The Artisanal Software studio website, with feature pages and guides for its
-PodHaven and Screenr apps, and a page for Honeydo, a private app. Express also
-renders PodHaven's podcast and episode pages from RSS feeds. EJS and CSS provide
-the interface without client-side JavaScript.
+PodHaven and Screenr apps, and a page each for its private apps, Honeydo and
+Groceries. Express also renders PodHaven's podcast and episode pages from RSS
+feeds. EJS and CSS provide the interface without client-side JavaScript.
 
 ## Start locally
 
@@ -18,9 +18,10 @@ bin/doctor
 npm start
 ```
 
-Open `http://localhost:3000`. Use `/podhaven`, `/screenr`, or `/honeydo` for an
-app's pages, `/podhaven/podcast?feedURL=<RSS_FEED_URL>` for a podcast, or
-`/podhaven/episode?feedURL=<RSS_FEED_URL>&guid=<EPISODE_GUID>` for an episode.
+Open `http://localhost:3000`. Use `/podhaven`, `/screenr`, `/honeydo`, or
+`/groceries` for an app's pages, `/podhaven/podcast?feedURL=<RSS_FEED_URL>` for a
+podcast, or `/podhaven/episode?feedURL=<RSS_FEED_URL>&guid=<EPISODE_GUID>` for an
+episode.
 
 `npm ci` enforces the declared minimum Node version. `npm start` and
 `npm test` also check it before running. Select the latest LTS with your

@@ -3,7 +3,8 @@
 // public/css/studio.css, and its images to public/images/<key>/. That gives it
 // its page, homepage card, footer link, and shared tests.
 const apps = [
-  require('./honeydo')
+  require('./honeydo'),
+  require('./groceries')
 ]
 
 // Fills in what follows from an app's key, for controllers/appSite.js.
