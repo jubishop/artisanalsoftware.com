@@ -57,4 +57,5 @@ review records or convert them into ordinary memory pages.
 
 ## Active pages
 
-- [Domain management](domain-management.md): registrar history and DNS authority.
+- [Domain management](domain-management.md): registrar history, DNS authority,
+  and why Cloudflare's Web Analytics is off.
