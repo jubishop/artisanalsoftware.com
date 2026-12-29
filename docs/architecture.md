@@ -4,8 +4,8 @@ status: current
 
 # Application architecture
 
-Artisanal Software is an Express 5 application on the latest Node LTS
-(minimum 24). EJS templates render the studio homepage, PodHaven and Screenr
+Artisanal Software is an Express 5 application on the latest Node LTS (minimum
+24). EJS templates render the studio homepage, PodHaven, Screenr, and Honeydo
 marketing pages, and RSS podcast pages. All pages use server-rendered HTML and
 CSS. Do not add client-side JavaScript.
 
@@ -37,21 +37,22 @@ Links. `services/htmlHelper.js` prepares description text for metadata.
 | `/screenr` | Screenr feature overview. |
 | `/screenr/<feature>` | Screenr feature pages and screenshots. |
 | `/screenr/guides` and `/screenr/guides/<guide>` | Screenr guides. |
+| `/honeydo` | Honeydo, a [private app](#one-page-apps), on one page. |
 | `/.well-known/apple-app-site-association` | Apple's app-to-domain association JSON. |
 | `/health` | Health response: HTTP 200 with `ok`. |
 | `/public/...` | Static images and stylesheets. |
 
 RSS routes return 400 for missing or invalid input and 500 for fetch or parse
-errors. An episode missing from its feed returns 404. Episode links support
-the optional `startTime` timestamp in seconds. Marketing copy and screenshot
-placements are in the [PodHaven](podhaven-content.md) and
-[Screenr](screenr-content.md) content guides. Each app's feature and guide
-routes take their lowercase keys from its content modules and, like every
-Express route, match them in any case; an unknown key returns 404, and one
-that isn't valid percent-encoding returns 400. Screenr's privacy policy,
-terms, support page, and API reference stay on screenr.club. Link activation
-and device checks are in
-[the Universal Links runbook](universal-links.md).
+errors. An episode missing from its feed returns 404. Episode links support the
+optional `startTime` timestamp in seconds. Marketing copy and screenshot
+placements are in the [PodHaven](podhaven-content.md),
+[Screenr](screenr-content.md), and [Honeydo](honeydo-content.md) content guides.
+Each app's feature and guide routes take their lowercase keys from its content
+modules and, like every Express route, match them in any case; an unknown key
+returns 404, and one that isn't valid percent-encoding returns 400. Screenr's
+privacy policy, terms, support page, and API reference stay on screenr.club.
+Link activation and device checks are in [the Universal Links
+runbook](universal-links.md).
 
 ## Existing content decisions
 
@@ -83,26 +84,45 @@ follow `prefers-color-scheme`.
 
 Each page's `<body>` names its app with `data-app`: `studio` for the homepage
 and error pages, `podhaven` for PodHaven's pages, including the podcast and
-episode pages, and `screenr` for Screenr's. An app's pages differ only in
-their accent tokens and content. A `data-app` attribute on an element inside a
-page switches that part to another app's accent, as the homepage does for its
-PodHaven and Screenr panels. To add an app, add a `[data-app="<app>"]` block
-that sets only the seven `--accent-*` tokens, then set `data-app` on its
-pages.
+episode pages, `screenr` for Screenr's, and `honeydo` for Honeydo's. An app's
+pages differ only in their accent tokens and content. A `data-app` attribute on
+an element inside a page switches that part to another app's accent, as the
+homepage does for each app's panel or card. To add an app, add a
+`[data-app="<app>"]` block that sets only the seven `--accent-*` tokens, then
+set `data-app` on its pages.
 
 The studio header and footer are `views/partials/studio-header.ejs` and
-`studio-footer.ejs`; each app's are in its `views/<app>/partials/`, and use
-the same shared classes. Both apps' pages frame screenshots with
-`views/partials/screenshot.ejs`, and every page's head takes its
-`theme-color` from `views/partials/theme-color.ejs`.
+`studio-footer.ejs`; PodHaven's and Screenr's are in `views/<app>/partials/`,
+and a one-page app's in its layout, with the same shared classes. Every app's
+pages frame screenshots with `views/partials/screenshot.ejs`, and every page's
+head takes its `theme-color` from `views/partials/theme-color.ejs`.
 
-One render helper, `controllers/appSite.js`, serves both apps' marketing
-pages from a description of each app in its controller: its name, base path,
-icon and touch icon, detail-page eyebrow and closing heading, and content
-modules. Every marketing page uses the shared head,
+One render helper, `controllers/appSite.js`, serves every app's marketing pages
+from a description of each app, in its controller for PodHaven and Screenr: its
+name, base path, icon and touch icon, detail-page eyebrow and closing heading,
+and content modules. Every marketing page uses the shared head,
 `views/partials/app-head.ejs`, and every feature, guide, and PodHaven privacy
-page renders from `views/app-detail.ejs`. Each app keeps its own landing page,
-guide index, nav, and footer in `views/<app>/`, since their copy differs.
+page renders from `views/app-detail.ejs`. PodHaven and Screenr keep their own
+landing page, guide index, nav, and footer in `views/<app>/`, since their copy
+differs.
+
+### One-page apps
+
+An app with one page, and no feature pages or guides, renders from
+`views/one-page.ejs`. Every word that is about the app comes from its content
+module, such as its main button, whether it can be downloaded, and its footer
+links, so the layout fits any app. A section shows one or two screenshots beside
+its text, a grid of cards, or a list with buttons, whichever parts its content
+has.
+
+`content/private-apps.js` lists the owner's private apps, which are only on the
+homepage's Private apps group and in the studio footer, not in the top menu or
+beside the products (the owner's decision, 2026-12-28, jubishop/honeydo#101).
+Adding one there, with its content module, accent tokens, and images, gives it
+its page, homepage card, footer link, and the tests that apps share. Then add a
+content guide, and a test of its own copy as `test/honeydoSite.test.js` is.
+
+### Icons
 
 The homepage and error pages use `public/images/studio-icon.png` as their
 icon and Apple touch icon: the header's "A" mark scaled to 180 × 180, in New
@@ -112,7 +132,9 @@ PodHaven's marketing pages use `public/images/podhaven/app-icon.png`, its
 square, opaque app icon at 180 × 180, as their icon, Apple touch icon, and
 brand mark. Screenr's pages use its rounded `app-icon.png` as their icon and,
 as their Apple touch icon, `apple-touch-icon.png`: Screenr's iOS app icon
-scaled to 180 × 180. Podcast and episode pages use the feed's artwork.
+scaled to 180 × 180. A private app's page uses its square, opaque
+`public/images/<app>/app-icon.png` for all three, as PodHaven's do. Podcast and
+episode pages use the feed's artwork.
 
 `test/studioDesign.test.js` checks that every page type:
 
@@ -137,7 +159,7 @@ the pages use and styles no class they don't.
 | `app.js`, `config/` | Server composition and process configuration. |
 | `controllers/`, `middleware/` | Requests, rendering, and input validation. |
 | `services/` | RSS parsing, links, and HTML text handling. |
-| `content/` | PodHaven and Screenr feature copy, guides, and screenshots, and PodHaven's privacy page. |
+| `content/` | PodHaven and Screenr feature copy, guides, and screenshots, PodHaven's privacy page, and each private app's page. |
 | `views/` | EJS layouts, pages, and partials. |
 | `public/` | Styles and images. |
 | `test/` | Mocha application tests and local RSS fixtures. |

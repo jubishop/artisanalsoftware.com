@@ -114,6 +114,17 @@
   --accent-deep: #163c34;
 }
 
+/* Honeydo's honey, from its app icon. */
+[data-app="honeydo"] {
+  --accent-light: #8f5500;
+  --accent-light-hover: #704200;
+  --accent-light-tint: #f8ebd0;
+  --accent-dark: #ffc24d;
+  --accent-dark-hover: #ffd580;
+  --accent-dark-tint: #2b2113;
+  --accent-deep: #3f2600;
+}
+
 /* Map the nearest app's accents to the color scheme in use. */
 :root, [data-app] {
   --accent: var(--accent-light);
@@ -353,6 +364,10 @@ a.as-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); tra
 }
 .as-section-heading h2 { margin-top: var(--space-3); }
 .as-section-heading > p { max-width: 38ch; color: var(--copy); }
+/* A smaller group within a section, after its main content. */
+.as-subsection { margin-top: var(--space-8); }
+.as-subsection .as-section-heading { margin-bottom: var(--space-6); }
+.as-subsection h2 { font-size: var(--text-2xl); }
 .as-band { padding-block: var(--section); border-top: 1px solid var(--rule); }
 .as-band-tint { background: var(--accent-tint); }
 .as-band-alt { background: var(--paper-alt); }

@@ -1,0 +1,86 @@
+<%# An app with one page and no feature pages or guides. All of its words come from its content module, such as content/honeydo.js. -%>
+<%
+const byId = Object.fromEntries(page.sections.map(section => [section.id, section]));
+// Away from the site, a new tab, as elsewhere; ↗ leaves the page and ↓ moves down it.
+const target = href => href.startsWith('https://') ? ' target="_blank" rel="noopener"' : '';
+const arrow = href => href.startsWith('#') ? '↓' : '↗';
+const bands = [' as-band-tint', ' as-band-alt', ''];
+-%>
+<%- include('partials/app-head') %>
+<body data-app="<%= site.key %>">
+<a class="as-skip" href="#main">Skip to content</a>
+<header class="as-header">
+  <div class="as-container as-header-inner">
+    <a class="as-brand" href="<%= site.basePath %>" aria-label="<%= site.name %> home">
+      <img class="as-brand-mark" src="<%= assetUrl(site.icon) %>" alt="" width="36" height="36">
+      <span class="as-brand-name"><%= site.name %><span class="as-brand-note">by Artisanal Software</span></span>
+    </a>
+    <nav aria-label="Main navigation" class="as-nav">
+      <% page.nav.forEach((id, index) => { const isLast = index === page.nav.length - 1; %><a href="#<%= id %>"<%- isLast ? ' class="as-nav-cta"' : '' %>><%= byId[id].label %><% if (isLast) { %> <span aria-hidden="true">↓</span><% } %></a>
+      <% }); %>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="as-container as-hero" aria-labelledby="hero-title">
+    <div>
+      <p class="as-eyebrow"><%= page.label %></p>
+      <h1 id="hero-title"><%- page.hero.title %></h1>
+      <p class="as-lead"><%= page.hero.lead %></p>
+      <div class="as-actions"><a class="as-button" href="<%= site.action.href %>"<%- target(site.action.href) %>><%= site.action.label %> <span aria-hidden="true">↗</span></a><% for (const link of page.hero.links) { %><a class="as-text-link" href="<%= link.href %>"<%- target(link.href) %>><%= link.label %> <span aria-hidden="true"><%= arrow(link.href) %></span></a><% } %></div>
+      <p class="as-hero-note"><%= page.hero.note %></p>
+    </div>
+    <div class="as-stage">
+      <span class="as-stage-note"><%= page.hero.stageNote %></span>
+      <div class="as-stage-phones"><% for (const id of page.hero.screenshots) { %><%- include('partials/screenshot', { id, eager: true }) %><% } %></div>
+      <div class="as-stage-label"><span aria-hidden="true">✳</span><span><%- page.hero.stageLabel %></span></div>
+    </div>
+  </section>
+  <div class="as-strip"><div class="as-container"><% for (const line of page.strip) { %><span><%= line %></span><% } %></div></div>
+
+  <section class="as-container as-section" id="features" aria-labelledby="features-title">
+    <div class="as-section-heading"><div><p class="as-eyebrow"><%= page.features.eyebrow %></p><h2 id="features-title"><%- page.features.title %></h2></div><p><%= page.features.intro %></p></div>
+    <div class="as-index"><% page.sections.forEach((section, index) => { %><a class="as-index-entry" href="#<%= section.id %>"><span class="as-index-number"><%= String(index + 1).padStart(2, '0') %></span><div><h3><%= section.label %></h3><p><%= section.description %></p></div><span aria-hidden="true">↓</span></a><% }); %></div>
+  </section>
+
+  <% page.sections.forEach((section, index) => {
+    const eyebrow = `${String(index + 1).padStart(2, '0')} / ${section.label}`;
+    const shots = section.screenshots ?? [];
+  %><section class="as-band<%= section.ink ? ' as-band-ink' : bands[index % bands.length] %>" id="<%= section.id %>" aria-labelledby="<%= section.id %>-title">
+    <% if (shots.length) { %><div class="as-container <%= shots.length === 1 ? 'as-callout' : index % 2 ? 'as-showcase as-showcase-reverse' : 'as-showcase' %>">
+      <div class="as-showcase-copy"><p class="as-eyebrow"><%= eyebrow %></p><h2 id="<%= section.id %>-title"><%- section.title %></h2><%- section.body %></div>
+      <% if (shots.length === 1) { %><%- include('partials/screenshot', { id: shots[0] }) %><% } else { %><div class="as-showcase-media"><%- include('partials/screenshot', { id: shots[0] }) %><%- include('partials/screenshot', { id: shots[1], compact: true }) %></div><% } %>
+    </div>
+    <% } else if (section.cards) { %><div class="as-container">
+      <div class="as-section-heading"><div><p class="as-eyebrow"><%= eyebrow %></p><h2 id="<%= section.id %>-title"><%- section.title %></h2></div><p><%= section.intro %></p></div>
+      <div class="as-grid<%= section.cards.length % 3 ? ' as-grid-2' : '' %>"><% for (const card of section.cards) { %><article class="as-card"><h3><%= card.title %></h3><p><%= card.body %></p></article><% } %></div>
+    </div>
+    <% } else { %><div class="as-container as-split">
+      <div><p class="as-eyebrow"><%= eyebrow %></p><h2 id="<%= section.id %>-title"><%- section.title %></h2></div>
+      <div>
+        <% for (const paragraph of section.paragraphs) { %><p class="as-lead"><%= paragraph %></p><% } %>
+        <ul class="as-marks"><% for (const mark of section.marks) { %><li><%- mark %></li><% } %></ul>
+        <div class="as-actions"><% section.actions.forEach((action, order) => { %><a class="as-button<%= order ? ' as-button-quiet' : '' %>" href="<%= action.href %>"<%- target(action.href) %>><%= action.label %> <span aria-hidden="true"><%= arrow(action.href) %></span></a><% }); %></div>
+      </div>
+    </div>
+    <% } %>
+  </section>
+
+  <% }); %>
+</main>
+<footer class="as-footer">
+  <div class="as-container">
+    <div class="as-footer-top">
+      <div><a class="as-brand" href="<%= site.basePath %>"><img class="as-brand-mark" src="<%= assetUrl(site.icon) %>" alt="" width="36" height="36"><span class="as-brand-name"><%= site.name %></span></a><p><%= site.footer.note %></p></div>
+      <div class="as-actions"><a class="as-button" href="<%= site.action.href %>"<%- target(site.action.href) %>><%= site.action.label %> <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="as-footer-columns">
+      <nav aria-label="All features"><h2>Explore the app</h2><% for (const section of page.sections) { %><a href="#<%= section.id %>"><%= section.label %></a><% } %></nav>
+      <% for (const column of site.footer.columns) { %><nav aria-label="<%= column.title %>"><h2><%= column.title %></h2><% for (const link of column.links) { %><a href="<%= link.href %>"<%- target(link.href) %>><%= link.label %></a><% } %></nav>
+      <% } %>
+    </div>
+    <p class="as-colophon">© <%= new Date().getFullYear() %> Justin Bishop · Source-available software · <%= site.footer.colophon %></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -4,7 +4,9 @@ const config = require('../config')
 // which read it as `site`: its key, name, base path, icons, Open Graph image,
 // detail-page eyebrow and closing heading, content modules, and its landing
 // and guide index pages' label and description. Feature and guide pages render
-// from app-detail.ejs; the landing and guide index are the app's own views.
+// from app-detail.ejs; the landing and guide index are the app's own views,
+// unless `landingView` names a shared one. An app with one page leaves out the
+// feature and guide parts, and app.js gives it only the landing route.
 function appSite(site) {
   function render(res, template, page, canonicalPath, activePage) {
     res.render(template, {
@@ -38,7 +40,7 @@ function appSite(site) {
 
   return {
     render,
-    showLanding: (req, res) => render(res, `${site.key}/landing`, site.landing, site.basePath, 'landing'),
+    showLanding: (req, res) => render(res, site.landingView ?? `${site.key}/landing`, site.landing, site.basePath, 'landing'),
     showGuidesIndex: (req, res) => render(res, `${site.key}/guides/index`, site.guidesIndex, `${site.basePath}/guides`, 'guides'),
     showFeature,
     showGuide

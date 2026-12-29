@@ -4,6 +4,7 @@ const ejs = require('ejs')
 const request = require('supertest')
 const { expect } = require('chai')
 const app = require('../app')
+const privateApps = require('../content/private-apps')
 
 const stylesheetPath = path.join(__dirname, '../public/css/studio.css')
 const feedURL = 'file://' + path.join(__dirname, 'fixtures', 'feed-with-html-description.xml')
@@ -20,6 +21,7 @@ const pageTypes = [
   ['/screenr/feed', 'screenr'],
   ['/screenr/guides', 'screenr'],
   ['/screenr/guides/getting-started', 'screenr'],
+  ...privateApps.map(({ key }) => [`/${key}`, key]),
   ['/no-such-page', 'studio']
 ]
 
@@ -150,7 +152,7 @@ describe('Shared studio design', function () {
     const { light, dark } = neutrals(css)
     const band = block(css, /\.as-band-ink\s*\{([^}]*)\}/, 'ink band')
     const apps = [...css.matchAll(/\[data-app="([\w-]+)"\]\s*\{([^}]*)\}/g)].map(([, name, body]) => [name, tokens(body)])
-    expect(apps.map(([name]) => name)).to.include.members(['studio', 'podhaven', 'screenr'])
+    expect(apps.map(([name]) => name)).to.include.members(['studio', 'podhaven', 'screenr', ...privateApps.map(({ key }) => key)])
 
     const failures = []
     const check = (label, foreground, background) => {
