@@ -10,11 +10,11 @@ module.exports = {
   card: {
     label: 'Honeydo · Private iPhone app',
     title: 'A shared to-do list for the two people of one household.',
-    description: 'Each person keeps a list, sees the other’s, and can put a task on either one. Projects, checklists, repeating chores, private tasks, and notifications chosen task by task, all working offline.'
+    description: 'Each person keeps a list, sees the other’s, and can put a task on either one. Projects, checklists, repeating chores, and private tasks all work offline, and each task chooses its own notifications.'
   },
   landing: {
     label: 'A shared to-do list for two',
-    description: 'Meet Honeydo: an iPhone app where the two people of one household keep their task lists, assign each other tasks, and stay in step offline. It’s a private app, with its source on GitHub.',
+    description: 'Meet Honeydo: an iPhone app where the two people of one household keep their task lists and assign each other tasks, even offline. It’s a private app, with its source on GitHub.',
     hero: {
       title: 'Two people. Two lists.<br><em>One household.</em>',
       lead: 'Each of you keeps a list, sees the other’s, and can put a task on either one. Honeydo works without a signal, and interrupts someone only when a task says to.',
@@ -93,7 +93,7 @@ module.exports = {
         label: 'Offline & in step',
         description: 'Each phone has its own copy, and what you both change fits together.',
         title: 'No signal?<br>Go right ahead.',
-        intro: 'Each phone keeps its own copy of the tasks, so everything works offline and syncs once it can.',
+        intro: 'Each phone keeps its own copy of the tasks, so you can see and change them offline, and it syncs once it can. Notifications do need a connection, since the server sends them.',
         cards: [
           { title: 'Your changes wait.', body: 'What you change shows on your phone at once. While you’re offline, a line at the bottom says how many edits are waiting to sync, and they go out when you’re back.' },
           { title: 'Different changes both count.', body: 'If one of you renames a task while the other moves its due date, the task gets both. Check off different items of a checklist on each phone, and both stay checked.' },

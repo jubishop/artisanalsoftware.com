@@ -64,7 +64,7 @@ decides what the app does. In the table, HoneydoKit is
 | Projects & checklists | `Projects.swift` and `Checklists.swift` in HoneydoKit; `ProjectView.swift` and `ChecklistViews.swift` in the app |
 | Notes, links & photos | `NoteLinks.swift` and `PhotoPreparation.swift` in HoneydoKit; `NoteField.swift` and `TaskPhotoViews.swift` in the app |
 | Private tasks & Recently Deleted | `DeletionQuestion.swift` in HoneydoKit; `harness/Tests/HarnessTests/PrivacyTests.swift`; `SettingsView.swift` in the app |
-| Offline & in step | `Packages/AppSyncPhone/Sources/AppSyncPhone/SyncModel.swift`; `docs/sync-design.md`; `harness/Tests/HarnessTests/` |
+| Offline & in step | `Packages/AppSyncPhone/Sources/AppSyncPhone/SyncModel.swift`; `docs/sync-design.md`; `harness/Tests/HarnessTests/`; `docs/architecture.md`'s "The server sends every notification", for what needs a connection |
 | How it's made | `docs/architecture.md`; `SentryReporter.swift` in HoneydoKit; `docs/sync-design.md`'s "Sending notifications", for what Apple can read; `docs/vps-service/README.md`'s "Backups" and `docs/app-sync/README.md`'s "A phone set up from another's backup", for the copies kept beyond the phones and server |
 | Run your own | `docs/run-your-own.md` |
 
