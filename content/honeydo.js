@@ -109,7 +109,7 @@ module.exports = {
         cards: [
           { title: 'Swift on both ends.', body: 'A SwiftUI app and a small sync server, each with an SQLite database. Both use the same code to decide how two changes merge.' },
           { title: 'Tested as a pair.', body: 'Tests run two phones against the real server code, take them offline, and check that both end up the same. Others tap through the app’s screens, and check contrast, large text, and VoiceOver.' },
-          { title: 'Tasks stay in the household.', body: 'Tasks and photos are kept on the two phones and the household’s own server. Notifications go through Apple, which can read a task’s title in one.' },
+          { title: 'The server is the household’s own.', body: 'Tasks and photos are kept on the two phones and that server, and in the backups of each. The server’s backups are encrypted, and stored somewhere else. Notifications go through Apple, which can read a task’s title in one.' },
           { title: 'Crash reports leave tasks out.', body: 'Crashes and errors go to Sentry without names or anything from a task. Feedback goes there only when someone sends it, with their message and any screenshots they add.' }
         ]
       },
@@ -127,6 +127,7 @@ module.exports = {
           '<strong>An Apple developer account</strong>, for notifications and for TestFlight, which puts the app on both phones.',
           '<strong>A Mac with Xcode</strong>, to build the app, and two iPhones with iOS 27 or later.',
           '<strong>A private server</strong>: a small Linux machine with a domain name. Honeydo’s part of it is one program and one folder of data.',
+          '<strong>A Sentry account</strong>, for crash reports and feedback, unless your agent takes them out.',
           '<strong>Your two names</strong>, which go in the server’s settings.'
         ],
         actions: [guide, source]
