@@ -151,10 +151,10 @@ module.exports = {
     { id: 'remembered', title: 'Remembered Items', alt: 'Remembered Items, in alphabetical order from avocados to chickpeas, each with a picture, when it was last bought, and by whom.' },
     { id: 'store-menu', title: 'Everything, or one store', alt: 'The menu at the top of the list, with All, three stores, and Store Details. Valley Grocers is checked.' },
     { id: 'other-store', title: 'Another store’s view', alt: 'The list at Corner Market, with only what it carries: cat food, toothpaste, batteries, and milk.' },
-    { id: 'visit', title: 'What one visit brought home', alt: 'A visit on October 3, with the eight items bought, from bananas to cheddar, and whether Alex or Sam checked each one off.' },
+    { id: 'visit', title: 'What one visit brought home', alt: 'A visit on October 3, with the eight items bought, from bananas to cheddar, each with who checked it off, Alex or Sam, and at what time.' },
     { id: 'clip-art', title: 'Choosing clip art', alt: 'Clip art to choose for bananas, with a search field, three suggested drawings, and the rest by category, starting with produce.' },
     { id: 'history', title: 'When it was bought', alt: 'Milk’s history: bought 13 times, about every 7 days, with who added it and who checked it off each time.' },
-    { id: 'visits', title: 'Visits to a store', alt: 'A store’s visits: 13 of them, about every 7 days, each with its day, who went, and how many items they bought.' },
+    { id: 'visits', title: 'Visits to a store', alt: 'A store’s visits: 13 of them, about every 7 days, each with the day and time it began, who went, and how many items they bought.' },
     { id: 'cart', title: 'In Cart', alt: 'In Cart, open below the rest of the list, with bananas, spinach, and avocados checked off, and Clear Cart under them.' },
     { id: 'offline', title: 'Shopping without a signal', alt: 'Valley Grocers’ list with no signal: bananas and avocados are just checked off, and a line at the bottom says “Offline, 2 edits waiting to sync”.' }
   ]
