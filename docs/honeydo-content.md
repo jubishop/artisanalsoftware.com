@@ -49,8 +49,8 @@ Then check that each one still matches its `title` and `alt` in
 
 ## Source evidence
 
-Checked on 2026-12-31 against Honeydo `main` at `b66b24c`
-(jubishop/honeydo#155). Its [product
+Checked on 2027-01-01 against Honeydo `main` at `698bfdc`
+(jubishop/honeydo#161). Its [product
 brief](https://github.com/jubishop/honeydo/blob/main/docs/product-brief.md)
 decides what the app does. In the table, HoneydoKit is
 `ios/HoneydoKit/Sources/HoneydoKit/`, and the app `ios/Honeydo/`.
