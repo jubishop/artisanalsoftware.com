@@ -53,7 +53,7 @@ module.exports = {
         label: 'Dates & Upcoming',
         description: 'A start date keeps a task out of the way until you can act on it.',
         title: 'Not yet?<br><em>Not on the list.</em>',
-        body: `<p>A task can have a start date and a due date, each with or without a time. Until it starts, it waits in a folded group named Upcoming. When its day comes, it goes on top of the list.</p><p>Once its due date passes, a task shows as overdue. A date without a time never notifies anyone by itself, and a time is the same moment for both of you, even in different time zones.</p>`,
+        body: `<p>A task can have a start date and a due date, each with or without a time. Until it starts, it waits in a folded group named Upcoming. When its day comes, it goes on top of the list.</p><p>A task with no plan yet can wait in Someday, another folded group. It has no dates there, and stays until someone moves it onto the list.</p><p>Once its due date passes, a task shows as overdue. A date without a time never notifies anyone by itself, and a time is the same moment for both of you, even in different time zones.</p>`,
         screenshots: ['groups']
       },
       {
@@ -147,7 +147,7 @@ module.exports = {
     { id: 'my-list', title: 'Your own list', alt: 'My List, with a task from Sam that has a photo and a checklist, a project with 2 of 6 tasks done, a chore that repeats, an overdue library book, and a birthday present with a lock for private.' },
     { id: 'other-list', title: 'The other person’s list', alt: 'Her List, the other person’s, with two tasks marked “From you”, a project, a repeating task, and a checklist.' },
     { id: 'notifications', title: 'When a task notifies', alt: 'A task’s form. Under Notify Sam are switches for when it starts, when it’s due, at another time, and right now, and under Notify Me, when it’s done.' },
-    { id: 'groups', title: 'Upcoming, Completed, and Recently Deleted', alt: 'Three groups below the list: Upcoming, whose tasks say when they start; Completed, with one task done by Sam; and Recently Deleted, with a task that has 26 days left.' },
+    { id: 'groups', title: 'Upcoming, Someday, Completed, and Recently Deleted', alt: 'Four groups below the list: Upcoming, whose two tasks say when they start; Someday, with three tasks that have no dates; and, both folded, Completed and Recently Deleted.' },
     { id: 'repeating', title: 'How a task repeats', alt: 'A task’s form, set to repeat on a schedule of every Saturday, and if one is missed, to move to the new date.' },
     { id: 'history', title: 'Each time it was done', alt: 'The history of a repeating task, done 4 times, with the checklist of each time and one turn marked “Not finished”.' },
     { id: 'project', title: 'A project and its tasks', alt: 'A project named Weekend at the cabin, with two of its six tasks done, one of them by Sam, and the checklist of another unfolded.' },

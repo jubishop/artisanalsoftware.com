@@ -49,8 +49,8 @@ Then check that each one still matches its `title` and `alt` in
 
 ## Source evidence
 
-Checked on 2026-12-28 against Honeydo `main` at `4c7dbf2`
-(jubishop/honeydo#101). Its [product
+Checked on 2026-12-31 against Honeydo `main` at `b66b24c`
+(jubishop/honeydo#155). Its [product
 brief](https://github.com/jubishop/honeydo/blob/main/docs/product-brief.md)
 decides what the app does. In the table, HoneydoKit is
 `ios/HoneydoKit/Sources/HoneydoKit/`, and the app `ios/Honeydo/`.
@@ -59,7 +59,7 @@ decides what the app does. In the table, HoneydoKit is
 | --- | --- |
 | Two lists | `ListModel.swift` and `TaskEdits.swift` in HoneydoKit; `ListView.swift` in the app |
 | Assigning & notifications | `NotificationEdits.swift`, `NotificationSystem.swift`, and `NotificationsModel.swift` in HoneydoKit; `server/Sources/HoneydoServer/Schedule.swift` and `Sender.swift` |
-| Dates & Upcoming | `Due.swift` in HoneydoKit; `Day.swift` and `Due.swift` in `shared/Sources/HoneydoSync/` |
+| Dates & Upcoming | `Due.swift` and `SomedayEdits.swift` in HoneydoKit; `Day.swift`, `Due.swift`, and `Someday.swift` in `shared/Sources/HoneydoSync/` |
 | Repeating tasks | `Repeats.swift`, `RepeatText.swift`, and `TaskHistory.swift` in HoneydoKit; `RepeatRule.swift` and `Turn.swift` in `shared/Sources/HoneydoSync/` |
 | Projects & checklists | `Projects.swift` and `Checklists.swift` in HoneydoKit; `ProjectView.swift` and `ChecklistViews.swift` in the app |
 | Notes, links & photos | `NoteLinks.swift` and `PhotoPreparation.swift` in HoneydoKit; `NoteField.swift` and `TaskPhotoViews.swift` in the app |
