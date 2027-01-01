@@ -37,7 +37,7 @@ module.exports = {
         label: 'Two lists',
         description: 'One each, and both of you can change anything on either.',
         title: 'Your list. Their list.<br><em>Open to you both.</em>',
-        body: `<p>The app opens to your own list, and a tap on its title switches to the other person’s. Honeydo is built on trust, so either of you can do anything to any task you can see: edit it, complete it, put it back, delete it, or move it to the other list. When someone completes a task on the other person’s list, Completed says who did it.</p><p>Drag tasks into the order that suits you, and you both see it. The sort button puts the tasks with due dates on top, soonest first, as a starting point to rearrange from.</p>`,
+        body: `<p>The app opens to your own list, and a tap on its title switches to the other person’s. Honeydo is built on trust, so either of you can do anything to any task you can see: edit it, complete it, put it back, delete it, or move it to the other list. When someone completes a task on the other person’s list, Completed says who did it.</p><p>Drag tasks into the order that suits you, and you both see it.</p>`,
         screenshots: ['my-list', 'other-list']
       },
       {
