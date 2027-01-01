@@ -85,7 +85,7 @@ module.exports = {
         label: 'Private tasks & Recently Deleted',
         description: 'Room for a surprise, and for a slip of the thumb.',
         title: 'Keep a surprise.<br><em>Undo a slip.</em>',
-        body: `<p>Mark a task on your own list private, such as a gift to buy, and the other person’s phone never hears of it, not even that it exists.</p><p>Deleting a task always asks first. It then waits 30 days in Recently Deleted, where either of you can put it back with everything it held. A private one shows there only to you. Either of you can also delete one from there for good, before its 30 days are up. That asks once more, since nobody can undo it.</p><p>There’s no account or password. The first time you open the app, you pick which of the two people you are, and Settings can change that later. So a private task relies on trust too: that nobody picks the other’s name.</p>`,
+        body: `<p>Mark a task on your own list private, such as a gift to buy, and the other person’s phone never hears of it, not even that it exists.</p><p>Deleting a task always asks first. It then waits 30 days in Recently Deleted, where either of you can put it back with everything it held. Either of you can also delete it from there for good, before its 30 days are up. That asks once more, since nobody can undo it. A private one shows there only to you.</p><p>There’s no account or password. The first time you open the app, you pick which of the two people you are, and Settings can change that later. So a private task relies on trust too: that nobody picks the other’s name.</p>`,
         screenshots: ['settings']
       },
       {
