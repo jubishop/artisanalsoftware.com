@@ -58,10 +58,11 @@ and the manual option for other nonfunctional edits.
 - [GitHub Issues](https://github.com/jubishop/artisanalsoftware.com/issues): shared work and acceptance criteria.
 - [Agent instructions](AGENTS.md): project constraints and working conventions.
 
-Use `git knowledge search "term"` after setup, or read the Markdown directly.
-Run `bin/qmd-index` after editing knowledge files when fresh search results
-are needed. Archives stay available as source files and are excluded from
-search. The former `spec/` material is now in `docs/` and `docs/archive/`.
+Use `git knowledge query "question" --no-rerank` after setup, or read the
+Markdown directly. Run `bin/qmd-index` after editing knowledge files when fresh
+search results are needed. Archives stay available as source files and are
+excluded from search. The former `spec/` material is now in `docs/` and
+`docs/archive/`.
 
 ## Hosting and license
 
