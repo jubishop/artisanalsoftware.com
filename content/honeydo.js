@@ -61,7 +61,7 @@ module.exports = {
         label: 'Repeating tasks',
         description: 'On a schedule or a while after the last time, with your say in what a missed turn means.',
         title: 'Every Tuesday.<br><em>Or in three years.</em>',
-        body: `<p>A task can repeat on a schedule, such as every Tuesday or the last day of each month. Or it can count from when it was last done, such as trimming the trees three years after the last time.</p><p>If a scheduled turn is missed, the task itself says what happens: <strong>Keep it overdue</strong>, <strong>Move to the new date</strong>, or <strong>Do every one</strong>.</p><p>Checking it off moves it to its next date and adds to its history, which lists each time it was done, and what was checked off its checklist that time. A turn that was started but not finished is there too.</p>`,
+        body: `<p>A task can repeat on a schedule, such as every Tuesday or the last day of each month. Or it can count from when it was last done, such as trimming the trees three years after the last time.</p><p>If a scheduled turn is missed, the task itself says what happens: <strong>Keep it overdue</strong>, <strong>Move to the new date</strong>, or <strong>Do every one</strong>.</p><p>Checking it off moves it to its next date and adds to its history, which lists each time it was done, and what was checked off its checklist that time. A turn that was started but not finished is there too. Not doing it this time? <strong>Skip</strong> goes on to the next date, and adds nothing to the history.</p><p>Checking off one task can also bring a different one, some days later. So two chores can take turns: the bathroom three days after the kitchen, then the kitchen three days after the bathroom.</p>`,
         screenshots: ['repeating', 'history']
       },
       {
@@ -85,7 +85,7 @@ module.exports = {
         label: 'Private tasks & Recently Deleted',
         description: 'Room for a surprise, and for a slip of the thumb.',
         title: 'Keep a surprise.<br><em>Undo a slip.</em>',
-        body: `<p>Mark a task on your own list private, such as a gift to buy, and the other person’s phone never hears of it, not even that it exists.</p><p>Deleting a task always asks first. It then waits 30 days in Recently Deleted, where either of you can put it back with everything it held. A private one shows there only to you.</p><p>There’s no account or password. The first time you open the app, you pick which of the two people you are, and Settings can change that later. So a private task relies on trust too: that nobody picks the other’s name.</p>`,
+        body: `<p>Mark a task on your own list private, such as a gift to buy, and the other person’s phone never hears of it, not even that it exists.</p><p>Deleting a task always asks first. It then waits 30 days in Recently Deleted, where either of you can put it back with everything it held. Either of you can also delete it from there for good, before its 30 days are up. That asks once more, since nobody can undo it. A private one shows there only to you.</p><p>There’s no account or password. The first time you open the app, you pick which of the two people you are, and Settings can change that later. So a private task relies on trust too: that nobody picks the other’s name.</p>`,
         screenshots: ['settings']
       },
       {

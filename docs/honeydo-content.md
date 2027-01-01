@@ -60,10 +60,10 @@ decides what the app does. In the table, HoneydoKit is
 | Two lists | `ListModel.swift` and `TaskEdits.swift` in HoneydoKit; `ListView.swift` in the app |
 | Assigning & notifications | `NotificationEdits.swift`, `NotificationSystem.swift`, and `NotificationsModel.swift` in HoneydoKit; `server/Sources/HoneydoServer/Schedule.swift` and `Sender.swift` |
 | Dates & Upcoming | `Due.swift` and `SomedayEdits.swift` in HoneydoKit; `Day.swift`, `Due.swift`, and `Someday.swift` in `shared/Sources/HoneydoSync/` |
-| Repeating tasks | `Repeats.swift`, `RepeatText.swift`, and `TaskHistory.swift` in HoneydoKit; `RepeatRule.swift` and `Turn.swift` in `shared/Sources/HoneydoSync/` |
+| Repeating tasks | `Repeats.swift`, `RepeatText.swift`, and `TaskHistory.swift` in HoneydoKit; `RepeatRule.swift` and `Turn.swift` in `shared/Sources/HoneydoSync/`; for Skip, `SkipQuestion.swift` in HoneydoKit; for a task that schedules another, `Chains.swift` and `Entries.swift` in HoneydoKit, `Pick.swift` and `Template.swift` in `shared/Sources/HoneydoSync/`, and `ScheduleViews.swift` in the app |
 | Projects & checklists | `Projects.swift` and `Checklists.swift` in HoneydoKit; `ProjectView.swift` and `ChecklistViews.swift` in the app |
 | Notes, links & photos | `NoteLinks.swift` and `PhotoPreparation.swift` in HoneydoKit; `NoteField.swift` and `TaskPhotoViews.swift` in the app |
-| Private tasks & Recently Deleted | `DeletionQuestion.swift` in HoneydoKit; `harness/Tests/HarnessTests/PrivacyTests.swift`; `SettingsView.swift` in the app |
+| Private tasks & Recently Deleted | `DeletionQuestion.swift` and `Erasing.swift` in HoneydoKit; `harness/Tests/HarnessTests/PrivacyTests.swift`; `SettingsView.swift` and `TaskRows.swift` in the app |
 | Offline & in step | `Packages/AppSyncPhone/Sources/AppSyncPhone/SyncModel.swift`; `docs/sync-design.md`; `harness/Tests/HarnessTests/`; `docs/architecture.md`'s "The server sends every notification", for what needs a connection |
 | How it's made | `docs/architecture.md`; `SentryReporter.swift` in HoneydoKit; `docs/sync-design.md`'s "Sending notifications", for what Apple can read; `docs/vps-service/README.md`'s "Backups" and `docs/app-sync/README.md`'s "A phone set up from another's backup", for the copies kept beyond the phones and server |
 | Run your own | `docs/run-your-own.md` |
