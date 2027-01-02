@@ -49,8 +49,8 @@ Then check that each one still matches its `title` and `alt` in
 
 ## Source evidence
 
-Checked on 2027-01-01 against Honeydo `main` at `698bfdc`
-(jubishop/honeydo#161). Its [product
+Checked on 2027-01-01 against Honeydo `main` at `abbc31d`,
+after jubishop/honeydo#163. Its [product
 brief](https://github.com/jubishop/honeydo/blob/main/docs/product-brief.md)
 decides what the app does. In the table, HoneydoKit is
 `ios/HoneydoKit/Sources/HoneydoKit/`, and the app `ios/Honeydo/`.
@@ -58,7 +58,7 @@ decides what the app does. In the table, HoneydoKit is
 | Section | Source evidence |
 | --- | --- |
 | Two lists | `ListModel.swift` and `TaskEdits.swift` in HoneydoKit; `ListView.swift` in the app |
-| Assigning & notifications | `NotificationEdits.swift`, `NotificationSystem.swift`, and `NotificationsModel.swift` in HoneydoKit; `server/Sources/HoneydoServer/Schedule.swift` and `Sender.swift` |
+| Assigning & notifications | `NotificationEdits.swift`, `NotificationSystem.swift`, `NotificationsModel.swift`, and `ReminderForm.swift` in HoneydoKit; `RemindInterval.swift` in `shared/Sources/HoneydoSync/`; `Reminders.swift`, `Schedule.swift`, and `Sender.swift` in `server/Sources/HoneydoServer/` |
 | Dates & Upcoming | `Due.swift` and `SomedayEdits.swift` in HoneydoKit; `Day.swift`, `Due.swift`, and `Someday.swift` in `shared/Sources/HoneydoSync/` |
 | Repeating tasks | `Repeats.swift`, `RepeatText.swift`, and `TaskHistory.swift` in HoneydoKit; `RepeatRule.swift` and `Turn.swift` in `shared/Sources/HoneydoSync/`; for Skip, `SkipQuestion.swift` in HoneydoKit; for a task that schedules another, `Chains.swift` and `Entries.swift` in HoneydoKit, `Pick.swift` and `Template.swift` in `shared/Sources/HoneydoSync/`, and `ScheduleViews.swift` in the app |
 | Projects & checklists | `Projects.swift` and `Checklists.swift` in HoneydoKit; `ProjectView.swift` and `ChecklistViews.swift` in the app |
