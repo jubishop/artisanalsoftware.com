@@ -155,7 +155,7 @@ module.exports = {
     { id: 'clip-art', title: 'Choosing clip art', alt: 'Clip art to choose for bananas, with a search field, three suggested drawings, and the rest by category, starting with produce.' },
     { id: 'history', title: 'When it was bought', alt: 'Milk’s history: bought 13 times, about every 7 days, with who added it and who checked it off each time.' },
     { id: 'visits', title: 'Visits to a store', alt: 'A store’s visits: 13 of them, about every 7 days, each with the day and time it began, who went, and how many items they bought.' },
-    { id: 'cart', title: 'In Cart', alt: 'In Cart, open below the rest of the list, with bananas, spinach, and avocados checked off, and Clear Cart under them.' },
+    { id: 'cart', title: 'In Cart', alt: 'In Cart, open below the rest of the list, with bananas, spinach, and avocados checked off under the heading Valley Grocers, and Clear Cart below them.' },
     { id: 'offline', title: 'Shopping without a signal', alt: 'Valley Grocers’ list with no signal: bananas and avocados are just checked off, and a line at the bottom says “Offline, 2 edits waiting to sync”.' }
   ]
 }
