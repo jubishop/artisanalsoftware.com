@@ -69,7 +69,7 @@ decides what the app does. In the table, GroceriesKit is
 | --- | --- |
 | One shared list | `ListModel.swift` and `ListContents.swift` in GroceriesKit; `ListView.swift` in the app; `docs/sync-design.md`, for changes that show while the app is open |
 | Adding items | `ListModel.swift` and `RememberedItemsModel.swift` in GroceriesKit; `AddItemsIntent.swift` in the app; the product brief's "Adding by voice with Siri" |
-| Store views | `Stores.swift` and `StoreFinder.swift` in GroceriesKit; the product brief's "Household stores and store views" and "The store the phone is in" |
+| Store views | `Stores.swift` and `StoreFinder.swift` in GroceriesKit; the product brief's "Household stores and store views", "What the Main List shows" (checked on 2027-01-01 at `39b398f`), and "The store the phone is in" |
 | An order that learns | `LearnedOrder.swift`, `Trip.swift`, `Drag.swift`, and `Visits.swift` in GroceriesKit |
 | Clip art & photos | `Packages/ClipArt/catalog.json`, with 429 drawings; `ArtGuesser.swift` and `ItemImageModel.swift` in GroceriesKit; `ItemImageEditor.swift` in the app |
 | Purchases & visits | `PurchaseLine.swift`, `PurchaseGap.swift`, and `Visits.swift` in GroceriesKit; `VisitsView.swift` in the app |
