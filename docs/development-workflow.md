@@ -50,7 +50,8 @@ require no model downloads.
 
 The [GitHub workflow](../.github/workflows/check.yml) runs `npm ci` under
 the latest Node LTS and then `bin/check --full` for pull requests and pushes
-to `main`. It uses read-only permissions and does not retain checkout credentials.
+to `main`, except those that change only Markdown. It uses read-only
+permissions and does not retain checkout credentials.
 Its job runs on GitHub's hosted `ubuntu-latest` runner, which is free for this
 public repository. Keep it off self-hosted runners: a fork's pull request
 could run its code on one.

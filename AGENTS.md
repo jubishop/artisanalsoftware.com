@@ -33,12 +33,12 @@ take precedence over this block and the foundation pages wherever they differ.
 
 ## Project
 
-This is an Express/EJS site on the latest Node LTS (minimum 24), hosted on
-Railway behind Cloudflare. Keep server-side rendering only: no client-side
-JavaScript. Preserve public PodHaven URLs, the trusted RSS HTML model, and
-versioned static asset URLs. Read [architecture](docs/architecture.md),
-[deployment](docs/deployment.md), and the
-[content guide](docs/podhaven-content.md) for affected work.
+This is an Express/EJS site on the latest Node LTS, hosted on Railway behind
+Cloudflare. Keep server-side rendering only: no client-side JavaScript.
+Preserve existing public URLs, the trusted RSS HTML model, and versioned
+static asset URLs. Read [architecture](docs/architecture.md),
+[deployment](docs/deployment.md), and the app's content guide,
+`docs/<app>-content.md`, for affected work.
 
 While editing code, run focused application checks, such as
 `npm test -- --grep "episode"`, or all of them with `bin/check-application`.

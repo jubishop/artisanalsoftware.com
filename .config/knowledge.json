@@ -16,7 +16,7 @@
         "pr_reviews/**"
       ],
       "context": {
-        "/": "Artisanal Software operational lessons and external context, including asset caching and domain history. Read the source before applying a result."
+        "/": "Artisanal Software operational lessons and external context, including domain history and Cloudflare settings. Read the source before applying a result."
       }
     },
     "docs": {
@@ -27,7 +27,7 @@
         "foundation/**"
       ],
       "context": {
-        "/": "Artisanal Software architecture, PodHaven content evidence, Railway operations, and development workflow. Check dated claims against current source."
+        "/": "Artisanal Software architecture, each app's content guide and evidence, Railway operations, and development workflow. Check dated claims against current source."
       }
     },
     "foundation": {

@@ -46,8 +46,8 @@ for check selection, search, and hooks.
 
 ## Deployment
 
-Push release changes to `main` for Railway deployment. Documentation changes
-can skip deployment while CI still runs. See the
+Push release changes to `main` for Railway deployment. A change to Markdown
+alone starts neither CI nor a deployment. See the
 [deployment policy](docs/deployment.md#nonfunctional-changes) for watch paths
 and the manual option for other nonfunctional edits.
 
