@@ -53,7 +53,7 @@ module.exports = {
         label: 'Store views',
         description: 'Each store shows what it carries, and the list switches when you get there.',
         title: 'Walk in.<br><em>There’s the list for this store.</em>',
-        body: `<p>The list can show everything, or just what one store carries. Say which stores carry an item, and it shows in each of their views: milk can be at two stores, and the sourdough only at the bakery. An item with no store shows in every store’s view, except where you turn that off.</p><p>Open the app at one of your stores, and the list switches to that store by itself. It checks where the phone is only while the app is open, never in the background.</p>`,
+        body: `<p>See the Main List, or just what one store carries. Say which stores carry an item, and it shows in each of their views: milk can be at two stores, and the sourdough only at the bakery. An item with no store shows in every store’s view, except where you turn that off, such as for a warehouse club. What you get only at a store like that stays off the Main List, and shows in that store’s view.</p><p>Open the app at one of your stores, and the list switches to that store by itself. It checks where the phone is only while the app is open, never in the background.</p>`,
         screenshots: ['store-menu', 'other-store']
       },
       {
@@ -146,10 +146,10 @@ module.exports = {
   screenshots: [
     { id: 'store', title: 'One store’s view', alt: 'The list at Valley Grocers, in the order the household walks that store: bananas, avocados, spinach, coffee, chicken breast, Greek yogurt, milk, and eggs, each with a picture and who added it.' },
     { id: 'item', title: 'An item, with a photo', alt: 'Coffee’s details: a photo of the bag, a note that says “The dark roast, whole beans”, switches for the three stores, and that it’s been bought 6 times, about every 2 weeks.' },
-    { id: 'all', title: 'Everything on the list', alt: 'The whole list, named Groceries, with a field to add an item on top. Under each item is any note, who added it, and when.' },
+    { id: 'all', title: 'The Main List', alt: 'The Main List, under the title Groceries, with a field to add an item on top. Under each item is any note, who added it, and when.' },
     { id: 'suggestions', title: 'Suggestions as you type', alt: 'With “ch” typed, four items to add with a tap: cheddar, cherry tomatoes, chickpeas, and chocolate.' },
     { id: 'remembered', title: 'Remembered Items', alt: 'Remembered Items, in alphabetical order from avocados to chickpeas, each with a picture, when it was last bought, and by whom.' },
-    { id: 'store-menu', title: 'Everything, or one store', alt: 'The menu at the top of the list, with All, three stores, and Store Details. Valley Grocers is checked.' },
+    { id: 'store-menu', title: 'The Main List, or one store', alt: 'The menu at the top of the list, with Main List, three stores, and Store Details. Valley Grocers is checked.' },
     { id: 'other-store', title: 'Another store’s view', alt: 'The list at Corner Market, with only what it carries: cat food, toothpaste, batteries, and milk.' },
     { id: 'visit', title: 'What one visit brought home', alt: 'A visit on October 3, with the eight items bought, from bananas to cheddar, each with who checked it off, Alex or Sam, and at what time.' },
     { id: 'clip-art', title: 'Choosing clip art', alt: 'Clip art to choose for bananas, with a search field, three suggested drawings, and the rest by category, starting with produce.' },
